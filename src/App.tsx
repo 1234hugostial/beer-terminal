@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
 import { Command, Moon, Sun, Search, Globe2, ArrowUpRight, ChevronRight } from 'lucide-react'
+import { geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
 import './App.css'
 
 type Slice = {
@@ -25,7 +26,8 @@ type Topology = {
   arcs:number[][][]
   objects:{countries:{geometries:Array<{type:string;id:string|number;properties:{name:string};arcs:unknown}>}}
 }
-type CountryShape = { id:string; name:string; paths:string[]; x:number; y:number }
+type CountryGeometry = { type:'MultiPolygon'; coordinates:number[][][][] }
+type CountryShape = { id:string; name:string; geometry:CountryGeometry; x:number; y:number }
 type Brand = { id:string; name:string; segment:string; status:string; sourceId:string }
 type CountryRecord = {
   id:string
@@ -54,8 +56,6 @@ const mapWidth=900
 const mapHeight=450
 const dataPath=(file:string)=>`${import.meta.env.BASE_URL}data/${file}`
 let decodedCountries:CountryShape[]|null=null
-const makeMapTransform=(rotation:number,centerX:number,centerY:number,scale:number,fixed:boolean)=>
-  `translate(${mapWidth/2-centerX*scale},${mapHeight/2-centerY*scale}) scale(${scale}) translate(${fixed?0:-rotation},0)`
 
 function decodeTopology(topology:Topology):CountryShape[] {
   const {scale,translate}=topology.transform
@@ -78,51 +78,49 @@ function decodeTopology(topology:Topology):CountryShape[] {
     })
     return coordinates
   }
-  const projectRing=(coordinates:number[][])=>{
-    if(coordinates.length<3)return ''
-    const points=coordinates.map(([longitude,latitude])=>[
-      (longitude+180)/360*mapWidth,
-      (90-latitude)/180*mapHeight
-    ])
-    let path=`M${points[0][0].toFixed(2)},${points[0][1].toFixed(2)}`
-    for(let i=1;i<points.length;i++){
-      const previous=points[i-1]
-      const point=points[i]
-      if(Math.abs(point[0]-previous[0])>mapWidth/2)path+=` M${point[0].toFixed(2)},${point[1].toFixed(2)}`
-      else path+=` L${point[0].toFixed(2)},${point[1].toFixed(2)}`
-    }
-    return `${path} Z`
-  }
-  const geometryPolygons=(geometry:Topology['objects']['countries']['geometries'][number]):number[][][]=>{
-    if(geometry.type==='Polygon')return (geometry.arcs as number[][]).map(ringCoordinates)
-    if(geometry.type==='MultiPolygon')return (geometry.arcs as number[][][]).flatMap(polygon=>polygon.map(ringCoordinates))
+  const geometryPolygons=(geometry:Topology['objects']['countries']['geometries'][number]):number[][][][]=>{
+    if(geometry.type==='Polygon')return [(geometry.arcs as number[][]).map(ringCoordinates)]
+    if(geometry.type==='MultiPolygon')return (geometry.arcs as number[][][]).map(polygon=>polygon.map(ringCoordinates))
     return []
   }
   return topology.objects.countries.geometries.map(geometry=>{
     const polygons=geometryPolygons(geometry)
-    const coordinates=polygons.flat()
+    const coordinates=polygons.flat(2)
     const center=coordinates.reduce((sum,point)=>[sum[0]+point[0],sum[1]+point[1]],[0,0])
-    const x=coordinates.length?(center[0]/coordinates.length+180)/360*mapWidth:mapWidth/2
-    const y=coordinates.length?(90-center[1]/coordinates.length)/180*mapHeight:mapHeight/2
+    const x=coordinates.length?center[0]/coordinates.length:0
+    const y=coordinates.length?center[1]/coordinates.length:0
     const name=geometry.properties.name
     const id=String(geometry.id??`name-${name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`)
-    return {id,name,paths:polygons.map(projectRing).filter(Boolean),x,y}
-  }).filter(country=>country.name&&country.paths.length).sort((a,b)=>a.name.localeCompare(b.name))
+    const countryGeometry:CountryGeometry={type:'MultiPolygon',coordinates:polygons}
+    return {id,name,geometry:countryGeometry,x,y}
+  }).filter(country=>country.name&&country.geometry.coordinates.length).sort((a,b)=>a.name.localeCompare(b.name))
 }
 
 function Globe({mode,onCountry,selectedCountry,selectedBrand,zoomed=false}:{mode:'trend'|'brand';onCountry:(country:{id:string;name:string})=>void;selectedCountry:string;selectedBrand:Brand|null;zoomed?:boolean}) {
   const [countries,setCountries]=useState<CountryShape[]>(decodedCountries??[])
   const [loadError,setLoadError]=useState(false)
   const [zoom,setZoom]=useState(zoomed?2.45:1)
+  const [rotation,setRotation]=useState(0)
   const [hovered,setHovered]=useState<CountryShape|null>(null)
-  const rotationRef=useRef(0)
   const dragging=useRef(false)
+  const pointerInside=useRef(false)
   const lastX=useRef(0)
-  const mapGroupRef=useRef<SVGGElement|null>(null)
   const selected=countries.find(country=>country.id===selectedCountry||country.name===selectedCountry)
-  const scale=zoom
-  const centerX=zoomed&&selected?selected.x:mapWidth/2
-  const centerY=zoomed&&selected?selected.y:mapHeight/2
+  const focusLongitude=zoomed&&selected?selected.x:rotation
+  const focusLatitude=zoomed&&selected?selected.y:0
+  const projection=useMemo(()=>geoOrthographic()
+    .scale(Math.min(mapWidth*.24,mapHeight*.46)*zoom)
+    .translate([mapWidth/2,mapHeight/2])
+    .rotate([-focusLongitude,-focusLatitude,0])
+    .clipAngle(90)
+    .precision(.35),[focusLatitude,focusLongitude,zoom])
+  const pathGenerator=useMemo(()=>geoPath(projection),[projection])
+  const countryPaths=useMemo(()=>countries.map(country=>({
+    country,
+    path:pathGenerator(country.geometry)??''
+  })),[countries,pathGenerator])
+  const spherePath=pathGenerator({type:'Sphere'})??''
+  const graticulePath=pathGenerator(geoGraticule10())??''
   useEffect(()=>{
     if(decodedCountries)return
     fetch(dataPath('countries-110m.json'))
@@ -131,23 +129,19 @@ function Globe({mode,onCountry,selectedCountry,selectedBrand,zoomed=false}:{mode
       .catch(()=>setLoadError(true))
   },[])
   useEffect(()=>{
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
+    if(zoomed||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
     let frame=0
     let last=0
-    const updateTransform=()=>{
-      mapGroupRef.current?.setAttribute('transform',makeMapTransform(rotationRef.current,centerX,centerY,scale,zoomed))
-    }
     const animate=(time:number)=>{
-      if(!dragging.current&&time-last>30){
-        rotationRef.current=(rotationRef.current+.35)%mapWidth
-        updateTransform()
+      if(!dragging.current&&!pointerInside.current&&time-last>60){
+        setRotation(value=>(value+.5)%360)
         last=time
       }
       frame=requestAnimationFrame(animate)
     }
     frame=requestAnimationFrame(animate)
     return()=>cancelAnimationFrame(frame)
-  },[centerX,centerY,scale,zoomed])
+  },[zoomed])
   const handleWheel=(event:React.WheelEvent<SVGSVGElement>)=>{
     event.preventDefault()
     setZoom(value=>Math.max(1,Math.min(4,value+(event.deltaY<0?.2:-.2))))
@@ -156,27 +150,22 @@ function Globe({mode,onCountry,selectedCountry,selectedBrand,zoomed=false}:{mode
     onCountry({id:country.id,name:country.name})
   }
   return <div className={`globe ${zoomed?'globe-zoomed':''}`}>
-    <svg viewBox={`0 0 ${mapWidth} ${mapHeight}`} aria-label="Rotating world map with clickable country borders" onWheel={handleWheel}
+    <svg viewBox={`0 0 ${mapWidth} ${mapHeight}`} role="group" aria-label="Rotating 3D globe with clickable country borders" onWheel={handleWheel}
+      onPointerEnter={()=>{pointerInside.current=true}} onPointerLeave={()=>{pointerInside.current=false}}
       onPointerDown={event=>{dragging.current=true;lastX.current=event.clientX;event.currentTarget.setPointerCapture(event.pointerId)}}
-      onPointerMove={event=>{if(dragging.current){rotationRef.current=(rotationRef.current-(event.clientX-lastX.current)*.7+mapWidth)%mapWidth;lastX.current=event.clientX;mapGroupRef.current?.setAttribute('transform',makeMapTransform(rotationRef.current,centerX,centerY,scale,zoomed))}}}
-      onPointerUp={()=>{dragging.current=false}}>
-      <defs><clipPath id="world-globe-clip"><ellipse cx={mapWidth/2} cy={mapHeight/2} rx={mapWidth*.48} ry={mapHeight*.46}/></clipPath><radialGradient id="ocean"><stop offset="0%" stopColor="#1b2a32"/><stop offset="100%" stopColor="#091116"/></radialGradient></defs>
-      <ellipse cx={mapWidth/2} cy={mapHeight/2} rx={mapWidth*.48} ry={mapHeight*.46} fill="url(#ocean)" stroke="#31444b"/>
-      <g clipPath="url(#world-globe-clip)">
-        <g ref={mapGroupRef} transform={makeMapTransform(0,centerX,centerY,scale,zoomed)}>
-          {[0,1,2].map(copy=><g key={copy} transform={`translate(${copy*mapWidth},0)`}>
-            {countries.map(country=>{
-            const isSelected=country.id===selectedCountry||country.name===selectedCountry
-            const hasMetric=mode==='trend'&&country.name==='Belgium'
-            return <path key={country.id} d={country.paths.join(' ')} className={`country-shape ${isSelected?'country-selected':''} ${hasMetric?'country-data':''}`}
-              onPointerEnter={()=>setHovered(country)} onPointerLeave={()=>setHovered(null)}
-              onClick={()=>choose(country)} aria-label={country.name} role="button" tabIndex={0}
-              onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();choose(country)}}}/>
-            })}
-          </g>)}
-        </g>
-      </g>
-      {[-90,-45,0,45,90].map(latitude=><ellipse key={latitude} cx={mapWidth/2} cy={mapHeight/2} rx={mapWidth*.48} ry={Math.cos(latitude*Math.PI/180)*mapHeight*.46} fill="none" stroke="#51666c" strokeOpacity=".17" pointerEvents="none"/>)}
+      onPointerMove={event=>{if(dragging.current){const delta=event.clientX-lastX.current;lastX.current=event.clientX;setRotation(value=>(value-delta/event.currentTarget.getBoundingClientRect().width*360+360)%360)}}}
+      onPointerUp={()=>{dragging.current=false}} onPointerCancel={()=>{dragging.current=false}}>
+      <defs><radialGradient id="ocean"><stop offset="0%" stopColor="#1b2a32"/><stop offset="100%" stopColor="#091116"/></radialGradient></defs>
+      <path d={spherePath} fill="url(#ocean)" stroke="#31444b" strokeWidth="1.5"/>
+      <path d={graticulePath} fill="none" stroke="#8ba1a5" strokeOpacity=".16" strokeWidth=".65" pointerEvents="none"/>
+      {countryPaths.map(({country,path})=>{
+        const isSelected=country.id===selectedCountry||country.name===selectedCountry
+        const hasMetric=mode==='trend'&&country.name==='Belgium'
+        return <path key={country.id} d={path} className={`country-shape ${isSelected?'country-selected':''} ${hasMetric?'country-data':''}`}
+          onPointerEnter={()=>setHovered(country)} onPointerLeave={()=>setHovered(null)}
+          onClick={()=>choose(country)} aria-label={country.name} aria-pressed={isSelected} role="button" tabIndex={0}
+          onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();choose(country)}}}/>
+      })}
     </svg>
     <div className="globe-controls"><button aria-label="Zoom out" onClick={()=>setZoom(value=>Math.max(1,value-.25))}>−</button><button aria-label="Zoom in" onClick={()=>setZoom(value=>Math.min(4,value+.25))}>+</button></div>
     <div className="globe-tag"><span className="tag-dot"/>{loadError?'Map data could not load':countries.length?`${countries.length} countries & territories · drag to rotate · scroll to zoom`:'Loading country boundaries…'}</div>
