@@ -1,0 +1,48 @@
+# ---------------------------------------------------------------
+# Fichiers qui restent UNIQUEMENT sur l'ordinateur de Hugo
+# (jamais envoyés sur GitHub)
+# ---------------------------------------------------------------
+
+# Le brief / prompt du projet
+Prompt*.md
+prompt*.md
+*prompt*.md
+*Prompt*.md
+
+# Suivi de travail interne
+PROGRESS.md
+DECISIONS.md
+
+# Notes personnelles
+notes/
+NOTES.md
+*.notes.md
+private/
+prive/
+
+# Clés, mots de passe, jetons
+.env
+.env.*
+*.key
+*.pem
+*.p12
+secrets/
+credentials*.json
+*token*
+
+# Données non redistribuables (cours de bourse, rapports sous licence...)
+data-private/
+data/private/
+data/restricted/
+data/raw-restricted/
+
+# Fichiers techniques inutiles
+.DS_Store
+node_modules/
+dist/
+.cache/
+.vite/
+*.log
+.vscode/
+.idea/
+.claude/
