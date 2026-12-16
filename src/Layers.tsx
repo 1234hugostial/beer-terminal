@@ -30,6 +30,7 @@ export const TRENDS:Trend[]=[
   {id:'consumption',name:'Beer volume · long term',definition:'Change in beer consumed between the first and last year available. Periods differ: check the years for each country.',kind:'change',get:c=>change(c,'beer_volume_hl')},
   {id:'per-capita',name:'Consumption per capita',definition:'Change in litres of beer per person between the first and last year available. Periods differ by country, and the report does not explain its per capita method, and some values differ from volume divided by population.',kind:'change',get:c=>change(c,'beer_volume_per_capita_liters')},
   {id:'hops',name:'Hop crop · 2023 to 2024',definition:'Change in hop production in tonnes (BarthHaas). Only hop-growing countries are covered.',kind:'change',get:c=>c?.hops&&c.hops.production2023?{value:(c.hops.production2024/c.hops.production2023-1)*100,from:'2023',to:'2024'}:null},
+  {id:'drinking',name:'Beer drinking per adult · 2019 to 2022',definition:'Change in litres of pure alcohol drunk as beer per person aged 15+ (WHO, recorded consumption). 2022 is the latest year in this series.',kind:'change',get:c=>change(c,'beer_alcohol_per_adult_liters')},
   {id:'alcohol-free',name:'Alcohol-free beer share',definition:'Share of alcohol-free beer in beer consumption. Only a few countries are published, from different sources and years, so compare with care.',kind:'share',get:c=>c?.alcoholFree?{value:c.alcoholFree.share,from:c.alcoholFree.source,to:c.alcoholFree.label}:null}
 ]
 

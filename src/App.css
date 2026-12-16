@@ -56,3 +56,7 @@ nav{display:flex;align-self:stretch;gap:28px}nav button{border:0;background:none
 .globe-zoomed,.globe-zoomed svg{overflow:hidden}
 .country-shape:focus{outline:none}.country-shape:focus-visible{stroke:#ffe0a6;stroke-width:2}.legend-row{display:flex;align-items:center;gap:6px}.legend-row b{width:10px;height:10px;border-radius:2px;display:inline-block}.layer-card{border:1px solid var(--border);background:var(--panel);border-radius:9px;padding:14px;margin-top:12px}.layer-card .text-card{margin-top:4px}.map-legend{pointer-events:none}
 .world-layout,.trend-layout{height:auto}.globe-panel,.trend-main{height:auto;min-height:660px;padding-bottom:28px}
+
+.country-map-card{grid-template-columns:minmax(0,3fr) minmax(180px,1fr)}.country-map-card .globe{height:min(62vh,540px)}@media(max-width:900px){.country-map-card{grid-template-columns:1fr}.country-map-card .globe{height:340px}}
+.report dd a,.trend-aside dd a{color:#dfa654}
+@media(max-width:620px){.country-map-card .map-legend{display:none}}

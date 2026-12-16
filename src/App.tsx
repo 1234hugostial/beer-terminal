@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
 import { Command, Moon, Sun, Search, ArrowUpRight, ChevronRight } from 'lucide-react'
-import { geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
+import { geoArea, geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
 import './App.css'
 import { CompanyEvolution, CountryLayers, TRENDS, brandLayer, brandNames, companyLayer, trendLayer, type LayerMode, type MapLayer } from './Layers'
 import { BREWER_NAMES, BrewerData, CompareTable, CountryData, NewsPage, RANGE_LABELS, formatPoint, latest, libraryIndicators, type Companies, type Library } from './Library'
@@ -111,10 +111,21 @@ function decodeTopology(topology:Topology):CountryShape[] {
   }).filter(country=>country.name&&country.geometry.coordinates.length).sort((a,b)=>a.name.localeCompare(b.name))
 }
 
+// Centre and zoom that frame the country's largest landmass, so overseas territories do not pull the view away.
+function focusOf(country:CountryShape) {
+  const polygons=country.geometry.coordinates.map(coordinates=>({type:'Polygon' as const,coordinates}))
+  const main=polygons.reduce((best,p)=>geoArea(p)>geoArea(best)?p:best)
+  const centre=geoCentroid(main)
+  const radius=Math.min(1.2,Math.max(...main.coordinates[0].map(point=>geoDistance(centre,point as [number,number]))))
+  const baseScale=Math.min(mapWidth*.24,mapHeight*.46)
+  return {centre,zoom:Math.max(1,Math.min(14,mapHeight*.38/Math.sin(radius)/baseScale))}
+}
+
 function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,values,indicatorDefinition,year,countryIds}:{mode:'trend'|'brand'|'company'|'indicator';layer:MapLayer|null;onCountry:(country:{id:string;name:string})=>void;selectedCountry:string;zoomed?:boolean;indicator:string;values:Map<string,number>;indicatorDefinition:IndicatorDefinition|null;year:number;countryIds:Map<string,string>}) {
   const [countries,setCountries]=useState<CountryShape[]>(decodedCountries??[])
   const [loadError,setLoadError]=useState(false)
-  const [zoom,setZoom]=useState(zoomed?2.45:1)
+  const [zoom,setZoom]=useState(1)
+  const [progress,setProgress]=useState(0)
   const [rotation,setRotation]=useState(0)
   const [latitudeRotation,setLatitudeRotation]=useState(0)
   const [isRotating,setIsRotating]=useState(!zoomed)
@@ -123,14 +134,31 @@ function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,valu
   const pointerInside=useRef(false)
   const lastPointer=useRef({x:0,y:0})
   const selected=countries.find(country=>country.id===selectedCountry||country.name===selectedCountry)
-  const focusLongitude=(zoomed&&selected?selected.x:0)+rotation
-  const focusLatitude=(zoomed&&selected?selected.y:0)+latitudeRotation
+  const focus=useMemo(()=>zoomed&&selected?focusOf(selected):null,[zoomed,selected])
+  // Fly from a whole-globe view to the selected country.
+  useEffect(()=>{
+    if(!focus)return
+    setRotation(0);setLatitudeRotation(0);setZoom(1)
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){setProgress(1);return}
+    let frame=0, start=0
+    const step=(time:number)=>{
+      start||=time
+      const t=Math.min(1,(time-start)/1100)
+      setProgress(1-Math.pow(1-t,3))
+      if(t<1)frame=requestAnimationFrame(step)
+    }
+    setProgress(0);frame=requestAnimationFrame(step)
+    return()=>cancelAnimationFrame(frame)
+  },[focus])
+  const scaleFactor=zoom*(focus?1+(focus.zoom-1)*progress:1)
+  const focusLongitude=(focus?focus.centre[0]-60*(1-progress):0)+rotation
+  const focusLatitude=(focus?focus.centre[1]*progress:0)+latitudeRotation
   const projection=useMemo(()=>geoOrthographic()
-    .scale(Math.min(mapWidth*.24,mapHeight*.46)*zoom)
+    .scale(Math.min(mapWidth*.24,mapHeight*.46)*scaleFactor)
     .translate([mapWidth/2,mapHeight/2])
     .rotate([-focusLongitude,-focusLatitude,0])
     .clipAngle(90)
-    .precision(.35),[focusLatitude,focusLongitude,zoom])
+    .precision(.35),[focusLatitude,focusLongitude,scaleFactor])
   const pathGenerator=useMemo(()=>geoPath(projection),[projection])
   const countryPaths=useMemo(()=>countries.map(country=>({
     country,
@@ -171,7 +199,7 @@ function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,valu
   }
   const handleWheel=(event:React.WheelEvent<SVGSVGElement>)=>{
     event.preventDefault()
-    setZoom(value=>Math.max(1,Math.min(4,value+(event.deltaY<0?.2:-.2))))
+    setZoom(value=>Math.max(zoomed?.2:1,Math.min(4,value+(event.deltaY<0?.2:-.2))))
   }
   const choose=(country:CountryShape)=>{
     onCountry({id:country.id,name:country.name})
@@ -185,8 +213,8 @@ function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,valu
         const deltaX=event.clientX-lastPointer.current.x
         const deltaY=event.clientY-lastPointer.current.y
         lastPointer.current={x:event.clientX,y:event.clientY}
-        setRotation(value=>(value-deltaX/bounds.width*360+360)%360)
-        setLatitudeRotation(value=>((value+deltaY/bounds.height*180+540)%360)-180)
+        setRotation(value=>(value-deltaX/bounds.width*360/scaleFactor+360)%360)
+        setLatitudeRotation(value=>((value+deltaY/bounds.height*180/scaleFactor+540)%360)-180)
       }}}
       onPointerUp={()=>{dragging.current=false}} onPointerCancel={()=>{dragging.current=false}}>
       <defs><radialGradient id="ocean"><stop offset="0%" stopColor="#1b2a32"/><stop offset="100%" stopColor="#091116"/></radialGradient></defs>
@@ -203,8 +231,8 @@ function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,valu
           onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();choose(country)}}}/>
       })}
     </svg>
-    <div className="globe-controls"><button aria-label="Zoom out" onClick={()=>setZoom(value=>Math.max(.85,value-.25))}>−</button><button aria-label="Zoom in" onClick={()=>setZoom(value=>Math.min(4,value+.25))}>+</button><button aria-label={isRotating?'Pause globe rotation':'Resume globe rotation'} onClick={()=>setIsRotating(value=>!value)}>{isRotating?'Ⅱ':'▶'}</button></div>
-    <div className="globe-tag"><span className="tag-dot"/>{loadError?'Map data could not load':countries.length?`${countries.length} countries & territories · drag to rotate · scroll to zoom`:'Loading country boundaries…'}</div>
+    <div className="globe-controls"><button aria-label="Zoom out" onClick={()=>setZoom(value=>Math.max(zoomed?.2:.85,value-.25))}>−</button><button aria-label="Zoom in" onClick={()=>setZoom(value=>Math.min(4,value+.25))}>+</button><button aria-label={isRotating?'Pause globe rotation':'Resume globe rotation'} onClick={()=>setIsRotating(value=>!value)}>{isRotating?'Ⅱ':'▶'}</button></div>
+    <div className="globe-tag"><span className="tag-dot"/>{loadError?'Map data could not load':countries.length?(zoomed&&!selected?'This territory is too small to appear on the map':`${countries.length} countries & territories · drag to rotate · scroll to zoom`):'Loading country boundaries…'}</div>
     {mode==='indicator'&&indicatorDefinition&&<div className="map-legend" aria-label={`${indicatorDefinition.label} color scale for ${year}`}>
       <span>{indicatorDefinition.label} · {year}</span><div><small>{numericValues.length?show(minimum,indicator,3):'No data'}</small><i/><small>{numericValues.length?show(maximum,indicator,3):'Unavailable'}</small></div>
       <small>{values.size} countries · missing values shown in grey</small>
@@ -339,6 +367,7 @@ function App() {
   useEffect(()=>{
     if(!indicatorYears.includes(selectedYear)&&indicatorYears.length)setSelectedYear(indicatorYears.at(-1)!)
   },[indicatorYears,selectedYear])
+  useEffect(()=>{window.scrollTo(0,0)},[view,selectedCountry])
   if(!slice||!library||!companies)return <main className="loading"><div className="loading-mark">BT</div><p>Loading terminal data…</p></main>
   const layer=mapMode==='trend'?trendLayer(library,trendId):mapMode==='brand'?brandLayer(library,selectedBrandId):mapMode==='company'?companyLayer(library,companyId):null
   const trend=TRENDS.find(t=>t.id===trendId)??TRENDS[0]
@@ -408,8 +437,8 @@ function App() {
       {view==='country'&&<main className="report">
         <div className="breadcrumb"><button className="breadcrumb-link" onClick={()=>setView('world')}>World</button><ChevronRight size={12}/> <strong>{selectedCountry}</strong></div>
         <section className="report-header"><div><div className="eyebrow">Country report · {countryProfile?.priority??'Map profile'}</div><h1>{selectedCountry}</h1><p>{countryProfile?.coverage??'Geographic profile'} · Source date: {countryProfile?.dataAsOf??'Not available'}</p></div><div className="header-actions"><button onClick={()=>setView('world')}>Back to globe <ChevronRight size={14}/></button></div></section>
-        <section className="country-map-card"><Globe mode={mapMode} layer={layer} selectedCountry={selectedCountry} onCountry={country=>setSelectedCountry(country.name)} zoomed indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/><div><span className="card-label">Map detail</span><strong>{selectedCountry}</strong><p>Country boundary from Natural Earth. Subnational market data and brewery locations are shown only when verified.</p><StatusBadge status={countryProfile?.status??'N/A'}/></div></section>
-        <div className="metrics-grid">{([['Beer production','beer_production_hl_barthhaas','hl'],['Consumption per capita','beer_volume_per_capita_liters','L'],['Consumption volume','beer_volume_hl','hl'],['Beer share of alcohol','beer_share_of_alcohol_range','']] as const).map(([title,id,unit])=>{
+        <section className="country-map-card"><Globe mode={mapMode} layer={layer} selectedCountry={selectedCountry} onCountry={country=>setSelectedCountry(country.name)} zoomed indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/><div><span className="card-label">Map detail</span><strong>{selectedCountry}</strong><p>{countryProfile&&countryProfile.coverage.includes('not drawn')?'This territory is too small to appear on the map.':'Drag to move, use + and − to zoom, or click a neighbouring country.'}</p><StatusBadge status={countryProfile?.status??'N/A'}/></div></section>
+        <div className="metrics-grid">{([['Beer production','beer_production_hl_barthhaas','hl'],['Consumption per capita','beer_volume_per_capita_liters','L'],['Consumption volume','beer_volume_hl','hl'],['Beer drinking per adult (pure alcohol)','beer_alcohol_per_adult_liters','L']] as const).map(([title,id,unit])=>{
           const point=latest(Object.values(library.countries).find(c=>c.name===selectedCountry),id)
           return <Metric key={id} label={point?`${title} · ${point.y}`:title} value={point?`${formatPoint(point)} ${unit}`:'Not available'} status={point?'Third-party':'N/A'}/>
         })}</div>
@@ -421,12 +450,11 @@ function App() {
             <span>World source estimate: {officialWorldBenchmark?.toLocaleString(undefined,{maximumSignificantDigits:5})??'Not available'} {selectedIndicator?.unit??''}</span>
             <span>Country mean: {worldAverage?.toLocaleString(undefined,{maximumSignificantDigits:5})??'Not available'} {selectedIndicator?.unit??''}</span>
           </div>
-          {selectedIndicatorId==='beer_share_of_alcohol_range'?null:countryIndicatorHistory.length?<div className="country-indicator-chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={countryIndicatorHistory} margin={{top:8,right:18,bottom:0,left:8}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="year" stroke="var(--muted)" tickLine={false}/><YAxis stroke="var(--muted)" tickLine={false} width={64}/><Tooltip contentStyle={{background:'var(--panel)',border:'1px solid var(--border)',borderRadius:8}}/><Line type="monotone" dataKey="country" name={selectedCountry} stroke="#dfa654" strokeWidth={2.5} connectNulls={false} dot={false}/><Line type="monotone" dataKey="world" name="Country mean" stroke="#76a899" strokeWidth={1.5} connectNulls dot={false}/></LineChart></ResponsiveContainer></div>:<div className="indicator-empty">Historical values for this country are not available in the downloaded source series.</div>}
+          {selectedIndicatorId==='beer_share_of_alcohol_range'?null:countryIndicatorHistory.length?<div className="country-indicator-chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={countryIndicatorHistory} margin={{top:8,right:18,bottom:0,left:8}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="year" stroke="var(--muted)" tickLine={false}/><YAxis stroke="var(--muted)" tickLine={false} width={64} tickFormatter={v=>Intl.NumberFormat('en',{notation:'compact'}).format(v)}/><Tooltip contentStyle={{background:'var(--panel)',border:'1px solid var(--border)',borderRadius:8}}/><Line type="monotone" dataKey="country" name={selectedCountry} stroke="#dfa654" strokeWidth={2.5} connectNulls={false} dot={false}/><Line type="monotone" dataKey="world" name="Country mean" stroke="#76a899" strokeWidth={1.5} connectNulls dot={false}/></LineChart></ResponsiveContainer></div>:<div className="indicator-empty">Historical values for this country are not available in the downloaded source series.</div>}
           <p className="indicator-provenance">{selectedIndicator?.description} {selectedIndicator?.sourceUrl&&<>Source: <a href={selectedIndicator.sourceUrl} target="_blank" rel="noreferrer">{selectedIndicator.publisher}{selectedIndicator.worldBankCode&&` · indicator ${selectedIndicator.worldBankCode}`}<ArrowUpRight size={12}/></a></>} Collection date: {selectedIndicatorSeries?.retrievedAt??'Not downloaded'}</p>
         </section>
         <CountryLayers library={library} name={selectedCountry}/>
         <CountryData key={selectedCountry} library={library} name={selectedCountry} breweryFile={breweries}/>
-        <SourceSection sources={sources}/>
       </main>}
       {view==='company'&&<main className="report">
         <div className="breadcrumb">Companies</div>
@@ -436,7 +464,7 @@ function App() {
         <section className="company-grid"><article className="content-card chart-card"><div className="card-heading"><div><div className="card-label">Published revenue</div><h2>USD billions</h2></div><StatusBadge status="Reported"/></div><div className="chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={slice.company.financials} margin={{top:8,right:12,bottom:0,left:-18}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="year" stroke="var(--muted)" tickLine={false}/><YAxis stroke="var(--muted)" tickLine={false} domain={[40,65]}/><Tooltip contentStyle={{background:'var(--panel)',border:'1px solid var(--border)',borderRadius:8}}/><Line type="monotone" dataKey="revenue" stroke="#dfa654" strokeWidth={2.5} dot={{r:3,fill:'#dfa654'}}/></LineChart></ResponsiveContainer></div><p className="so-what"><strong>So what?</strong> Revenue recovered after 2020, but 2024 alone cannot separate organic mix, FX and perimeter effects.</p></article><article className="content-card thesis-card"><div className="card-label">In one minute</div><p>{slice.company.summary}</p><div className="cases"><div><span>Bull case</span><p>{slice.company.bullCase}</p></div><div><span>Bear case</span><p>{slice.company.bearCase}</p></div></div><div className="question"><span>Central question</span><strong>{slice.company.centralQuestion}</strong></div></article></section>
         <SourceSection sources={sources}/>
       </main>}
-      {view==='trend'&&<main className="trend-layout"><section className="trend-main"><div className="breadcrumb">Trends <ChevronRight size={12}/> <strong>{trend.name}</strong></div><div className="eyebrow">Trend map</div><h1>{trend.name}</h1><p className="trend-definition">{trend.definition}</p><div className="map-toolbar">{trendSelect}</div><Globe mode="trend" layer={trendLayer(library,trendId)} selectedCountry={selectedCountry} onCountry={country=>setSelectedCountry(country.name)} indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/></section><aside className="trend-aside"><div className="panel-heading"><div><span>Click a country on the map</span><h2>Country detail</h2></div></div><CountryLayers library={library} name={selectedCountry} onOpen={()=>setView('country')}/>{trendId==='alcohol-free'&&<>{slice.trend.evidenceFor.map(item=><div className="evidence" key={item}><span className="evidence-positive">For</span><p>{item}</p></div>)}{slice.trend.evidenceAgainst.map(item=><div className="evidence" key={item}><span className="evidence-negative">Against</span><p>{item}</p></div>)}</>}</aside></main>}
+      {view==='trend'&&<main className="trend-layout"><section className="trend-main"><div className="breadcrumb">Trends <ChevronRight size={12}/> <strong>{trend.name}</strong></div><div className="eyebrow">Trend map</div><h1>{trend.name}</h1><p className="trend-definition">{trend.definition}</p><div className="map-toolbar">{trendSelect}</div><Globe mode="trend" layer={trendLayer(library,trendId)} selectedCountry={selectedCountry} onCountry={country=>{setSelectedCountry(country.name);setView('country')}} indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/></section><aside className="trend-aside"><div className="panel-heading"><div><span>Click a country on the map</span><h2>Country detail</h2></div></div><CountryLayers library={library} name={selectedCountry} onOpen={()=>setView('country')}/>{trendId==='alcohol-free'&&<>{slice.trend.evidenceFor.map(item=><div className="evidence" key={item}><span className="evidence-positive">For</span><p>{item}</p></div>)}{slice.trend.evidenceAgainst.map(item=><div className="evidence" key={item}><span className="evidence-negative">Against</span><p>{item}</p></div>)}</>}</aside></main>}
       {view==='compare'&&<main className="report">
         <div className="breadcrumb"><button className="breadcrumb-link" onClick={()=>setView('world')}>World</button><ChevronRight size={12}/><strong>Compare countries</strong></div>
         <section className="report-header"><div><div className="eyebrow">Country comparison · up to four</div><h1>Compare markets</h1><p>Compare available, sourced indicators side by side. Missing data stays explicit.</p></div></section>
