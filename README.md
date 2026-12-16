@@ -18,8 +18,14 @@ Pour vérifier la version publiable, taper `npm run build`.
 - Le globe tourne automatiquement. Faites-le glisser pour le tourner à la main.
 - Utilisez la roulette de la souris ou les boutons `+` / `−` pour zoomer.
 - Cliquez sur un pays pour ouvrir sa fiche et la carte zoomée.
+- La rubrique **Countries** contient les 177 pays et territoires dessinés sur la carte, avec recherche et fiches.
+- La rubrique **Compare** permet de comparer jusqu'à quatre pays.
 - Le sélecteur **Trend / Brand** permet de choisir une tendance ou une marque AB InBev.
 - Les données de présence géographique des marques ne sont pas encore vérifiées : le mode Brand n'affirme donc pas qu'une marque est distribuée dans un pays.
+
+## Couverture des données
+
+Les fiches de tous les territoires sont disponibles, mais cela ne signifie pas que leurs statistiques sectorielles sont déjà collectées. La plupart des indicateurs de marché, de démographie et de réglementation sont `Not available` jusqu'à vérification par une source. La liste JSON des profils indique explicitement les lacunes par pays; elle ne crée pas de chiffres fictifs.
 
 ## Sources cartographiques
 

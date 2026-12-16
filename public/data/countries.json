@@ -1,0 +1,7088 @@
+{
+  "asOf": "2026-12-16",
+  "sourceId": "source_natural_earth_world_atlas",
+  "records": [
+    {
+      "id": "242",
+      "name": "Fiji",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "834",
+      "name": "Tanzania",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "732",
+      "name": "W. Sahara",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "124",
+      "name": "Canada",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "840",
+      "name": "United States of America",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "398",
+      "name": "Kazakhstan",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "860",
+      "name": "Uzbekistan",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "598",
+      "name": "Papua New Guinea",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "360",
+      "name": "Indonesia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "032",
+      "name": "Argentina",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "152",
+      "name": "Chile",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "180",
+      "name": "Dem. Rep. Congo",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "706",
+      "name": "Somalia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "404",
+      "name": "Kenya",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "729",
+      "name": "Sudan",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "148",
+      "name": "Chad",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "332",
+      "name": "Haiti",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "214",
+      "name": "Dominican Rep.",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "643",
+      "name": "Russia",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "044",
+      "name": "Bahamas",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "238",
+      "name": "Falkland Is.",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "578",
+      "name": "Norway",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "304",
+      "name": "Greenland",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "260",
+      "name": "Fr. S. Antarctic Lands",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "626",
+      "name": "Timor-Leste",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "710",
+      "name": "South Africa",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "426",
+      "name": "Lesotho",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "484",
+      "name": "Mexico",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "858",
+      "name": "Uruguay",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "076",
+      "name": "Brazil",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "068",
+      "name": "Bolivia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "604",
+      "name": "Peru",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "170",
+      "name": "Colombia",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "591",
+      "name": "Panama",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "188",
+      "name": "Costa Rica",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "558",
+      "name": "Nicaragua",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "340",
+      "name": "Honduras",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "222",
+      "name": "El Salvador",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "320",
+      "name": "Guatemala",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "084",
+      "name": "Belize",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "862",
+      "name": "Venezuela",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "328",
+      "name": "Guyana",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "740",
+      "name": "Suriname",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "250",
+      "name": "France",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "218",
+      "name": "Ecuador",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "630",
+      "name": "Puerto Rico",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "388",
+      "name": "Jamaica",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "192",
+      "name": "Cuba",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "716",
+      "name": "Zimbabwe",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "072",
+      "name": "Botswana",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "516",
+      "name": "Namibia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "686",
+      "name": "Senegal",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "466",
+      "name": "Mali",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "478",
+      "name": "Mauritania",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "204",
+      "name": "Benin",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "562",
+      "name": "Niger",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "566",
+      "name": "Nigeria",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "120",
+      "name": "Cameroon",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "768",
+      "name": "Togo",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "288",
+      "name": "Ghana",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "384",
+      "name": "Côte d'Ivoire",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "324",
+      "name": "Guinea",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "624",
+      "name": "Guinea-Bissau",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "430",
+      "name": "Liberia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "694",
+      "name": "Sierra Leone",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "854",
+      "name": "Burkina Faso",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "140",
+      "name": "Central African Rep.",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "178",
+      "name": "Congo",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "266",
+      "name": "Gabon",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "226",
+      "name": "Eq. Guinea",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "894",
+      "name": "Zambia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "454",
+      "name": "Malawi",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "508",
+      "name": "Mozambique",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "748",
+      "name": "eSwatini",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "024",
+      "name": "Angola",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "108",
+      "name": "Burundi",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "376",
+      "name": "Israel",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "422",
+      "name": "Lebanon",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "450",
+      "name": "Madagascar",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "275",
+      "name": "Palestine",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "270",
+      "name": "Gambia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "788",
+      "name": "Tunisia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "012",
+      "name": "Algeria",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "400",
+      "name": "Jordan",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "784",
+      "name": "United Arab Emirates",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "634",
+      "name": "Qatar",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "414",
+      "name": "Kuwait",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "368",
+      "name": "Iraq",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "512",
+      "name": "Oman",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "548",
+      "name": "Vanuatu",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "116",
+      "name": "Cambodia",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "764",
+      "name": "Thailand",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "418",
+      "name": "Laos",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "104",
+      "name": "Myanmar",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "704",
+      "name": "Vietnam",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "408",
+      "name": "North Korea",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "410",
+      "name": "South Korea",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "496",
+      "name": "Mongolia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "356",
+      "name": "India",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "050",
+      "name": "Bangladesh",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "064",
+      "name": "Bhutan",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "524",
+      "name": "Nepal",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "586",
+      "name": "Pakistan",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "004",
+      "name": "Afghanistan",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "762",
+      "name": "Tajikistan",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "417",
+      "name": "Kyrgyzstan",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "795",
+      "name": "Turkmenistan",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "364",
+      "name": "Iran",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "760",
+      "name": "Syria",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "051",
+      "name": "Armenia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "752",
+      "name": "Sweden",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "112",
+      "name": "Belarus",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "804",
+      "name": "Ukraine",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "616",
+      "name": "Poland",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "040",
+      "name": "Austria",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "348",
+      "name": "Hungary",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "498",
+      "name": "Moldova",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "642",
+      "name": "Romania",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "440",
+      "name": "Lithuania",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "428",
+      "name": "Latvia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "233",
+      "name": "Estonia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "276",
+      "name": "Germany",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "100",
+      "name": "Bulgaria",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "300",
+      "name": "Greece",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "792",
+      "name": "Turkey",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "008",
+      "name": "Albania",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "191",
+      "name": "Croatia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "756",
+      "name": "Switzerland",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "442",
+      "name": "Luxembourg",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "056",
+      "name": "Belgium",
+      "priority": "A",
+      "dataAsOf": "2026-12-16",
+      "coverage": "Partial vertical-slice data",
+      "status": "Estimate",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": "AB InBev",
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_belgium_legal_excise",
+        "source_eu_alcohol_definition",
+        "source_who_belgium"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "528",
+      "name": "Netherlands",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "620",
+      "name": "Portugal",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "724",
+      "name": "Spain",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "372",
+      "name": "Ireland",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "540",
+      "name": "New Caledonia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "090",
+      "name": "Solomon Is.",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "554",
+      "name": "New Zealand",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "036",
+      "name": "Australia",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "144",
+      "name": "Sri Lanka",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "156",
+      "name": "China",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "158",
+      "name": "Taiwan",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "380",
+      "name": "Italy",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "208",
+      "name": "Denmark",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "826",
+      "name": "United Kingdom",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "352",
+      "name": "Iceland",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "031",
+      "name": "Azerbaijan",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "268",
+      "name": "Georgia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "608",
+      "name": "Philippines",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "458",
+      "name": "Malaysia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "096",
+      "name": "Brunei",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "705",
+      "name": "Slovenia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "246",
+      "name": "Finland",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "703",
+      "name": "Slovakia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "203",
+      "name": "Czechia",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "232",
+      "name": "Eritrea",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "392",
+      "name": "Japan",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "600",
+      "name": "Paraguay",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "887",
+      "name": "Yemen",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "682",
+      "name": "Saudi Arabia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "010",
+      "name": "Antarctica",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "name-n-cyprus",
+      "name": "N. Cyprus",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "196",
+      "name": "Cyprus",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "504",
+      "name": "Morocco",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "818",
+      "name": "Egypt",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "434",
+      "name": "Libya",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "231",
+      "name": "Ethiopia",
+      "priority": "Key market",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "262",
+      "name": "Djibouti",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "name-somaliland",
+      "name": "Somaliland",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "800",
+      "name": "Uganda",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "646",
+      "name": "Rwanda",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "070",
+      "name": "Bosnia and Herz.",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "807",
+      "name": "Macedonia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "688",
+      "name": "Serbia",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "499",
+      "name": "Montenegro",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "name-kosovo",
+      "name": "Kosovo",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "780",
+      "name": "Trinidad and Tobago",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    },
+    {
+      "id": "728",
+      "name": "S. Sudan",
+      "priority": "Summary",
+      "dataAsOf": null,
+      "coverage": "Geography only",
+      "status": "N/A",
+      "market": {
+        "volumeHl": null,
+        "valueEur": null,
+        "perCapitaLiters": null,
+        "cagr10yPct": null,
+        "forecast5yPct": null,
+        "premiumSharePct": null,
+        "alcoholFreeSharePct": null,
+        "leader": null,
+        "leaderSharePct": null
+      },
+      "regulation": {
+        "excise": null,
+        "vat": null,
+        "minimumPrice": null,
+        "legalAge": null,
+        "advertising": null,
+        "sourceIds": []
+      },
+      "sourceIds": [
+        "source_natural_earth_world_atlas"
+      ],
+      "dataGaps": [
+        "Beer market volume and value",
+        "Per-capita consumption",
+        "Market shares and channels",
+        "Demographics and affordability",
+        "Country-specific T02 intensity",
+        "Alcohol excise, VAT and regulation",
+        "Verified breweries and brands",
+        "Recent sector news"
+      ]
+    }
+  ]
+}
