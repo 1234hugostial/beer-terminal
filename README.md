@@ -47,3 +47,5 @@ Pour autoriser le premier déploiement, ouvrir **Settings → Pages**, choisir *
 ## Données bière intégrées
 
 `public/data/library.json`, `breweries.json` et `companies.json` alimentent les fiches pays, la carte, la comparaison, les brasseurs et les actualités. Sources : classeur `base_mondiale_biere.xlsx` et `data_points_biere.csv`, BarthHaas Hop Report 2024/2025 (chiffres cités avec la source, le PDF n'est pas publié ici), Our World in Data (tranches lues sur la carte, CC BY), Open Brewery DB, et `data/companies/tier-a`. Les valeurs issues d'une lecture automatique sont à contrôler avant toute présentation.
+
+Marques par pays, bière sans alcool et croissance Kirin (17/12/2026) : ajoutées depuis des pages de brasseurs, des dépôts SEC, Wikipedia et la presse, avec la source de chaque ligne dans `library.json`. Listes partielles, à vérifier avant présentation.

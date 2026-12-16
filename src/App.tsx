@@ -393,7 +393,7 @@ function App() {
           <ol className="briefing">
             <li><span>01</span><div><strong>Every mapped country can be selected</strong><p>Beer data shows its source and year; gaps stay “Not available”.</p></div></li>
             <li><span>02</span><div><strong>Alcohol-free growth is a hypothesis to test</strong><p>Category growth does not automatically mean better brewer margins.</p></div></li>
-            <li><span>03</span><div><strong>Brand coverage is partial</strong><p>Only AB InBev brands are sourced by country. A grey country does not mean the brand is absent.</p></div></li>
+            <li><span>03</span><div><strong>Brand coverage is partial</strong><p>A grey country does not mean a brand is not sold there.</p></div></li>
             <li><span>04</span><div><strong>Country comparison is available</strong><p>Compare the structure and clearly identify the data gaps.</p></div></li>
             <li><span>05</span><div><strong>The globe keeps turning</strong><p>Drag it to rotate, or click a country to open its profile.</p></div></li>
           </ol><button className="text-card" onClick={()=>setView('countries')}><span>Browse countries <small>{countryRecords.length} profiles</small></span><ArrowUpRight size={18}/></button>

@@ -7,6 +7,8 @@ export type Point = { i:string; y:string; v:string; u?:string; s?:string; st?:st
 type Hops = { acreage2023:number; production2023:number; alpha2023:number; acreage2024:number; production2024:number; alpha2024:number }
 export type LibCountry = {
   name:string; mapId:string|null; points:Point[]; hops?:Hops
+  kirinGrowth?:number
+  alcoholFree?:{share:number; label:string; source:string; url:string}
   profile?:Record<string,string|number>
   abiBrands?:Array<{brand:string; year:number; source_url:string; verification_status:string}>
 }
@@ -16,6 +18,7 @@ export type Library = {
   countries:Record<string,LibCountry>
   brewers:Array<{rank:number; name:string; country:string; volumeMhl:number; sharePct:number}>
   news:Array<Record<string,string>>
+  brands:Array<{company:string; iso:string; brand:string; source:string; url:string}>
   contradictions:Array<Record<string,string|number>>
   world:{productionHl:Record<string,number>; continents:Record<string,number[]>}
 }
@@ -63,8 +66,7 @@ export function formatPoint(point:Point) {
   if(point.i==='beer_share_of_alcohol_range'||Number.isNaN(Number(point.v)))return point.v
   return fmt(point.v)
 }
-const STATUS:Record<string,string>={'vérifié':'Verified','confirmé par tiers':'Third-party','estimé':'Estimate','non vérifié':'Unverified'}
-const statusText=(s?:string)=>s?STATUS[s]??s:'Reported'
+const statusText=(s?:string)=>s??'Reported'
 const years=(y:string)=>Number(y.slice(-4))
 
 // Series of one indicator for one country: one value per year, the first source wins.
@@ -133,7 +135,7 @@ export function CountryData({library,name,breweryFile}:{library:Library;name:str
     <section className="country-analysis-grid">
       <article className="content-card"><div className="card-label">Regulation &amp; market structure</div>{profile.length?<dl className="lib-dl">{profile.map(([key,text])=><div key={key}><dt>{text}</dt><dd>{String(country.profile![key])}</dd></div>)}</dl>:<p>Not available.</p>}
         {country.profile?.regulation_source_url&&<a href={String(country.profile.regulation_source_url)} target="_blank" rel="noreferrer">{String(country.profile.regulation_source??'Source')}</a>}</article>
-      <article className="content-card"><div className="card-label">AB InBev brands</div>{country.abiBrands?.length?<p>{country.abiBrands.map(b=>b.brand).join(' · ')}<br/><a href={country.abiBrands[0].source_url} target="_blank" rel="noreferrer">SEC filing, {country.abiBrands[0].year} (partial list)</a></p>:<p>Not available.</p>}
+      <article className="content-card"><div className="card-label">Brands linked to this country</div>{(()=>{const list=library.brands.filter(x=>x.iso===code&&x.company!=='ambev'&&x.company!=='bud_apac');return list.length?<><dl className="lib-dl">{[...new Set(list.map(x=>x.company))].map(company=><div key={company}><dt>{BREWER_NAMES[company]}</dt><dd>{list.filter(x=>x.company===company).map((x,i)=><span key={x.brand}>{i>0&&' · '}{x.url?<a href={x.url} target="_blank" rel="noreferrer" title={x.source}>{x.brand}</a>:x.brand}</span>)}</dd></div>)}</dl><p className="lib-note">Partial list. Each name links to its source; some are encyclopaedia or press pages.</p></>:<p>Not available.</p>})()}
         {country.hops&&<><div className="card-label">Hops (BarthHaas)</div><dl className="lib-dl"><div><dt>Acreage 2023 → 2024</dt><dd>{fmt(country.hops.acreage2023)} → {fmt(country.hops.acreage2024)} ha</dd></div><div><dt>Crop 2023 → 2024</dt><dd>{fmt(country.hops.production2023)} → {fmt(country.hops.production2024)} t</dd></div><div><dt>Alpha acid 2023 → 2024</dt><dd>{fmt(country.hops.alpha2023)} → {fmt(country.hops.alpha2024)} t</dd></div></dl></>}</article>
     </section>
     <section className="content-card lib-block"><div className="card-label">Breweries listed by Open Brewery DB · {breweryFile?fmt(breweries.length):'loading…'}</div>
