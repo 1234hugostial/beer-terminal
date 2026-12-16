@@ -1,0 +1,65 @@
+[
+  {
+    "id": "source_abi_brand_portfolio",
+    "publisher": "AB InBev",
+    "title": "Our brands",
+    "url": "https://www.ab-inbev.com/our-brands/",
+    "publication_date": "Unknown",
+    "accessed_date": "2026-12-16",
+    "verification": "Brand catalogue is a working selection; completeness and country availability require verification"
+  },
+  {
+    "id": "source_natural_earth_world_atlas",
+    "publisher": "Natural Earth / world-atlas",
+    "title": "World country boundaries (110m, TopoJSON)",
+    "url": "https://github.com/topojson/world-atlas",
+    "publication_date": "Unknown",
+    "accessed_date": "2026-12-16",
+    "verification": "Natural Earth public-domain geometry, bundled from world-atlas 2.0.2; attribution and package license are included with the data"
+  },
+  {
+    "id": "source_abi_annual_report_2024",
+    "publisher": "AB InBev",
+    "title": "Annual Report 2024",
+    "url": "https://www.ab-inbev.com/investors/",
+    "publication_date": "2025-03-05",
+    "accessed_date": "2026-12-16",
+    "verification": "Link registered; external fetch blocked by DNS in build environment"
+  },
+  {
+    "id": "source_abi_results_2024",
+    "publisher": "AB InBev",
+    "title": "Full Year 2024 Results",
+    "url": "https://www.ab-inbev.com/investors/results/",
+    "publication_date": "2025-02-13",
+    "accessed_date": "2026-12-16",
+    "verification": "Link registered; external fetch blocked by DNS in build environment"
+  },
+  {
+    "id": "source_belgium_legal_excise",
+    "publisher": "FPS Finance Belgium",
+    "title": "Excise duties on beer",
+    "url": "https://finances.belgium.be/en/taxable-products/alcoholic-beverages",
+    "publication_date": "Unknown",
+    "accessed_date": "2026-12-16",
+    "verification": "Official link; exact rates require page-level verification"
+  },
+  {
+    "id": "source_eu_alcohol_definition",
+    "publisher": "European Commission",
+    "title": "EU agriculture alcohol-free and low-alcohol labelling rules",
+    "url": "https://food.ec.europa.eu/labeling-and-nutrition/alcoholic-beverages_en",
+    "publication_date": "Unknown",
+    "accessed_date": "2026-12-16",
+    "verification": "Official link; country-specific definitions require separate verification"
+  },
+  {
+    "id": "source_who_belgium",
+    "publisher": "World Health Organization",
+    "title": "Belgium alcohol data and policy information",
+    "url": "https://www.who.int/teams/mental-health-and-substance-use/alcohol-drugs-and-addictive-beverages",
+    "publication_date": "Unknown",
+    "accessed_date": "2026-12-16",
+    "verification": "Official link; country-year values require page-level verification"
+  }
+]

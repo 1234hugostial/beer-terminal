@@ -1,0 +1,85 @@
+{
+  "countries": [
+    {
+      "id": "BE",
+      "name": "Belgium",
+      "region": "Europe",
+      "asOf": "2026-12-16",
+      "attractiveness": null,
+      "t02Intensity": 3.5,
+      "leader": "AB InBev",
+      "leaderPart": null,
+      "perAdultLiters": null,
+      "status": "N/A"
+    },
+    {
+      "id": "WORLD",
+      "name": "World",
+      "region": "Global",
+      "asOf": "2026-12-16",
+      "attractiveness": null,
+      "t02Intensity": null,
+      "leader": null,
+      "leaderPart": null,
+      "perAdultLiters": null,
+      "status": "N/A"
+    }
+  ],
+  "company": {
+    "id": "ABI",
+    "name": "Anheuser-Busch InBev",
+    "ticker": "EBR: ABI",
+    "listing": "Euronext Brussels",
+    "currency": "USD",
+    "status": "Reported",
+    "asOf": "2024",
+    "revenueUsdBn": 59.768,
+    "revenueStatus": "Reported",
+    "revenueSource": "source_abi_annual_report_2024",
+    "organicRevenueGrowthPct": 2.7,
+    "growthStatus": "Reported",
+    "growthSource": "source_abi_results_2024",
+    "ebitdaUsdBn": null,
+    "ebitdaStatus": "N/A",
+    "ebitdaSource": null,
+    "summary": "A global, beer-led portfolio built around a small number of global brands and a broad local brand network. Its core investment question is whether premiumization and emerging-market mix can offset mature-market moderation.",
+    "bullCase": "Large global scale, powerful brand portfolio and improving premium and alcohol-free exposure may support mix and cash generation.",
+    "bearCase": "Volume weakness, leverage, FX translation and alcohol moderation can limit earnings growth and strategic flexibility.",
+    "centralQuestion": "Can ABI convert portfolio reach and premium mix into sustainable organic growth without relying on debt-funded expansion?",
+    "signals": [
+      "Organic revenue growth versus published revenue growth",
+      "Organic beer volume and price/mix contribution",
+      "Alcohol-free and premium growth",
+      "Net debt and interest coverage"
+    ],
+    "financials": [
+      { "year": 2020, "revenue": 46.881, "status": "Reported", "source": "source_abi_annual_report_2024" },
+      { "year": 2021, "revenue": 54.304, "status": "Reported", "source": "source_abi_annual_report_2024" },
+      { "year": 2022, "revenue": 57.786, "status": "Reported", "source": "source_abi_annual_report_2024" },
+      { "year": 2023, "revenue": 59.380, "status": "Reported", "source": "source_abi_annual_report_2024" },
+      { "year": 2024, "revenue": 59.768, "status": "Reported", "source": "source_abi_annual_report_2024" }
+    ]
+  },
+  "trend": {
+    "id": "T02",
+    "name": "Alcohol-free and low-alcohol beer",
+    "definition": "Beer with no alcohol or a lower alcohol content, subject to country-specific thresholds.",
+    "status": "Analyst view",
+    "horizon": "2026-2031",
+    "evidenceFor": [
+      "Moderation trends can shift occasions without requiring full beer category exit.",
+      "Premium alcohol-free brands can create portfolio-led price/mix opportunities."
+    ],
+    "evidenceAgainst": [
+      "A category growth claim does not prove EBITDA growth or market-share gain.",
+      "Country definitions, cannibalization and tax rules differ.",
+      "Alcohol-free launch demand can be episodic and distribution-heavy."
+    ],
+    "intensities": [
+      { "country": "BE", "period": "2024", "value": 3.5, "status": "Estimate", "confidence": "Low", "method": "Directional analyst estimate, not a measured market share. Inputs would include category sales, adult population, legal thresholds and public brewer disclosures.", "source": null }
+    ],
+    "exposures": [
+      { "company": "ABI", "score": 1.2, "status": "Estimate", "confidence": "Low", "method": "Illustrative sensitivity only: portfolio exposure to alcohol-free innovation without country weights.", "source": null }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+Country boundary data: Natural Earth 1:110m country geometry.
+Natural Earth data is public domain: https://www.naturalearthdata.com/about/terms-of-use/
+
+The bundled TopoJSON conversion is from world-atlas 2.0.2 by Mike Bostock.
+The package license is included in world-atlas-LICENSE.txt.
+Original package: https://github.com/topojson/world-atlas
