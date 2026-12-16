@@ -1,0 +1,46 @@
+[
+  {
+    "id": "beer-volume",
+    "label": "Beer market volume",
+    "category": "Beer market",
+    "unit": "hectolitres",
+    "beerSpecific": true,
+    "worldBankCode": null,
+    "description": "Country-level beer production or sales volume. No comparable global series is integrated yet.",
+    "publisher": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "alcohol-per-capita",
+    "label": "Alcohol consumption per adult",
+    "category": "Alcohol context",
+    "unit": "litres of pure alcohol per person aged 15+",
+    "beerSpecific": false,
+    "worldBankCode": "SH.ALC.PCAP.LI",
+    "description": "Total alcohol consumption, not beer alone. Values are World Bank series sourced from WHO estimates; years and country coverage vary.",
+    "publisher": "World Health Organization via World Bank",
+    "sourceUrl": "https://data.worldbank.org/indicator/SH.ALC.PCAP.LI"
+  },
+  {
+    "id": "population",
+    "label": "Population",
+    "category": "Consumer context",
+    "unit": "people",
+    "beerSpecific": false,
+    "worldBankCode": "SP.POP.TOTL",
+    "description": "Total population. Demographic context only; not a measure of beer demand.",
+    "publisher": "World Bank, World Development Indicators",
+    "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+  },
+  {
+    "id": "gdp-per-capita",
+    "label": "GDP per capita",
+    "category": "Economic context",
+    "unit": "current US dollars per person",
+    "beerSpecific": false,
+    "worldBankCode": "NY.GDP.PCAP.CD",
+    "description": "GDP per capita in current US dollars. Economic context only; it is not beer-market revenue or affordability.",
+    "publisher": "World Bank, World Development Indicators",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
+  }
+]

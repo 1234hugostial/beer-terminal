@@ -15,9 +15,10 @@ Pour vérifier la version publiable, taper `npm run build`.
 
 ## Utiliser le globe
 
-- Le globe tourne automatiquement. Faites-le glisser pour le tourner à la main.
-- Utilisez la roulette de la souris ou les boutons `+` / `−` pour zoomer.
+- Le globe orthographique tourne automatiquement. Faites-le glisser horizontalement et verticalement pour changer d'hémisphère; le bouton pause/reprise donne le contrôle de l'animation.
+- Utilisez la roulette de la souris ou les boutons `+` / `−` pour zoomer/dézoomer.
 - Cliquez sur un pays pour ouvrir sa fiche et la carte zoomée.
+- La couche **Indicator** filtre par catégorie, indicateur et année; sa légende est calculée sur les valeurs source disponibles. Une carte grise signifie absence de valeur, jamais zéro. La fiche du pays montre son historique disponible et le compare à l'agrégat mondial publié, lorsqu'il existe, ainsi qu'à la moyenne non pondérée des pays cartographiés.
 - La rubrique **Countries** contient les 177 pays et territoires dessinés sur la carte, avec recherche et fiches.
 - La rubrique **Compare** permet de comparer jusqu'à quatre pays.
 - Le sélecteur **Trend / Brand** permet de choisir une tendance ou une marque AB InBev.
@@ -26,6 +27,10 @@ Pour vérifier la version publiable, taper `npm run build`.
 ## Couverture des données
 
 Les fiches de tous les territoires sont disponibles, mais cela ne signifie pas que leurs statistiques sectorielles sont déjà collectées. La plupart des indicateurs de marché, de démographie et de réglementation sont `Not available` jusqu'à vérification par une source. La liste JSON des profils indique explicitement les lacunes par pays; elle ne crée pas de chiffres fictifs.
+
+Le registre `public/data/indicators.json` distingue les indicateurs propres à la bière du contexte général. Le jeu rafraîchi depuis l'API de la Banque mondiale conserve l'identifiant pays, l'année observée, la valeur, le code d'indicateur et l'horodatage de collecte. La consommation totale d'alcool est un indicateur de contexte OMS, pas une mesure de consommation de bière. La population et le PIB par habitant ne sont pas des mesures de demande ou de chiffre d'affaires de la bière. Aucun jeu de données mondial comparable de volume de bière n'est intégré à ce jour. Une absence d'observation reste absente; elle n'est jamais remplacée par zéro. Le fichier livré peut ne contenir aucune observation si l'API est inaccessible : l'interface l'indique au lieu de fabriquer une carte de chaleur.
+
+Le workflow GitHub Pages actualise ces séries chaque semaine avant de construire le site. Pour demander la mise à jour localement, exécuter `npm run data:refresh` (connexion Internet requise), puis `npm run build`. Le script échoue explicitement si la source ne répond pas ou renvoie un format inattendu.
 
 ## Sources cartographiques
 

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "retrievedAt": null,
+  "provider": "World Bank API",
+  "indicators": {},
+  "notice": "No external observations have been refreshed for this local copy. Run npm run data:refresh to load source data."
+}
