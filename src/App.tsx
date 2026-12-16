@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
-import { Command, Moon, Sun, Search, Globe2, ArrowUpRight, ChevronRight } from 'lucide-react'
+import { Command, Moon, Sun, Search, ArrowUpRight, ChevronRight } from 'lucide-react'
 import { geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
 import './App.css'
+import { BrewerData, CompareTable, CountryData, NewsPage, RANGE_LABELS, formatPoint, latest, libraryIndicators, type Companies, type Library } from './Library'
 
 type Slice = {
   countries: Array<{ id:string; name:string; region:string; asOf:string; attractiveness:number|null; t02Intensity:number|null; leader:string|null; leaderPart:number|null; perAdultLiters:number|null; status:string }>
@@ -64,6 +65,7 @@ type CountryRecord = {
   dataGaps:string[]
 }
 
+const show=(value:number,indicator:string,digits:number)=>indicator==='beer_share_of_alcohol_range'?RANGE_LABELS[Math.round(value)-1]:value.toLocaleString(undefined,{maximumSignificantDigits:digits})
 const mapWidth=900
 const mapHeight=450
 const dataPath=(file:string)=>`${import.meta.env.BASE_URL}data/${file}`
@@ -202,10 +204,10 @@ function Globe({mode,onCountry,selectedCountry,selectedBrand,zoomed=false,indica
     <div className="globe-controls"><button aria-label="Zoom out" onClick={()=>setZoom(value=>Math.max(.85,value-.25))}>−</button><button aria-label="Zoom in" onClick={()=>setZoom(value=>Math.min(4,value+.25))}>+</button><button aria-label={isRotating?'Pause globe rotation':'Resume globe rotation'} onClick={()=>setIsRotating(value=>!value)}>{isRotating?'Ⅱ':'▶'}</button></div>
     <div className="globe-tag"><span className="tag-dot"/>{loadError?'Map data could not load':countries.length?`${countries.length} countries & territories · drag to rotate · scroll to zoom`:'Loading country boundaries…'}</div>
     {mode==='indicator'&&indicatorDefinition&&<div className="map-legend" aria-label={`${indicatorDefinition.label} color scale for ${year}`}>
-      <span>{indicatorDefinition.label} · {year}</span><div><small>{numericValues.length?minimum.toLocaleString(undefined,{maximumSignificantDigits:3}):'No data'}</small><i/><small>{numericValues.length?maximum.toLocaleString(undefined,{maximumSignificantDigits:3}):'Unavailable'}</small></div>
+      <span>{indicatorDefinition.label} · {year}</span><div><small>{numericValues.length?show(minimum,indicator,3):'No data'}</small><i/><small>{numericValues.length?show(maximum,indicator,3):'Unavailable'}</small></div>
       <small>{values.size} countries · missing values shown in grey</small>
     </div>}
-    {hovered&&<div className="country-tooltip"><strong>{hovered.name}</strong><span>{mode==='indicator'?`${indicatorDefinition?.label??indicator}: ${values.has(hovered.id)?`${values.get(hovered.id)?.toLocaleString(undefined,{maximumSignificantDigits:4})} ${indicatorDefinition?.unit??''} (${year})`:'Not available'}`:mode==='brand'?`${selectedBrand?.name??'Selected brand'} · market footprint not available`:hovered.name==='Belgium'?'T02 intensity: 3.5 / 5 · Estimate':'T02 intensity: Not available'}</span><small>Click for country detail</small></div>}
+    {hovered&&<div className="country-tooltip"><strong>{hovered.name}</strong><span>{mode==='indicator'?`${indicatorDefinition?.label??indicator}: ${values.has(countryIds.get(hovered.name)??hovered.id)?`${show(values.get(countryIds.get(hovered.name)??hovered.id)!,indicator,4)} ${indicatorDefinition?.unit??''} (${year})`:'Not available'}`:mode==='brand'?`${selectedBrand?.name??'Selected brand'} · market footprint not available`:hovered.name==='Belgium'?'T02 intensity: 3.5 / 5 · Estimate':'T02 intensity: Not available'}</span><small>Click for country detail</small></div>}
   </div>
 }
 
@@ -224,10 +226,10 @@ function App() {
   const [countryRecords,setCountryRecords]=useState<CountryRecord[]>([])
   const [indicatorDefinitions,setIndicatorDefinitions]=useState<IndicatorDefinition[]>([])
   const [globalIndicatorDataset,setGlobalIndicatorDataset]=useState<GlobalIndicatorDataset|null>(null)
-  const [view,setView]=useState<'world'|'countries'|'country'|'company'|'trend'|'compare'>('world')
+  const [view,setView]=useState<'world'|'countries'|'country'|'company'|'trend'|'compare'|'news'>('world')
   const [mapMode,setMapMode]=useState<'trend'|'brand'|'indicator'>('trend')
   const [selectedBrandId,setSelectedBrandId]=useState('budweiser')
-  const [selectedIndicatorId,setSelectedIndicatorId]=useState('alcohol-per-capita')
+  const [selectedIndicatorId,setSelectedIndicatorId]=useState('beer_production_hl_barthhaas')
   const [selectedIndicatorCategory,setSelectedIndicatorCategory]=useState('All categories')
   const [selectedYear,setSelectedYear]=useState(2024)
   const [selectedCountry,setSelectedCountry]=useState('Belgium')
@@ -236,6 +238,9 @@ function App() {
   const [theme,setTheme]=useState<'dark'|'light'>('dark')
   const [commandOpen,setCommandOpen]=useState(false)
   const [command,setCommand]=useState('')
+  const [library,setLibrary]=useState<Library|null>(null)
+  const [companies,setCompanies]=useState<Companies|null>(null)
+  const [breweries,setBreweries]=useState<Record<string,Array<Array<string|null>>>|null>(null)
   const selectedBrand=brands.find(brand=>brand.id===selectedBrandId)??null
   useEffect(()=>{
     Promise.all([
@@ -244,11 +249,26 @@ function App() {
       fetch(dataPath('brands.json')).then(r=>r.json()),
       fetch(dataPath('countries.json')).then(r=>r.json()),
       fetch(dataPath('indicators.json')).then(r=>r.json()),
-      fetch(dataPath('global-indicators.json')).then(r=>r.json())
-    ]).then(([data,sourceData,brandData,countryData,indicatorData,globalData])=>{
-      setSlice(data);setSources(sourceData);setBrands(brandData);setCountryRecords(countryData.records)
-      setIndicatorDefinitions(indicatorData);setGlobalIndicatorDataset(globalData)
+      fetch(dataPath('global-indicators.json')).then(r=>r.json()),
+      fetch(dataPath('library.json')).then(r=>r.json()),
+      fetch(dataPath('companies.json')).then(r=>r.json())
+    ]).then(([data,sourceData,brandData,countryData,indicatorData,globalData,libraryData,companyData]:[Slice,Source[],Brand[],{records:CountryRecord[]},IndicatorDefinition[],GlobalIndicatorDataset,Library,Companies])=>{
+      const extra=libraryIndicators(libraryData)
+      // Countries covered by the sources but absent from the map still get a profile.
+      const byId=new Map(Object.entries(libraryData.countries).map(([code,c])=>[c.mapId??code,c]))
+      const known=new Set(countryData.records.map(r=>r.id))
+      const template=countryData.records[0]
+      const records=[...countryData.records,...[...byId].filter(([id])=>!known.has(id)).map(([id,c])=>({...template,id,name:c.name,priority:'Summary' as const}))].map(r=>{
+        const entry=byId.get(r.id)
+        if(entry)entry.name=r.name
+        const count=new Set(entry?.points.map(p=>p.i)).size
+        return {...r,coverage:entry?`${count} indicators${known.has(r.id)?'':' · not drawn on the map'}`:'Geography only',status:entry?'Third-party':'N/A'}
+      })
+      setSlice(data);setSources(sourceData);setBrands(brandData);setCountryRecords(records);setLibrary(libraryData);setCompanies(companyData)
+      setIndicatorDefinitions([...extra.definitions,...indicatorData.filter(d=>d.id!=='beer-volume')])
+      setGlobalIndicatorDataset({...globalData,indicators:{...globalData.indicators,...extra.data}})
     })
+    fetch(dataPath('breweries.json')).then(r=>r.json()).then(setBreweries)
   },[])
   useEffect(()=>{
     const handler=(event:KeyboardEvent)=>{
@@ -287,7 +307,7 @@ function App() {
   const activeYear=indicatorYears.includes(selectedYear)?selectedYear:indicatorYears.at(-1)??selectedYear
   const currentIndicatorObservations=useMemo(()=>selectedIndicatorSeries?.observations.filter(observation=>observation.year===activeYear&&observation.countryId)??[],[activeYear,selectedIndicatorSeries])
   const indicatorValues=useMemo(()=>new Map(currentIndicatorObservations.map(observation=>[observation.countryId!,observation.value])),[currentIndicatorObservations])
-  const worldAverage=currentIndicatorObservations.length
+  const worldAverage=currentIndicatorObservations.length&&selectedIndicatorId!=='beer_share_of_alcohol_range'
     ?currentIndicatorObservations.reduce((sum,observation)=>sum+observation.value,0)/currentIndicatorObservations.length
     :null
   const officialWorldBenchmark=selectedIndicatorSeries?.observations.find(observation=>observation.countryCode==='WLD'&&observation.year===activeYear)?.value??null
@@ -306,13 +326,13 @@ function App() {
     return [...globalByYear.entries()].sort(([a],[b])=>a-b).map(([year,global])=>({
       year,
       country:countryByYear.get(year)??null,
-      world:global.count?global.sum/global.count:null
+      world:global.count&&selectedIndicatorId!=='beer_share_of_alcohol_range'?global.sum/global.count:null
     }))
-  },[selectedCountryId,selectedIndicatorSeries])
+  },[selectedCountryId,selectedIndicatorId,selectedIndicatorSeries])
   useEffect(()=>{
     if(!indicatorYears.includes(selectedYear)&&indicatorYears.length)setSelectedYear(indicatorYears.at(-1)!)
   },[indicatorYears,selectedYear])
-  if(!slice)return <main className="loading"><div className="loading-mark">BT</div><p>Loading terminal data…</p></main>
+  if(!slice||!library||!companies)return <main className="loading"><div className="loading-mark">BT</div><p>Loading terminal data…</p></main>
 
   return (
     <div className={`app theme-${theme}`}>
@@ -324,6 +344,7 @@ function App() {
           <button className={view==='company'?'active':''} onClick={()=>setView('company')}>Companies</button>
           <button className={view==='trend'?'active':''} onClick={()=>setView('trend')}>Trends</button>
           <button className={view==='compare'?'active':''} onClick={()=>setView('compare')}>Compare</button>
+          <button className={view==='news'?'active':''} onClick={()=>setView('news')}>News</button>
         </nav>
         <div className="top-actions"><button className="command-button" onClick={()=>setCommandOpen(true)}><Search size={14}/> Search <kbd>Ctrl K</kbd></button><button className="icon-button" aria-label="Toggle theme" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?<Sun size={17}/>:<Moon size={17}/>}</button></div>
       </header>
@@ -353,23 +374,23 @@ function App() {
           <div className="map-caption"><span>{mapMode==='trend'?'Trend layer · T02':mapMode==='brand'?'Brand layer':`${selectedIndicator?.category??'Indicator'} · ${indicatorValues.size} countries`}</span><strong>{mapMode==='trend'?'Alcohol-free beer':mapMode==='brand'?selectedBrand?.name??'Select a brand':selectedIndicator?.label??'Select an indicator'}</strong><button onClick={()=>setView('country')}>Open {selectedCountry} <ChevronRight size={14}/></button></div>
           {mapMode==='indicator'&&<div className="indicator-summary" role="status">
             <p>{selectedIndicator?.description}</p>
-            <span>{indicatorValues.size?`Source world estimate (${activeYear}): ${officialWorldBenchmark?.toLocaleString(undefined,{maximumSignificantDigits:4})??'Not published'} ${selectedIndicator?.unit} · mapped-country mean: ${worldAverage?.toLocaleString(undefined,{maximumSignificantDigits:4})} ${selectedIndicator?.unit}`:'No observations downloaded for this indicator yet.'}</span>
+            <span>{selectedIndicatorId==='beer_share_of_alcohol_range'?`${indicatorValues.size} countries · ${activeYear} · ranges only, no average is calculated`:indicatorValues.size?`Source world estimate (${activeYear}): ${officialWorldBenchmark?.toLocaleString(undefined,{maximumSignificantDigits:4})??'Not published'} ${selectedIndicator?.unit} · country mean: ${worldAverage?.toLocaleString(undefined,{maximumSignificantDigits:4})} ${selectedIndicator?.unit}`:'No observations downloaded for this indicator yet.'}</span>
             {selectedIndicator?.sourceUrl&&<a href={selectedIndicator.sourceUrl} target="_blank" rel="noreferrer">Source: {selectedIndicator.publisher} <ArrowUpRight size={12}/></a>}
           </div>}
         </section>
         <aside className="world-aside"><div className="panel-heading"><div><span>Today on the terminal</span><h2>Five things to know</h2></div><span className="date">16 Dec 2026</span></div>
           <ol className="briefing">
-            <li><span>01</span><div><strong>Every mapped country can be selected</strong><p>Market facts remain “Not available” until a source is verified.</p></div></li>
+            <li><span>01</span><div><strong>Every mapped country can be selected</strong><p>Beer data shows its source and year; gaps stay “Not available”.</p></div></li>
             <li><span>02</span><div><strong>Alcohol-free growth is a hypothesis to test</strong><p>Category growth does not automatically mean better brewer margins.</p></div></li>
             <li><span>03</span><div><strong>Brand locations are not yet mapped</strong><p>Choose a brand, but do not assume distribution from the map.</p></div></li>
             <li><span>04</span><div><strong>Country comparison is available</strong><p>Compare the structure and clearly identify the data gaps.</p></div></li>
             <li><span>05</span><div><strong>The globe keeps turning</strong><p>Drag it to rotate, or click a country to open its profile.</p></div></li>
-          </ol><button className="text-card" onClick={()=>setView('countries')}><span>Browse countries <small>177 map profiles</small></span><ArrowUpRight size={18}/></button>
+          </ol><button className="text-card" onClick={()=>setView('countries')}><span>Browse countries <small>{countryRecords.length} profiles</small></span><ArrowUpRight size={18}/></button>
         </aside>
       </main>}
       {view==='countries'&&<main className="report">
         <div className="breadcrumb"><button className="breadcrumb-link" onClick={()=>setView('world')}>World</button><ChevronRight size={12}/><strong>Countries</strong></div>
-        <section className="report-header"><div><div className="eyebrow">Country directory · Natural Earth</div><h1>Countries &amp; territories</h1><p>Browse the complete mapped geography. Missing beer-sector metrics are marked Not available.</p></div><div className="country-count">{countryRecords.length} profiles</div></section>
+        <section className="report-header"><div><div className="eyebrow">Country directory · Natural Earth</div><h1>Countries &amp; territories</h1><p>Browse every mapped country plus territories covered by the sources. Missing metrics are marked Not available.</p></div><div className="country-count">{countryRecords.length} profiles</div></section>
         <label className="country-search"><Search size={16}/><input value={countryQuery} onChange={event=>setCountryQuery(event.target.value)} placeholder="Search any country or territory"/></label>
         <div className="country-directory">{filteredCountries.map(country=><button key={country.id} className="country-directory-row" onClick={()=>{setSelectedCountry(country.name);setView('country')}}><span><strong>{country.name}</strong><small>{country.priority} · {country.coverage}</small></span><StatusBadge status={country.status}/><ChevronRight size={15}/></button>)}</div>
       </main>}
@@ -377,31 +398,27 @@ function App() {
         <div className="breadcrumb"><button className="breadcrumb-link" onClick={()=>setView('world')}>World</button><ChevronRight size={12}/> <strong>{selectedCountry}</strong></div>
         <section className="report-header"><div><div className="eyebrow">Country report · {countryProfile?.priority??'Map profile'}</div><h1>{selectedCountry}</h1><p>{countryProfile?.coverage??'Geographic profile'} · Source date: {countryProfile?.dataAsOf??'Not available'}</p></div><div className="header-actions"><button onClick={()=>setView('world')}>Back to globe <ChevronRight size={14}/></button></div></section>
         <section className="country-map-card"><Globe mode={mapMode} selectedBrand={selectedBrand} selectedCountry={selectedCountry} onCountry={country=>setSelectedCountry(country.name)} zoomed indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/><div><span className="card-label">Map detail</span><strong>{selectedCountry}</strong><p>Country boundary from Natural Earth. Subnational market data and brewery locations are shown only when verified.</p><StatusBadge status={countryProfile?.status??'N/A'}/></div></section>
-        <div className="metrics-grid"><Metric label="Beer volume" value={countryProfile?.market.volumeHl===null||countryProfile?.market.volumeHl===undefined?'Not available':`${countryProfile.market.volumeHl.toLocaleString()} hl`} status={countryProfile?.market.volumeHl===null||countryProfile?.market.volumeHl===undefined?'N/A':countryProfile.status}/><Metric label="Market leader" value={countryProfile?.market.leader??'Not available'} status={countryProfile?.market.leader?'Third-party':'N/A'}/><Metric label="Consumption per capita" value={countryProfile?.market.perCapitaLiters===null||countryProfile?.market.perCapitaLiters===undefined?'Not available':`${countryProfile.market.perCapitaLiters} L`} status={countryProfile?.market.perCapitaLiters===null||countryProfile?.market.perCapitaLiters===undefined?'N/A':countryProfile.status}/><Metric label="Data date" value={countryProfile?.dataAsOf??'Not available'} status={countryProfile?.dataAsOf?'Reported':'N/A'}/></div>
+        <div className="metrics-grid">{([['Beer production','beer_production_hl_barthhaas','hl'],['Consumption per capita','beer_volume_per_capita_liters','L'],['Consumption volume','beer_volume_hl','hl'],['Beer share of alcohol','beer_share_of_alcohol_range','']] as const).map(([title,id,unit])=>{
+          const point=latest(Object.values(library.countries).find(c=>c.name===selectedCountry),id)
+          return <Metric key={id} label={point?`${title} · ${point.y}`:title} value={point?`${formatPoint(point)} ${unit}`:'Not available'} status={point?'Third-party':'N/A'}/>
+        })}</div>
         <section className="country-indicator-section">
           <div className="card-heading"><div><div className="card-label">Selected global indicator · {selectedIndicator?.category??'Data'}</div><h2>{selectedIndicator?.label??'Historical indicator'}</h2></div><StatusBadge status={selectedIndicatorSeries?'Third-party':'N/A'}/></div>
           <div className="country-indicator-summary">
-            <strong>{selectedIndicatorId&&selectedCountryId&&indicatorValues.has(selectedCountryId)?indicatorValues.get(selectedCountryId)?.toLocaleString(undefined,{maximumSignificantDigits:5}):'Not available'}</strong>
+            <strong>{selectedIndicatorId&&selectedCountryId&&indicatorValues.has(selectedCountryId)?show(indicatorValues.get(selectedCountryId)!,selectedIndicatorId,5):'Not available'}</strong>
             <span>{selectedIndicator?.unit??''} · {activeYear}</span>
             <span>World source estimate: {officialWorldBenchmark?.toLocaleString(undefined,{maximumSignificantDigits:5})??'Not available'} {selectedIndicator?.unit??''}</span>
-            <span>Mapped-country mean: {worldAverage?.toLocaleString(undefined,{maximumSignificantDigits:5})??'Not available'} {selectedIndicator?.unit??''}</span>
+            <span>Country mean: {worldAverage?.toLocaleString(undefined,{maximumSignificantDigits:5})??'Not available'} {selectedIndicator?.unit??''}</span>
           </div>
-          {countryIndicatorHistory.length?<div className="country-indicator-chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={countryIndicatorHistory} margin={{top:8,right:18,bottom:0,left:8}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="year" stroke="var(--muted)" tickLine={false}/><YAxis stroke="var(--muted)" tickLine={false} width={64}/><Tooltip contentStyle={{background:'var(--panel)',border:'1px solid var(--border)',borderRadius:8}}/><Line type="monotone" dataKey="country" name={selectedCountry} stroke="#dfa654" strokeWidth={2.5} connectNulls={false} dot={false}/><Line type="monotone" dataKey="world" name="Mapped-country mean" stroke="#76a899" strokeWidth={1.5} connectNulls dot={false}/></LineChart></ResponsiveContainer></div>:<div className="indicator-empty">Historical values for this country are not available in the downloaded source series.</div>}
-          <p className="indicator-provenance">{selectedIndicator?.description} {selectedIndicator?.sourceUrl&&<>Source: <a href={selectedIndicator.sourceUrl} target="_blank" rel="noreferrer">{selectedIndicator.publisher} · indicator {selectedIndicator.worldBankCode}<ArrowUpRight size={12}/></a></>} Collection date: {selectedIndicatorSeries?.retrievedAt??'Not downloaded'}</p>
+          {selectedIndicatorId==='beer_share_of_alcohol_range'?null:countryIndicatorHistory.length?<div className="country-indicator-chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={countryIndicatorHistory} margin={{top:8,right:18,bottom:0,left:8}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="year" stroke="var(--muted)" tickLine={false}/><YAxis stroke="var(--muted)" tickLine={false} width={64}/><Tooltip contentStyle={{background:'var(--panel)',border:'1px solid var(--border)',borderRadius:8}}/><Line type="monotone" dataKey="country" name={selectedCountry} stroke="#dfa654" strokeWidth={2.5} connectNulls={false} dot={false}/><Line type="monotone" dataKey="world" name="Country mean" stroke="#76a899" strokeWidth={1.5} connectNulls dot={false}/></LineChart></ResponsiveContainer></div>:<div className="indicator-empty">Historical values for this country are not available in the downloaded source series.</div>}
+          <p className="indicator-provenance">{selectedIndicator?.description} {selectedIndicator?.sourceUrl&&<>Source: <a href={selectedIndicator.sourceUrl} target="_blank" rel="noreferrer">{selectedIndicator.publisher}{selectedIndicator.worldBankCode&&` · indicator ${selectedIndicator.worldBankCode}`}<ArrowUpRight size={12}/></a></>} Collection date: {selectedIndicatorSeries?.retrievedAt??'Not downloaded'}</p>
         </section>
-        <section className="country-analysis-grid">
-          <article className="content-card"><div className="card-label">What you need to know</div><ol className="numbered"><li>Market size and growth are not available in the current verified dataset.</li><li>Country-specific brand presence is not inferred from global ownership.</li><li>Consumer, channel and demographic indicators require dated, country-level sources.</li><li>Alcohol-free category definitions and reporting vary across jurisdictions.</li><li>Regulatory rates and restrictions need direct confirmation from official sources.</li></ol><div className="bottom-line"><span>Bottom line</span><strong>This is a geographic profile, not yet a complete country-market analysis.</strong></div></article>
-          <article className="content-card"><div className="card-label">Market structure</div><div className="missing"><Globe2 size={22}/><strong>Market shares: Not available</strong><p>Volume, value, concentration and channel splits are not published here until individually sourced.</p></div></article>
-          <CountryDataCard title="Consumers & demographics" lines={['Legal-age population and consumption','Income, affordability and elasticities','On-trade and off-trade channel mix']}/>
-          <CountryDataCard title="Trends & regulation" lines={['Alcohol-free / low-alcohol trend intensity','Excise, VAT and minimum-price rules','Advertising, age, sales and labelling rules']}/>
-          <CountryDataCard title="Players & brands" lines={['Active brewers and verified market presence','Brand owner, licence and distribution links','Operating brewery sites with location precision']}/>
-          <CountryDataCard title="News & opportunities" lines={['Analyst-reviewed sector news','Evidence for and against market catalysts','Country-specific investment risks']}/>
-        </section>
-        <section className="map-strip"><div><span>Data gaps</span><strong>{countryProfile?.dataGaps.length??7} research areas</strong><p>Unverified facts stay unavailable; map data describes borders only.</p></div><button onClick={()=>setView('compare')}>Compare countries <ChevronRight size={14}/></button></section>
+        <CountryData key={selectedCountry} library={library} name={selectedCountry} breweryFile={breweries}/>
         <SourceSection sources={sources}/>
       </main>}
       {view==='company'&&<main className="report">
-        <div className="breadcrumb">Companies <ChevronRight size={12}/> <strong>AB InBev</strong></div>
+        <div className="breadcrumb">Companies</div>
+        <BrewerData companies={companies} library={library}/>
         <section className="report-header company-header"><div><div className="eyebrow">Company report · ABI</div><h1>Anheuser-Busch InBev</h1><p>{slice.company.ticker} · {slice.company.listing} · {slice.company.currency}</p></div><div className="header-actions"><button onClick={()=>setView('trend')}>Trend exposure <ChevronRight size={14}/></button></div></section>
         <div className="metrics-grid"><Metric label="Revenue" value={`${slice.company.revenueUsdBn?.toFixed(3)}bn`} status={slice.company.revenueStatus} source={slice.company.revenueSource}/><Metric label="Organic revenue growth" value={`${slice.company.organicRevenueGrowthPct}%`} status={slice.company.growthStatus} source={slice.company.growthSource}/><Metric label="Normalized EBITDA" value="Not available" status="N/A"/><Metric label="Data as of" value="FY2024" status="Reported" source={slice.company.revenueSource}/></div>
         <section className="company-grid"><article className="content-card chart-card"><div className="card-heading"><div><div className="card-label">Published revenue</div><h2>USD billions</h2></div><StatusBadge status="Reported"/></div><div className="chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={slice.company.financials} margin={{top:8,right:12,bottom:0,left:-18}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="year" stroke="var(--muted)" tickLine={false}/><YAxis stroke="var(--muted)" tickLine={false} domain={[40,65]}/><Tooltip contentStyle={{background:'var(--panel)',border:'1px solid var(--border)',borderRadius:8}}/><Line type="monotone" dataKey="revenue" stroke="#dfa654" strokeWidth={2.5} dot={{r:3,fill:'#dfa654'}}/></LineChart></ResponsiveContainer></div><p className="so-what"><strong>So what?</strong> Revenue recovered after 2020, but 2024 alone cannot separate organic mix, FX and perimeter effects.</p></article><article className="content-card thesis-card"><div className="card-label">In one minute</div><p>{slice.company.summary}</p><div className="cases"><div><span>Bull case</span><p>{slice.company.bullCase}</p></div><div><span>Bear case</span><p>{slice.company.bearCase}</p></div></div><div className="question"><span>Central question</span><strong>{slice.company.centralQuestion}</strong></div></article></section>
@@ -412,10 +429,12 @@ function App() {
         <div className="breadcrumb"><button className="breadcrumb-link" onClick={()=>setView('world')}>World</button><ChevronRight size={12}/><strong>Compare countries</strong></div>
         <section className="report-header"><div><div className="eyebrow">Country comparison · up to four</div><h1>Compare markets</h1><p>Compare available, sourced indicators side by side. Missing data stays explicit.</p></div></section>
         <div className="compare-selectors">{compareCountries.map((country,index)=><label key={index}>Country {index+1}<select value={country} onChange={event=>setCompareCountries(previous=>previous.map((item,itemIndex)=>itemIndex===index?event.target.value:item))}>{countryRecords.map(record=><option key={record.id} value={record.name}>{record.name}</option>)}</select></label>)}</div>
-        <div className="country-compare">{compareCountries.map(name=>{const record=countryRecords.find(country=>country.name===name);const countryValue=record?indicatorValues.get(record.id):undefined;return <article className="content-card" key={name}><div className="card-label">{name}</div><StatusBadge status={record?.status??'N/A'}/><dl><dt>{selectedIndicator?.label??'Selected indicator'} · {activeYear}</dt><dd>{countryValue===undefined?'Not available':`${countryValue.toLocaleString(undefined,{maximumSignificantDigits:5})} ${selectedIndicator?.unit??''}`}</dd><dt>Volume</dt><dd>{record?.market.volumeHl??'Not available'}</dd><dt>Market value</dt><dd>{record?.market.valueEur??'Not available'}</dd><dt>Per-capita consumption</dt><dd>{record?.market.perCapitaLiters??'Not available'}</dd><dt>10-year growth</dt><dd>{record?.market.cagr10yPct??'Not available'}</dd><dt>Leader</dt><dd>{record?.market.leader??'Not available'}</dd><dt>Alcohol-free share</dt><dd>{record?.market.alcoholFreeSharePct??'Not available'}</dd></dl></article>})}</div>
-        <p className="compare-caveat">Selected indicator: {selectedIndicator?.label??'Not selected'} ({activeYear}) · source world estimate: {officialWorldBenchmark?.toLocaleString(undefined,{maximumSignificantDigits:5})??'Not available'} {selectedIndicator?.unit??''} · unweighted mapped-country mean: {worldAverage?.toLocaleString(undefined,{maximumSignificantDigits:5})??'Not available'}. Missing values are excluded; no estimates are substituted.</p>
+        <div className="country-compare">{compareCountries.map(name=>{const record=countryRecords.find(country=>country.name===name);const countryValue=record?indicatorValues.get(record.id):undefined;return <article className="content-card" key={name}><div className="card-label">{name}</div><StatusBadge status={record?.status??'N/A'}/><dl><dt>{selectedIndicator?.label??'Selected indicator'} · {activeYear}</dt><dd>{countryValue===undefined?'Not available':`${show(countryValue,selectedIndicatorId,5)} ${selectedIndicator?.unit??''}`}</dd><dt>Volume</dt><dd>{record?.market.volumeHl??'Not available'}</dd><dt>Market value</dt><dd>{record?.market.valueEur??'Not available'}</dd><dt>Per-capita consumption</dt><dd>{record?.market.perCapitaLiters??'Not available'}</dd><dt>10-year growth</dt><dd>{record?.market.cagr10yPct??'Not available'}</dd><dt>Leader</dt><dd>{record?.market.leader??'Not available'}</dd><dt>Alcohol-free share</dt><dd>{record?.market.alcoholFreeSharePct??'Not available'}</dd></dl></article>})}</div>
+        <CompareTable library={library} names={compareCountries}/>
+        <p className="compare-caveat">Selected indicator: {selectedIndicator?.label??'Not selected'} ({activeYear}) · source world estimate: {officialWorldBenchmark?.toLocaleString(undefined,{maximumSignificantDigits:5})??'Not available'} {selectedIndicator?.unit??''} · unweighted country mean: {worldAverage?.toLocaleString(undefined,{maximumSignificantDigits:5})??'Not available'}. Missing values are excluded; no estimates are substituted.</p>
         <p className="compare-caveat">Comparisons are descriptive only. No country ranking is calculated from missing data.</p>
       </main>}
+      {view==='news'&&<NewsPage library={library}/>}
       {commandOpen&&<div className="command-overlay" role="dialog" aria-modal="true" aria-label="Command palette" onMouseDown={event=>event.target===event.currentTarget&&setCommandOpen(false)}><div className="command-dialog"><div className="command-input"><Command size={17}/><input autoFocus value={command} onChange={event=>setCommand(event.target.value)} placeholder="Try Belgium, ABI or T02"/><button onClick={()=>setCommandOpen(false)}>Esc</button></div><div className="command-results">{searchResults.map(item=><button key={item.label} onClick={()=>{item.action();setCommandOpen(false);setCommand('')}}><div><strong>{item.label}</strong><small>{item.detail}</small></div><ChevronRight size={15}/></button>)}</div></div></div>}
     </div>
   )
@@ -425,7 +444,4 @@ function SourceSection({sources}:{sources:Source[]}) {
   return <section className="sources"><div className="card-label">Sources</div>{sources.map(source=><article id={`source-${source.id}`} key={source.id}><div><strong>{source.publisher}</strong><span>{source.title}</span></div><a href={source.url} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={13}/></a><small>{source.verification}</small></article>)}</section>
 }
 
-function CountryDataCard({title,lines}:{title:string;lines:string[]}) {
-  return <article className="content-card country-data-card"><div className="card-label">{title}</div>{lines.map(line=><div className="data-gap-row" key={line}><span>{line}</span><StatusBadge status="N/A"/></div>)}</article>
-}
 export default App

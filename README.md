@@ -43,3 +43,7 @@ La carte est au niveau pays. Les frontières infranationales, les sites de brass
 Le site public est construit par GitHub Actions et publié avec GitHub Pages à l'adresse `https://1234hugostial.github.io/beer-terminal/`. Les données de recherche et le workflow d'actualités existants sont conservés dans le dépôt.
 
 Pour autoriser le premier déploiement, ouvrir **Settings → Pages**, choisir **GitHub Actions** comme source, puis lancer **Actions → Deploy Beer Terminal → Run workflow** si le premier essai a échoué avant l'activation.
+
+## Données bière intégrées
+
+`public/data/library.json`, `breweries.json` et `companies.json` alimentent les fiches pays, la carte, la comparaison, les brasseurs et les actualités. Sources : classeur `base_mondiale_biere.xlsx` et `data_points_biere.csv`, BarthHaas Hop Report 2024/2025 (chiffres cités avec la source, le PDF n'est pas publié ici), Our World in Data (tranches lues sur la carte, CC BY), Open Brewery DB, et `data/companies/tier-a`. Les valeurs issues d'une lecture automatique sont à contrôler avant toute présentation.
