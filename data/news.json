@@ -1,0 +1,482 @@
+{
+ "updated": "2026-12-16T14:19:20.281877+00:00",
+ "sources": [
+  {
+   "source": "Brewbound",
+   "ok": true,
+   "count": 20
+  },
+  {
+   "source": "Just Drinks",
+   "ok": true,
+   "count": 10
+  },
+  {
+   "source": "Brewers Association",
+   "ok": true,
+   "count": 5
+  },
+  {
+   "source": "CraftBeer.com",
+   "ok": true,
+   "count": 30
+  }
+ ],
+ "items": [
+  {
+   "title": "The drinks M&A deals that told the story of 2026",
+   "url": "https://www.just-drinks.com/features/the-drinks-ma-deals-that-told-the-story-of-2026/",
+   "published": "2026-12-16T14:10:37+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
+  {
+   "title": "The End of Ted Segers Highlights Celebrity-Backed, Non-Alc Beer Brands’ Quest for Relevance",
+   "url": "https://www.brewbound.com/news/the-end-of-ted-segers-highlights-celebrity-backed-non-alc-beer-brands-quest-for-relevance",
+   "published": "2026-12-16T13:05:05+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Suja Life majority shareholder mulls takeover bid",
+   "url": "https://www.just-drinks.com/news/suja-life-majority-shareholder-mulls-takeover-bid/",
+   "published": "2026-12-16T12:59:56+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
+  {
+   "title": "Woolworths cyberattack halts online orders until new year",
+   "url": "https://www.just-drinks.com/news/woolworths-cyberattack-halts-online-orders/",
+   "published": "2026-12-16T12:52:41+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
+  {
+   "title": "Rémy closes Westland Distillery facility in Seattle",
+   "url": "https://www.just-drinks.com/news/remy-closes-westland-distillery-facility-in-seattle/",
+   "published": "2026-12-16T12:37:34+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
+  {
+   "title": "Circana: Beer Hit From Every Angle in November; C-Stores Take Damage",
+   "url": "https://www.brewbound.com/news/circana-beer-hit-from-every-angle-in-november-c-stores-take-damage",
+   "published": "2026-12-15T18:03:05+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Beer Kicks Off December in the Green, per Circana Weekly Scans",
+   "url": "https://www.brewbound.com/news/beer-kicks-off-december-in-the-green-per-circana-weekly-scans",
+   "published": "2026-12-15T17:39:37+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Coca-Cola, condom brand Manforce launch “men’s wellbeing” drink",
+   "url": "https://www.just-drinks.com/news/coca-cola-manforce-wellbeing-drink/",
+   "published": "2026-12-15T14:11:19+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
+  {
+   "title": "Ireland dairy co-ops Lakeland Dairies, Tirlán enter merger talks",
+   "url": "https://www.just-drinks.com/news/ireland-dairy-co-ops-lakeland-dairies-tirlan-enter-merger-talks/",
+   "published": "2026-12-15T14:09:12+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
+  {
+   "title": "Oat dairy overcapacity triggers write-down at Raisio",
+   "url": "https://www.just-drinks.com/news/oat-dairy-overcapacity-triggers-write-down-at-raisio/",
+   "published": "2026-12-15T12:50:53+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
+  {
+   "title": "New RTDs From Spiked Pop, Big Sipz, Cutwater and More",
+   "url": "https://www.brewbound.com/news/new-rtds-from-spiked-pop-big-sipz-cutwater-and-more",
+   "published": "2026-12-14T21:45:04+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Cognac unions accuse Sazerac of defying court ruling on contracts",
+   "url": "https://www.just-drinks.com/news/cognac-unions-sazerac-court-ruling-contracts/",
+   "published": "2026-12-14T18:11:05+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
+  {
+   "title": "Grand Theft Attention",
+   "url": "https://www.brewersassociation.org/insights/grand-theft-attention/",
+   "published": "2026-12-14T18:01:11+00:00",
+   "source": "Brewers Association",
+   "lang": "en"
+  },
+  {
+   "title": "Crossover Products Are Unlimited; But Do Consumers Want Them?",
+   "url": "https://www.brewbound.com/news/crossover-products-are-unlimited-but-do-consumers-want-them",
+   "published": "2026-12-14T17:11:10+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Craft Declines Across the Board in November; Only 2 of Top 30 Craft Brands Accelerated Growth, per Circana Monthly Report",
+   "url": "https://www.brewbound.com/news/craft-declines-across-the-board-in-november-only-2-of-top-30-craft-brands-accelerated-growth-per-circana-monthly-report",
+   "published": "2026-12-14T16:23:11+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "PepsiCo board ‘considers new CEO’",
+   "url": "https://www.just-drinks.com/news/pepsico-board-considers-new-ceo/",
+   "published": "2026-12-14T13:55:19+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
+  {
+   "title": "Aged spirits eye Asia, travel retail to soften US slump",
+   "url": "https://www.just-drinks.com/comment/global-spirits-market-outlook-2027-asia-travel-retail/",
+   "published": "2026-12-14T13:54:46+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
+  {
+   "title": "Insider’s Week in Beer: Even Joe Rogan Couldn’t Save THC Bevvies",
+   "url": "https://newsletter.bevnet.com/subscriber/26c505366752481ab25f9ac94e3f9dbe",
+   "published": "2026-12-12T17:05:36+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Press Clips: Craft Brewers Chase Profitability; Company Culture as a Stress Reliever; AZ Reyes Drivers and Warehouse Workers Vote to Strike",
+   "url": "https://www.brewbound.com/news/press-clips-craft-brewers-chase-profitability-company-culture-as-a-stress-reliever-az-reyes-drivers-and-warehouse-workers-vote-to-strike",
+   "published": "2026-12-11T22:59:28+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "The GABF Victors",
+   "url": "https://www.brewersassociation.org/insights/the-gabf-victors/",
+   "published": "2026-12-11T20:15:21+00:00",
+   "source": "Brewers Association",
+   "lang": "en"
+  },
+  {
+   "title": "Congress Passes Funding Bill, Hemp Restrictions Remain",
+   "url": "https://www.brewersassociation.org/government-affairs-updates/congress-passes-funding-bill-hemp-restrictions-remain/",
+   "published": "2026-12-11T17:31:26+00:00",
+   "source": "Brewers Association",
+   "lang": "en"
+  },
+  {
+   "title": "The Strength of Draft: BI Data Reveals Different Story for Imports in On-Premise vs. Off-Premise",
+   "url": "https://www.brewbound.com/news/the-strength-of-draft-bi-data-reveals-different-story-for-imports-in-on-premise-vs-off-premise",
+   "published": "2026-12-11T17:15:09+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Federal Hemp THC Limit Takes Effect as Congressional Fixes Stall",
+   "url": "https://www.brewbound.com/news/federal-hemp-thc-limit-takes-effect-as-congressional-fixes-stall",
+   "published": "2026-12-11T16:50:19+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "November CPI: Overall Inflation Outpaces All Bev-Alc Metrics Year-Over-Year",
+   "url": "https://www.brewbound.com/news/november-cpi-overall-inflation-outpaces-all-bev-alc-metrics-year-over-year",
+   "published": "2026-12-11T16:35:02+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Wine and Cola Wins 2026 Brewbound Pitch Slam Competition",
+   "url": "https://www.brewbound.com/news/wine-and-cola-wins-2026-brewbound-pitch-slam-competition",
+   "published": "2026-12-10T21:54:12+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "After the Audit, Turning What You Learned Into An Actual Content Plan",
+   "url": "https://www.brewersassociation.org/insights/after-the-audit-turning-what-you-learned-into-an-actual-content-plan/",
+   "published": "2026-12-10T15:47:54+00:00",
+   "source": "Brewers Association",
+   "lang": "en"
+  },
+  {
+   "title": "Hard Cider Has Built Its Own Occasion With National Cider Month",
+   "url": "https://www.brewbound.com/news/hard-cider-has-built-its-own-occasion-with-national-cider-month",
+   "published": "2026-12-10T13:00:48+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Brewbound 2026 Awards Announced",
+   "url": "https://www.brewbound.com/awards/2026",
+   "published": "2026-12-09T20:12:57+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Former Beam Suntory, PepsiCo Execs Back Non-Alc Opius Distillery",
+   "url": "https://www.brewbound.com/news/former-beam-suntory-pepsico-execs-back-non-alc-opius-distillery",
+   "published": "2026-12-09T19:46:57+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Press Clips: NA Beer Moves, NY’s Big Ditch Acquires 2 Buffalo Brands and The Pitfalls of the Alix Earle Effect",
+   "url": "https://www.brewbound.com/news/press-clips-na-beer-moves-nys-big-ditch-acquires-2-buffalo-brands-and-the-pitfalls-of-the-alix-earle-effect",
+   "published": "2026-12-09T18:21:15+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "The Year in Beer 2026",
+   "url": "https://www.brewersassociation.org/association-news/year-in-beer-2026/",
+   "published": "2026-12-09T17:00:00+00:00",
+   "source": "Brewers Association",
+   "lang": "en"
+  },
+  {
+   "title": "A Final Pre-Brewbound Live Debrief",
+   "url": "https://www.brewbound.com/podcast/a-final-pre-brewbound-live-debrief",
+   "published": "2026-12-09T14:28:55+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Beer Institute: Q4 Beer Volume Continues to Fall; Updated TTB Numbers Reveal Strong Q3",
+   "url": "https://www.brewbound.com/news/beer-institute-q4-beer-volume-continues-to-fall-updated-ttb-numbers-reveal-strong-q3",
+   "published": "2026-12-09T14:00:27+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "BevNET Live: Hellbent Cocktails Founders on Appealing to Fandoms; A Poker Pros’ Tips; A Water Brand’s Viral Moment",
+   "url": "https://www.brewbound.com/news/bevnet-live-hellbent-cocktails-founders-on-appealing-to-fandoms-a-poker-pros-tips-a-water-brands-viral-moment",
+   "published": "2026-12-08T20:01:34+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Brewbound Live Starts Tomorrow: Brewers, Distributors & Buyers Meet in LA",
+   "url": "https://www.brewbound.com/news/events/brewboundlivewinter26/brewbound-live-starts-tomorrow-brewers-distributors-buyers-meet-in-la",
+   "published": "2026-12-08T17:14:29+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "12 Things You May Not Know about Prohibition",
+   "url": "https://www.craftbeer.com/craft-beer-muses/12-things-you-may-not-know-about-prohibition",
+   "published": "2026-11-20T15:49:31+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "No-Li Brewhouse and Community Partners Donate $102,167 to Spokane Fire Relief",
+   "url": "https://www.craftbeer.com/news/no-li-brewhouse-and-community-partners-donate-102167-to-spokane-fire-relief",
+   "published": "2026-08-13T15:22:14+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Craft Breweries Take a Shot at Whiskey",
+   "url": "https://www.craftbeer.com/full-pour/craft-breweries-take-a-shot-at-whiskey",
+   "published": "2026-08-06T14:24:50+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Finding Beervana in Portland, Oregon",
+   "url": "https://www.craftbeer.com/full-pour/finding-beervana-in-portland-oregon",
+   "published": "2026-07-06T14:36:04+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Beer’s Boutique Lodging Destinations",
+   "url": "https://www.craftbeer.com/full-pour/beers-boutique-lodging-destinations",
+   "published": "2026-06-23T20:04:01+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Cheesecake and Ice Cream and Blueberry, Oh My: The Allure of Smoothie Sours",
+   "url": "https://www.craftbeer.com/full-pour/cheesecake-and-ice-cream-and-blueberry-oh-my-the-allure-of-smoothie-sours",
+   "published": "2026-06-01T18:20:19+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Sovereign Nations: How Canada’s Indigenous Brewers Are Making Craft Beer Their Own",
+   "url": "https://www.craftbeer.com/full-pour/sovereign-nations-how-canadas-indigenous-brewers-are-making-craft-beer-their-own",
+   "published": "2026-05-12T17:05:20+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Unpeeling Banana’s Appeal in Beer",
+   "url": "https://www.craftbeer.com/full-pour/unpeeling-bananas-appeal-in-beer",
+   "published": "2026-04-21T16:29:31+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Spring Means Simple and Balanced",
+   "url": "https://www.craftbeer.com/beer-and-food/spring-means-simple-and-balanced",
+   "published": "2026-04-13T18:45:18+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "How AI Is Changing Beer",
+   "url": "https://www.craftbeer.com/full-pour/how-ai-is-changing-beer",
+   "published": "2026-04-13T17:42:28+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Slovene Immigrants & The Rise of San Francisco Beer",
+   "url": "https://www.craftbeer.com/news/brewery-news/slovene-immigrants-the-rise-of-san-francisco-beer",
+   "published": "2026-04-01T16:24:45+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Beer Beside the Bay: Sipping Along the San Francisco Peninsula",
+   "url": "https://www.craftbeer.com/full-pour/beer-beside-the-bay-sipping-along-the-san-francisco-peninsula",
+   "published": "2026-02-12T18:18:55+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Ink & Drink: Uncovering the Historical Bonds of Tattoos and Fermentation Across Cultures",
+   "url": "https://www.craftbeer.com/full-pour/ink-drink-uncovering-the-historical-bonds-of-tattoos-and-fermentation-across-cultures",
+   "published": "2026-01-30T17:59:05+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Hood River: Where the Wind Blows and the Beer Flows",
+   "url": "https://www.craftbeer.com/news/brewery-news/hood-river-where-the-wind-blows-and-the-beer-flows",
+   "published": "2026-01-19T23:06:29+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Grand Junction: The Intersection of Adventure and Beer",
+   "url": "https://www.craftbeer.com/full-pour/grand-junction-the-intersection-of-adventure-and-beer",
+   "published": "2026-01-08T15:46:09+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Beer Cheese Is Having a Moment",
+   "url": "https://www.craftbeer.com/full-pour/beer-cheese-is-having-a-moment",
+   "published": "2025-12-05T15:10:12+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "These Breweries Are Redefining Community, Collaboration, and Fermentation",
+   "url": "https://www.craftbeer.com/news/brewery-news/these-breweries-are-redefining-community-collaboration-and-fermentation",
+   "published": "2025-11-20T19:55:24+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Schussboom Brewing Joins “The People’s Tree” on a Cross-Country Beer Tour",
+   "url": "https://www.craftbeer.com/full-pour/schussboom-brewing-joins-the-peoples-tree-on-a-cross-country-beer-tour",
+   "published": "2025-11-17T16:32:15+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Michigan Hops: The Women Behind the Bines",
+   "url": "https://www.craftbeer.com/full-pour/michigan-hops-the-women-behind-the-bines",
+   "published": "2025-11-14T15:38:39+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Cloudy with a Chance of Fresh Hops: How Denver’s FlyteCo Catches Lightning in a Bottle",
+   "url": "https://www.craftbeer.com/full-pour/cloudy-with-a-chance-of-fresh-hops-how-denvers-flyteco-catches-lighting-in-a-bottle",
+   "published": "2025-10-30T15:44:28+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Evolving Tastes: How Breweries Are Finding Balance",
+   "url": "https://www.craftbeer.com/full-pour/evolving-tastes-how-breweries-are-finding-balance",
+   "published": "2025-09-25T17:59:22+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Not Just Wine: The North Fork Becomes a Beer Destination",
+   "url": "https://www.craftbeer.com/full-pour/not-just-wine-the-north-fork-becomes-a-beer-destination",
+   "published": "2025-09-03T20:50:30+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Camping Out Is in at Breweries",
+   "url": "https://www.craftbeer.com/full-pour/camping-out-is-in-at-breweries",
+   "published": "2025-08-22T15:30:00+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Michelin Stars & Beard Awards Shine at PAIRED at the 2025 Great American Beer Festival",
+   "url": "https://www.craftbeer.com/full-pour/michelin-stars-beard-awards-shine-at-paired-at-the-2025-great-american-beer-festival",
+   "published": "2025-08-20T19:39:11+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Celebrating the Life of Jack McAuliffe",
+   "url": "https://www.craftbeer.com/full-pour/celebrating-the-life-of-jack-mcauliffe",
+   "published": "2025-08-14T21:34:58+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "It Takes a Lot of Beer to Make Good Wine",
+   "url": "https://www.craftbeer.com/full-pour/it-takes-a-lot-of-beer-to-make-good-wine",
+   "published": "2025-08-07T16:03:39+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Spicy Beers Are Catching Fire",
+   "url": "https://www.craftbeer.com/full-pour/spicy-beers-are-catching-fire",
+   "published": "2025-07-24T22:01:13+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Pour the Beer, Cue the Band",
+   "url": "https://www.craftbeer.com/full-pour/pour-the-beer-cue-the-band",
+   "published": "2025-07-14T16:58:41+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "The Surge of Cider",
+   "url": "https://www.craftbeer.com/full-pour/the-surge-of-cider",
+   "published": "2025-07-01T14:16:01+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  },
+  {
+   "title": "Tapping into New Zealand Hop Terroir",
+   "url": "https://www.craftbeer.com/full-pour/tapping-into-new-zealand-hop-terroir",
+   "published": "2025-06-06T15:00:59+00:00",
+   "source": "CraftBeer.com",
+   "lang": "en"
+  }
+ ]
+}
