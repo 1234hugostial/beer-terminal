@@ -1,0 +1,908 @@
+entity_id,metric,value,unit,currency,period,basis,status,confidence,source_id,method_note,as_of
+abi,ticker,ABI (Euronext Brussels); BUD (NYSE ADS); ANB (BMV); ANH (JSE),text,,FY2025,n/a,Reported,high,abi_fy2025_pr,Tickers as in press release header,2026-02-12
+abi,exchange,Euronext Brussels (primary); NYSE; Mexican Stock Exchange; Johannesburg Stock Exchange,text,,FY2025,n/a,Reported,high,abi_fy2025_pr,From press release header exchange codes,2026-02-12
+abi,listing_currency,EUR,text,EUR,FY2025,n/a,Estimate,medium,abi_fy2025_pr,Inferred: primary listing Euronext Brussels trades in EUR; dividends declared in EUR,2026-02-12
+abi,headquarters,"Brouwerijplein 1, 3000 Leuven, Belgium",text,,FY2025,n/a,Reported,high,abi_20f_2025,20-F cover page,
+abi,controlling_shareholders,"Stichting Anheuser-Busch InBev 32.84% of voting rights; concert group incl. Stichting, EPS, BRC, AB InBev treasury, Brandbrew, Brandbev, Ambrew, Rayvax, Fonds Baillet Latour, Fonds Verhelst 40.06% (notification 2026-08-05); Altria 9.17% (last notification 2016-10-11); Bevco/Eagle PTC group 5.09% (notification 2019-10-16); BlackRock 3.19% incl. instruments (2026-08-20)",text,,FY2026,n/a,Reported,high,abi_fsma_tr,"FSMA transparency overview as of 2026-12-15, denominator 2019241973 voting rights; Altria/Bevco % are as of last notification and may be stale",2026-12-15
+abi,fiscal_year_end,31 December,text,,FY2025,n/a,Reported,high,abi_20f_2025,20-F covers fiscal year ended 31 Dec 2025,
+abi,stake_in_ambev,62.3,pct,,FY2025,n/a,Reported,high,ambev_20f_2025_ref,"Indirect stake in Ambev total and voting capital excl. treasury shares at 31 Dec 2025, per Ambev 20-F",
+abi,stake_in_bud_apac,87.22,pct,,H1-2025,n/a,Reported,high,bud_apac_ir2025_ref,"11550938000 shares held via AB InBev Brewing Company (APAC) Ltd at 30 Jun 2025, per Bud APAC 2025 interim report",2025-09-05
+abi,revenue,59320,USD_m,USD,FY2025,reported,Reported,high,abi_fy2025_pr,Revenue,2026-02-12
+abi,revenue,59768,USD_m,USD,FY2024,reported,Reported,high,abi_fy2025_pr,Revenue (comparative in FY2025 release),2026-02-12
+abi,total_volume,561100,khl,,FY2025,reported,Reported,high,abi_fy2025_pr,Total volume,2026-02-12
+abi,total_volume,575706,khl,,FY2024,reported,Reported,high,abi_fy2025_pr,Total volume (comparative in FY2025 release),2026-02-12
+abi,beer_volume,484187,khl,,FY2025,reported,Reported,high,abi_fy2025_pr,Beer volume,2026-02-12
+abi,beer_volume,496354,khl,,FY2024,reported,Reported,high,abi_fy2025_pr,Beer volume (comparative in FY2025 release),2026-02-12
+abi,ebitda,21223,USD_m,USD,FY2025,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA,2026-02-12
+abi,ebitda,20958,USD_m,USD,FY2024,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA (comparative in FY2025 release),2026-02-12
+abi,ebitda_margin,35.8,pct,,FY2025,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA margin,2026-02-12
+abi,ebitda_margin,35.1,pct,,FY2024,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA margin (comparative in FY2025 release),2026-02-12
+abi,operating_profit,15854,USD_m,USD,FY2025,normalized,Reported,high,abi_fy2025_pr,Normalized EBIT,2026-02-12
+abi,operating_profit,15462,USD_m,USD,FY2024,normalized,Reported,high,abi_fy2025_pr,Normalized EBIT (comparative in FY2025 release),2026-02-12
+abi,net_income_attributable,6837,USD_m,USD,FY2025,reported,Reported,high,abi_fy2025_pr,Profit attributable to equity holders of AB InBev,2026-02-12
+abi,net_income_attributable,5855,USD_m,USD,FY2024,reported,Reported,high,abi_fy2025_pr,Profit attributable to equity holders of AB InBev (comparative in FY2025 release),2026-02-12
+abi,underlying_eps,3.73,per_share,USD,FY2025,normalized,Reported,high,abi_fy2025_pr,Underlying EPS (USD); excludes non-underlying items and hyperinflation impacts,2026-02-12
+abi,underlying_eps,3.53,per_share,USD,FY2024,normalized,Reported,high,abi_fy2025_pr,Underlying EPS (USD); excludes non-underlying items and hyperinflation impacts (comparative in FY2025 release),2026-02-12
+abi,capex,3552,USD_m,USD,FY2025,reported,Reported,high,abi_fy2025_pr,Net capex,2026-02-12
+abi,capex,3735,USD_m,USD,FY2024,reported,Reported,high,abi_fy2025_pr,Net capex (comparative in FY2025 release),2026-02-12
+abi,net_debt,60900,USD_m,USD,FY2025,reported,Reported,high,abi_fy2025_pr,"Net debt, reported as 60.9bn / 60.6bn USD (rounded)",2026-02-12
+abi,net_debt,60600,USD_m,USD,FY2024,reported,Reported,high,abi_fy2025_pr,"Net debt, reported as 60.9bn / 60.6bn USD (rounded) (comparative in FY2025 release)",2026-02-12
+abi,net_debt_to_ebitda,2.87,x,,FY2025,normalized,Reported,high,abi_fy2025_pr,Net debt / normalized EBITDA at 31 Dec,2026-02-12
+abi,net_debt_to_ebitda,2.89,x,,FY2024,normalized,Reported,high,abi_fy2025_pr,Net debt / normalized EBITDA at 31 Dec (comparative in FY2025 release),2026-02-12
+abi,organic_revenue_growth,2.0,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,Reported change -0.8%; Argentina price growth capped at 2%/month in organic,2026-02-12
+abi,organic_volume_growth,-2.3,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,"Total volume; beer -2.6%, non-beer -0.4%",2026-02-12
+abi,revenue_per_hl_growth,4.4,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,Organic revenue per hl,2026-02-12
+abi,ebitda_organic_growth,4.9,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,Normalized EBITDA organic growth; margin +101bps,2026-02-12
+abi,free_cash_flow,11331,USD_m,USD,FY2025,reported,Reported,high,abi_fy2025_pr,Cash flow from operating activities less net capex,2026-02-12
+abi,free_cash_flow,11320,USD_m,USD,FY2024,reported,Estimate,medium,abi_fy2025_pr,Computed 15055 operating cash flow - 3735 net capex from FY2025 release cash flow table; release says FY25 FCF in line with FY24,2026-02-12
+abi,dividend_per_share,1.15,per_share,EUR,FY2025,reported,Reported,high,abi_fy2025_pr,EUR 0.15 interim (paid Nov 2025) + EUR 1.00 proposed final (AGM 29 Apr 2026),2026-02-12
+abi,dividend_per_share,,per_share,EUR,FY2024,reported,N/A,low,,Not captured from opened sources,
+abi:north_america,total_volume,82734,khl,,FY2025,reported,Reported,high,abi_fy2025_pr,Segment volume,2026-02-12
+abi:north_america,total_volume,86272,khl,,FY2024,reported,Reported,high,abi_fy2025_pr,Segment volume comparative,2026-02-12
+abi:north_america,organic_volume_growth,-3.0,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:north_america,revenue,14207,USD_m,USD,FY2025,reported,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:north_america,revenue,14655,USD_m,USD,FY2024,reported,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:north_america,organic_revenue_growth,-1.0,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:north_america,ebitda,4687,USD_m,USD,FY2025,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA,2026-02-12
+abi:north_america,ebitda,4791,USD_m,USD,FY2024,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA,2026-02-12
+abi:north_america,ebitda_organic_growth,0.1,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:middle_americas,total_volume,150490,khl,,FY2025,reported,Reported,high,abi_fy2025_pr,Segment volume,2026-02-12
+abi:middle_americas,total_volume,150086,khl,,FY2024,reported,Reported,high,abi_fy2025_pr,Segment volume comparative,2026-02-12
+abi:middle_americas,organic_volume_growth,0.5,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:middle_americas,revenue,17376,USD_m,USD,FY2025,reported,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:middle_americas,revenue,17072,USD_m,USD,FY2024,reported,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:middle_americas,organic_revenue_growth,4.7,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:middle_americas,ebitda,8685,USD_m,USD,FY2025,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA,2026-02-12
+abi:middle_americas,ebitda,8400,USD_m,USD,FY2024,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA,2026-02-12
+abi:middle_americas,ebitda_organic_growth,7.0,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:south_america,total_volume,155171,khl,,FY2025,reported,Reported,high,abi_fy2025_pr,Segment volume,2026-02-12
+abi:south_america,total_volume,160768,khl,,FY2024,reported,Reported,high,abi_fy2025_pr,Segment volume comparative,2026-02-12
+abi:south_america,organic_volume_growth,-3.5,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:south_america,revenue,11954,USD_m,USD,FY2025,reported,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:south_america,revenue,12423,USD_m,USD,FY2024,reported,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:south_america,organic_revenue_growth,4.9,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:south_america,ebitda,3901,USD_m,USD,FY2025,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA,2026-02-12
+abi:south_america,ebitda,4052,USD_m,USD,FY2024,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA,2026-02-12
+abi:south_america,ebitda_organic_growth,7.5,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:emea,total_volume,93323,khl,,FY2025,reported,Reported,high,abi_fy2025_pr,Segment volume,2026-02-12
+abi:emea,total_volume,93804,khl,,FY2024,reported,Reported,high,abi_fy2025_pr,Segment volume comparative,2026-02-12
+abi:emea,organic_volume_growth,-0.7,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:emea,revenue,9502,USD_m,USD,FY2025,reported,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:emea,revenue,9003,USD_m,USD,FY2024,reported,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:emea,organic_revenue_growth,3.2,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:emea,ebitda,3098,USD_m,USD,FY2025,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA,2026-02-12
+abi:emea,ebitda,2847,USD_m,USD,FY2024,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA,2026-02-12
+abi:emea,ebitda_organic_growth,7.0,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:asia_pacific,total_volume,78999,khl,,FY2025,reported,Reported,high,abi_fy2025_pr,Segment volume,2026-02-12
+abi:asia_pacific,total_volume,84397,khl,,FY2024,reported,Reported,high,abi_fy2025_pr,Segment volume comparative,2026-02-12
+abi:asia_pacific,organic_volume_growth,-6.3,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:asia_pacific,revenue,5693,USD_m,USD,FY2025,reported,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:asia_pacific,revenue,6196,USD_m,USD,FY2024,reported,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:asia_pacific,organic_revenue_growth,-6.5,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:asia_pacific,ebitda,1700,USD_m,USD,FY2025,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA,2026-02-12
+abi:asia_pacific,ebitda,1933,USD_m,USD,FY2024,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA,2026-02-12
+abi:asia_pacific,ebitda_organic_growth,-9.0,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:global_export_holding,total_volume,383,khl,,FY2025,reported,Reported,high,abi_fy2025_pr,Segment volume,2026-02-12
+abi:global_export_holding,total_volume,380,khl,,FY2024,reported,Reported,high,abi_fy2025_pr,Segment volume comparative,2026-02-12
+abi:global_export_holding,organic_volume_growth,3.4,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:global_export_holding,revenue,588,USD_m,USD,FY2025,reported,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:global_export_holding,revenue,418,USD_m,USD,FY2024,reported,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:global_export_holding,organic_revenue_growth,6.1,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi:global_export_holding,ebitda,-848,USD_m,USD,FY2025,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA,2026-02-12
+abi:global_export_holding,ebitda,-1065,USD_m,USD,FY2024,normalized,Reported,high,abi_fy2025_pr,Normalized EBITDA,2026-02-12
+abi:global_export_holding,ebitda_organic_growth,11.6,pct,,FY2025,organic,Reported,high,abi_fy2025_pr,,2026-02-12
+abi,revenue,48439,USD_m,USD,9M2026,reported,Reported,high,abi_3q26_pr,,2026-10-29
+abi,organic_revenue_growth,5.4,pct,,9M2026,organic,Reported,high,abi_3q26_pr,,2026-10-29
+abi,total_volume,422726,khl,,9M2026,reported,Reported,high,abi_3q26_pr,,2026-10-29
+abi,organic_volume_growth,0.7,pct,,9M2026,organic,Reported,high,abi_3q26_pr,,2026-10-29
+abi,revenue_per_hl_growth,4.3,pct,,9M2026,organic,Reported,high,abi_3q26_pr,,2026-10-29
+abi,ebitda,17332,USD_m,USD,9M2026,normalized,Reported,high,abi_3q26_pr,Normalized EBITDA,2026-10-29
+abi,ebitda_organic_growth,5.0,pct,,9M2026,organic,Reported,high,abi_3q26_pr,,2026-10-29
+abi,ebitda_margin,35.8,pct,,9M2026,normalized,Reported,high,abi_3q26_pr,,2026-10-29
+abi,net_income_attributable,7910,USD_m,USD,9M2026,reported,Reported,high,abi_3q26_pr,,2026-10-29
+abi,underlying_eps,3.4,per_share,USD,9M2026,normalized,Reported,high,abi_3q26_pr,,2026-10-29
+abi,revenue,16512,USD_m,USD,Q3-2026,reported,Reported,high,abi_3q26_pr,,2026-10-29
+abi,organic_revenue_growth,4.9,pct,,Q3-2026,organic,Reported,high,abi_3q26_pr,,2026-10-29
+abi,total_volume,142313,khl,,Q3-2026,reported,Reported,high,abi_3q26_pr,,2026-10-29
+abi,organic_volume_growth,0.4,pct,,Q3-2026,organic,Reported,high,abi_3q26_pr,,2026-10-29
+abi,revenue_per_hl_growth,4.2,pct,,Q3-2026,organic,Reported,high,abi_3q26_pr,,2026-10-29
+abi,ebitda,5957,USD_m,USD,Q3-2026,normalized,Reported,high,abi_3q26_pr,Normalized EBITDA,2026-10-29
+abi,ebitda_organic_growth,3.9,pct,,Q3-2026,organic,Reported,high,abi_3q26_pr,,2026-10-29
+abi,ebitda_margin,36.1,pct,,Q3-2026,normalized,Reported,high,abi_3q26_pr,,2026-10-29
+abi,net_income_attributable,1597,USD_m,USD,Q3-2026,reported,Reported,high,abi_3q26_pr,,2026-10-29
+abi,underlying_eps,1.21,per_share,USD,Q3-2026,normalized,Reported,high,abi_3q26_pr,,2026-10-29
+abi,net_debt_to_ebitda,,x,,9M2026,normalized,N/A,low,,Not disclosed in 3Q26 release,
+ambev,ticker,ABEV (NYSE ADS); ABEV3 (B3),text,,FY2025,n/a,Reported,medium,ambev_20f_2025,NYSE symbol ABEV from 20-F cover; B3 code ABEV3 not seen in opened text (standard B3 ticker),
+ambev,exchange,B3 (Sao Paulo) and NYSE (ADS),text,,FY2025,n/a,Reported,medium,ambev_20f_2025,20-F cover lists NYSE ADS; B3 primary listing,
+ambev,listing_currency,BRL,text,BRL,FY2025,n/a,Estimate,medium,ambev_20f_2025,Inferred: primary listing on B3 trades in BRL; reporting currency BRL,
+ambev,headquarters,"Rua Dr. Renato Paes de Barros 1017, 4th floor, Sao Paulo, SP, Brazil",text,,FY2025,n/a,Reported,high,ambev_20f_2025,20-F cover page,
+ambev,controlling_shareholders,"AB InBev (indirect) 62.3% of total and voting capital excl. treasury at 31 Dec 2025; AB InBev + Fundacao Zerrenner (FAHZ) 72.6%. At 30 Sep 2026: Interbrew International GmbH 54.53%, Ambrew S.A.R.L. 8.32%, Fundacao Zerrenner 10.40%, free float 26.32%, treasury 0.44%",text,,FY2025,n/a,Reported,high,ambev_20f_2025,Interbrew International GmbH and Ambrew are AB InBev group entities; 3Q26 table is % of total shares incl. treasury,
+ambev,fiscal_year_end,31 December,text,,FY2025,n/a,Reported,high,ambev_4q25_pr,Full-year results to 31 Dec,2026-02-12
+ambev,total_volume,175829.2,khl,,FY2025,reported,Reported,high,ambev_4q25_pr,Consolidated volume (beer + NAB),2026-02-12
+ambev,total_volume,181920.5,khl,,FY2024,reported,Reported,high,ambev_4q25_pr,Consolidated volume (beer + NAB) (comparative),2026-02-12
+ambev,revenue,88242.5,BRL_m,BRL,FY2025,reported,Reported,high,ambev_4q25_pr,Net revenue,2026-02-12
+ambev,revenue,89452.7,BRL_m,BRL,FY2024,reported,Reported,high,ambev_4q25_pr,Net revenue (comparative),2026-02-12
+ambev,ebitda,29506.4,BRL_m,BRL,FY2025,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA,2026-02-12
+ambev,ebitda,29028.9,BRL_m,BRL,FY2024,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA (comparative),2026-02-12
+ambev,ebitda_margin,33.4,pct,,FY2025,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA margin,2026-02-12
+ambev,ebitda_margin,32.5,pct,,FY2024,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA margin (comparative),2026-02-12
+ambev,operating_profit,22674.3,BRL_m,BRL,FY2025,normalized,Reported,high,ambev_4q25_pr,Normalized operating profit (normalized EBIT),2026-02-12
+ambev,operating_profit,21902.5,BRL_m,BRL,FY2024,normalized,Reported,high,ambev_4q25_pr,Normalized operating profit (normalized EBIT) (comparative),2026-02-12
+ambev,net_income_attributable,15503.4,BRL_m,BRL,FY2025,reported,Reported,high,ambev_4q25_pr,Net income attributable to Ambev holders,2026-02-12
+ambev,net_income_attributable,14437.2,BRL_m,BRL,FY2024,reported,Reported,high,ambev_4q25_pr,Net income attributable to Ambev holders (comparative),2026-02-12
+ambev,normalized_profit,15115.1,BRL_m,BRL,FY2025,normalized,Reported,high,ambev_4q25_pr,Normalized profit (incl. non-controlling),2026-02-12
+ambev,normalized_profit,14874.5,BRL_m,BRL,FY2024,normalized,Reported,high,ambev_4q25_pr,Normalized profit (incl. non-controlling) (comparative),2026-02-12
+ambev,underlying_eps,0.94,per_share,BRL,FY2025,normalized,Reported,high,ambev_4q25_pr,Normalized EPS (R$); reported EPS 0.99 / 0.92,2026-02-12
+ambev,underlying_eps,0.92,per_share,BRL,FY2024,normalized,Reported,high,ambev_4q25_pr,Normalized EPS (R$); reported EPS 0.99 / 0.92 (comparative),2026-02-12
+ambev,net_debt,-16933.0,BRL_m,BRL,FY2025,reported,Reported,high,ambev_4q25_pr,Net debt/(cash); negative = net cash,2026-02-12
+ambev,net_debt,-26384.9,BRL_m,BRL,FY2024,reported,Reported,high,ambev_4q25_pr,Net debt/(cash); negative = net cash (comparative),2026-02-12
+ambev,organic_revenue_growth,4.0,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,Reported -1.4%; Argentina price capped at 2%/month in organic,2026-02-12
+ambev,organic_volume_growth,-3.3,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev,revenue_per_hl_growth,7.5,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,Net revenue per hl organic,2026-02-12
+ambev,ebitda_organic_growth,5.6,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,Reported +1.6%,2026-02-12
+ambev,net_debt_to_ebitda,-0.57,x,,FY2025,normalized,Estimate,medium,ambev_4q25_pr,"Computed -16933.0 / 29506.4; company is in net cash, ratio not reported",2026-02-12
+ambev,capex,,BRL_m,BRL,FY2025,reported,N/A,low,,"Exact capex not in opened text; release says investing outflow approx R$5.0bn, capex broadly in line with 2024",
+ambev,free_cash_flow,,BRL_m,BRL,FY2025,reported,N/A,low,,"Not reported; operating cash flow R$24,450.3m (-6.3% y/y)",
+ambev,operating_cash_flow,24450.3,BRL_m,BRL,FY2025,reported,Reported,high,ambev_4q25_pr,Cash flow from operating activities,2026-02-12
+ambev,dividend_per_share,,per_share,BRL,FY2025,reported,N/A,low,,"Per-share amount not found; ~R$20bn total returns declared in 2025 (R$13.2bn dividends, R$4.2bn IOC) plus buybacks",2026-02-12
+ambev:brazil,total_volume,123008.9,khl,,FY2025,reported,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:brazil,total_volume,128320.2,khl,,FY2024,reported,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:brazil,organic_volume_growth,-4.1,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:brazil,revenue,49030.8,BRL_m,BRL,FY2025,reported,Reported,high,ambev_4q25_pr,Net revenue,2026-02-12
+ambev:brazil,revenue,48605.3,BRL_m,BRL,FY2024,reported,Reported,high,ambev_4q25_pr,Net revenue,2026-02-12
+ambev:brazil,organic_revenue_growth,0.9,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:brazil,ebitda,16620.3,BRL_m,BRL,FY2025,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA,2026-02-12
+ambev:brazil,ebitda,16279.8,BRL_m,BRL,FY2024,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA,2026-02-12
+ambev:brazil,ebitda_organic_growth,4.0,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:brazil_beer,total_volume,89394.5,khl,,FY2025,reported,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:brazil_beer,total_volume,93634.6,khl,,FY2024,reported,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:brazil_beer,organic_volume_growth,-4.5,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:brazil_beer,revenue,40230.6,BRL_m,BRL,FY2025,reported,Reported,high,ambev_4q25_pr,Net revenue,2026-02-12
+ambev:brazil_beer,revenue,40220.2,BRL_m,BRL,FY2024,reported,Reported,high,ambev_4q25_pr,Net revenue,2026-02-12
+ambev:brazil_beer,organic_revenue_growth,0.0,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:brazil_beer,ebitda,14046.3,BRL_m,BRL,FY2025,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA,2026-02-12
+ambev:brazil_beer,ebitda,13794.2,BRL_m,BRL,FY2024,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA,2026-02-12
+ambev:brazil_beer,ebitda_organic_growth,3.2,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:brazil_nab,total_volume,33614.4,khl,,FY2025,reported,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:brazil_nab,total_volume,34685.6,khl,,FY2024,reported,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:brazil_nab,organic_volume_growth,-3.1,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:brazil_nab,revenue,8800.1,BRL_m,BRL,FY2025,reported,Reported,high,ambev_4q25_pr,Net revenue,2026-02-12
+ambev:brazil_nab,revenue,8385.2,BRL_m,BRL,FY2024,reported,Reported,high,ambev_4q25_pr,Net revenue,2026-02-12
+ambev:brazil_nab,organic_revenue_growth,4.9,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:brazil_nab,ebitda,2574.0,BRL_m,BRL,FY2025,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA,2026-02-12
+ambev:brazil_nab,ebitda,2485.6,BRL_m,BRL,FY2024,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA,2026-02-12
+ambev:brazil_nab,ebitda_organic_growth,8.5,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:cac,total_volume,12035.8,khl,,FY2025,reported,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:cac,total_volume,12408.6,khl,,FY2024,reported,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:cac,organic_volume_growth,-1.8,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:cac,revenue,10963.9,BRL_m,BRL,FY2025,reported,Reported,high,ambev_4q25_pr,Net revenue,2026-02-12
+ambev:cac,revenue,11023.7,BRL_m,BRL,FY2024,reported,Reported,high,ambev_4q25_pr,Net revenue,2026-02-12
+ambev:cac,organic_revenue_growth,-0.1,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:cac,ebitda,4720.9,BRL_m,BRL,FY2025,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA,2026-02-12
+ambev:cac,ebitda,4606.1,BRL_m,BRL,FY2024,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA,2026-02-12
+ambev:cac,ebitda_organic_growth,2.7,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:las,total_volume,32162.3,khl,,FY2025,reported,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:las,total_volume,32447.6,khl,,FY2024,reported,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:las,organic_volume_growth,-0.9,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:las,revenue,17988.3,BRL_m,BRL,FY2025,reported,Reported,high,ambev_4q25_pr,Net revenue,2026-02-12
+ambev:las,revenue,19829.7,BRL_m,BRL,FY2024,reported,Reported,high,ambev_4q25_pr,Net revenue,2026-02-12
+ambev:las,organic_revenue_growth,15.6,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,LAS organic uses Argentina capped-price method (reported revenue -9.3%),2026-02-12
+ambev:las,ebitda,5288.6,BRL_m,BRL,FY2025,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA,2026-02-12
+ambev:las,ebitda,5442.7,BRL_m,BRL,FY2024,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA,2026-02-12
+ambev:las,ebitda_organic_growth,12.9,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:canada,total_volume,8622.2,khl,,FY2025,reported,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:canada,total_volume,8744.1,khl,,FY2024,reported,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:canada,organic_volume_growth,-1.3,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:canada,revenue,10259.5,BRL_m,BRL,FY2025,reported,Reported,high,ambev_4q25_pr,Net revenue,2026-02-12
+ambev:canada,revenue,9993.9,BRL_m,BRL,FY2024,reported,Reported,high,ambev_4q25_pr,Net revenue,2026-02-12
+ambev:canada,organic_revenue_growth,0.8,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev:canada,ebitda,2876.5,BRL_m,BRL,FY2025,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA,2026-02-12
+ambev:canada,ebitda,2700.2,BRL_m,BRL,FY2024,normalized,Reported,high,ambev_4q25_pr,Normalized EBITDA,2026-02-12
+ambev:canada,ebitda_organic_growth,4.7,pct,,FY2025,organic,Reported,high,ambev_4q25_pr,,2026-02-12
+ambev,total_volume,127080.9,khl,,9M2026,reported,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev,organic_volume_growth,0.7,pct,,9M2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev,revenue,64208.0,BRL_m,BRL,9M2026,reported,Reported,high,ambev_3q26_pr,Net revenue,2026-10-29
+ambev,organic_revenue_growth,7.3,pct,,9M2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev,revenue_per_hl_growth,6.6,pct,,9M2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev,ebitda,21202.5,BRL_m,BRL,9M2026,normalized,Reported,high,ambev_3q26_pr,Normalized EBITDA,2026-10-29
+ambev,ebitda_organic_growth,9.3,pct,,9M2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev,ebitda_margin,33.0,pct,,9M2026,normalized,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev,net_income_attributable,11400.6,BRL_m,BRL,9M2026,reported,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev,underlying_eps,0.73,per_share,BRL,9M2026,normalized,Reported,high,ambev_3q26_pr,Normalized EPS,2026-10-29
+ambev,total_volume,42385.0,khl,,Q3-2026,reported,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev,organic_volume_growth,0.8,pct,,Q3-2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev,revenue,21594.6,BRL_m,BRL,Q3-2026,reported,Reported,high,ambev_3q26_pr,Net revenue,2026-10-29
+ambev,organic_revenue_growth,7.6,pct,,Q3-2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev,revenue_per_hl_growth,6.8,pct,,Q3-2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev,ebitda,7270.9,BRL_m,BRL,Q3-2026,normalized,Reported,high,ambev_3q26_pr,Normalized EBITDA,2026-10-29
+ambev,ebitda_organic_growth,8.9,pct,,Q3-2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev,ebitda_margin,33.7,pct,,Q3-2026,normalized,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev,net_income_attributable,4245.4,BRL_m,BRL,Q3-2026,reported,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev,underlying_eps,0.28,per_share,BRL,Q3-2026,normalized,Reported,high,ambev_3q26_pr,Normalized EPS,2026-10-29
+ambev,net_debt,-19199.4,BRL_m,BRL,9M2026,reported,Reported,high,ambev_3q26_pr,Net debt/(cash) at 30 Sep 2026; negative = net cash,2026-10-29
+ambev,capex,2479.8,BRL_m,BRL,9M2026,reported,Reported,high,ambev_3q26_pr,Acquisitions of PP&E and intangible assets,2026-10-29
+ambev:brazil,organic_volume_growth,1.1,pct,,9M2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev:brazil,organic_revenue_growth,6.9,pct,,9M2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev:cac,organic_volume_growth,5.0,pct,,9M2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev:cac,organic_revenue_growth,8.3,pct,,9M2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev:las,organic_volume_growth,-1.5,pct,,9M2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev:las,organic_revenue_growth,11.8,pct,,9M2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev:canada,organic_volume_growth,-1.5,pct,,9M2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+ambev:canada,organic_revenue_growth,1.2,pct,,9M2026,organic,Reported,high,ambev_3q26_pr,,2026-10-29
+asahi,ticker,2502,text,,,n/a,Reported,medium,asahi_q3_2026_res,Securities code 2502 on consolidated summary header,2026-11-13
+asahi,exchange,Tokyo Stock Exchange (Prime),text,,,n/a,Reported,medium,asahi_q3_2026_res,Listing per consolidated summary header,2026-11-13
+asahi,listing_currency,JPY,text,,,n/a,Reported,high,asahi_q3_2026_res,,2026-11-13
+asahi,headquarters,"Tokyo, Japan",text,,,n/a,Reported,medium,asahi_q3_2026_res,,2026-11-13
+asahi,controlling_shareholders,,text,,,n/a,N/A,low,,No controlling shareholder identified; shareholder register not opened,
+asahi,fiscal_year_end,December 31,text,,,n/a,Reported,high,asahi_q3_2026_res,Calendar fiscal year (9M = Jan 1-Sep 30),2026-11-13
+asahi,revenue,2894.7,JPY_bn,JPY,FY2025,reported,Reported,high,asahi_fy2025_sup,IFRS revenue incl. liquor tax; -1.5% reported,2026-07-08
+asahi,revenue,2939.4,JPY_bn,JPY,FY2024,reported,Reported,high,asahi_fy2025_sup,,2026-07-08
+asahi,organic_revenue_growth,-1.4,pct,JPY,FY2025,organic,Reported,medium,asahi_fy2025_sup,Company reports constant-currency growth only (not M&A-adjusted organic),2026-07-08
+asahi,total_volume,,khl,,FY2025,n/a,N/A,low,,Group hectolitre volume not disclosed,
+asahi,beer_volume,,khl,,FY2025,n/a,N/A,low,,Not disclosed in hl; Japan reported in cases by brand only,
+asahi,organic_volume_growth,,pct,,FY2025,n/a,N/A,low,,"Group volume growth not disclosed; Super Dry ex-home markets +15%, Peroni ex-home +6%",
+asahi,revenue_per_hl_growth,2.9,pct,,FY2025,reported,Reported,medium,asahi_fy2025_pr,Proxy only: Japan unit sales price for beer/beer-like/non-alc beer-taste +2.9% YoY; not group price/mix,2026-07-08
+asahi,ebitda,402.2,JPY_bn,JPY,FY2025,normalized,Reported,high,asahi_fy2025_sup,EBITDA = core operating profit + amortisation of intangibles + depreciation,2026-07-08
+asahi,ebitda,419.0,JPY_bn,JPY,FY2024,normalized,Reported,high,asahi_fy2025_sup,Same definition,2026-07-08
+asahi,ebitda_margin,13.89,pct,,FY2025,normalized,Estimate,high,asahi_fy2025_sup,402.2/2894.7,2026-07-08
+asahi,ebitda_margin,14.25,pct,,FY2024,normalized,Estimate,high,asahi_fy2025_sup,419.0/2939.4,2026-07-08
+asahi,operating_profit,263.0,JPY_bn,JPY,FY2025,normalized,Reported,high,asahi_fy2025_sup,Core operating profit = revenue - (COGS + SG&A); excludes other operating income/expenses. -7.8% YoY (also -7.8% cc). Margin 9.09% (calc),2026-07-08
+asahi,operating_profit,285.1,JPY_bn,JPY,FY2024,normalized,Reported,high,asahi_fy2025_sup,Core operating profit; margin 9.70% (calc),2026-07-08
+asahi,operating_profit,185.9,JPY_bn,JPY,FY2025,reported,Reported,high,asahi_fy2025_pres,"IFRS operating profit, -30.9% YoY (impairment, restructuring, cyber costs)",2026-07-08
+asahi,operating_profit,269.1,JPY_bn,JPY,FY2024,reported,Estimate,medium,asahi_fy2025_pres,Derived from FY2025 185.9 and -30.9% change,2026-07-08
+asahi,net_income_attributable,121.6,JPY_bn,JPY,FY2025,reported,Reported,high,asahi_fy2025_pres,-36.7% YoY,2026-07-08
+asahi,net_income_attributable,192.1,JPY_bn,JPY,FY2024,reported,Estimate,medium,asahi_fy2025_pres,Derived from FY2025 121.6 and -36.7% change,2026-07-08
+asahi,underlying_eps,98.3,JPY_per_share,JPY,FY2025,normalized,Reported,high,asahi_fy2025_sup,Adjusted EPS (adjusted profit excl. one-offs e.g. impairment/restructuring); restated for 3-for-1 split; -18.5%. Basic EPS 81.3,2026-07-08
+asahi,underlying_eps,120.7,JPY_per_share,JPY,FY2024,normalized,Reported,high,asahi_fy2025_sup,Split-adjusted; basic EPS 126.7,2026-07-08
+asahi,free_cash_flow,-43.4,JPY_bn,JPY,FY2025,reported,Reported,high,asahi_fy2025_sup,"FCF = operating CF + investing CF excl. M&A/restructuring; OCF 104.8 (cyber disruption, working capital)",2026-07-08
+asahi,free_cash_flow,306.0,JPY_bn,JPY,FY2024,reported,Reported,high,asahi_fy2025_sup,OCF 403.7,2026-07-08
+asahi,capex,143.4,JPY_bn,JPY,FY2025,reported,Reported,high,asahi_fy2025_sup,Excludes lease assets and acquired trademarks,2026-07-08
+asahi,capex,136.8,JPY_bn,JPY,FY2024,reported,Reported,high,asahi_fy2025_sup,Same definition,2026-07-08
+asahi,net_debt,1487.8,JPY_bn,JPY,FY2025,reported,Estimate,medium,asahi_q3_2026_res,Bonds & borrowings 1644.2 less cash 156.4 at 2025-12-31; consistent with reported 3.70x x EBITDA 402.2,2026-11-13
+asahi,net_debt,,JPY_bn,JPY,FY2024,reported,N/A,low,,Interest-bearing debt 1279.2; cash not retrieved; FY2024 ratio treats 50% of JPY300bn hybrid as equity,
+asahi,net_debt_to_ebitda,3.70,x,,FY2025,reported,Reported,high,asahi_fy2025_sup,Company ratio,2026-07-08
+asahi,net_debt_to_ebitda,2.49,x,,FY2024,reported,Reported,high,asahi_fy2025_sup,Deducts 50% of JPY300bn subordinated bonds from debt,2026-07-08
+asahi,dividend_per_share,52.0,JPY_per_share,JPY,FY2025,reported,Reported,high,asahi_fy2025_pres,Annual; split-adjusted,2026-07-08
+asahi,dividend_per_share,49.0,JPY_per_share,JPY,FY2024,reported,Reported,high,asahi_fy2025_pres,Annual; split-adjusted,2026-07-08
+asahi:japan_east_asia,revenue,1327.2,JPY_bn,JPY,FY2025,reported,Reported,high,asahi_fy2025_sup,"Segment reorganised Apr-2025 (East Asia alcohol moved in); FY2024 restated 1378.1. Includes beer, soft drinks, food",2026-07-08
+asahi:japan_east_asia,organic_revenue_growth,-3.7,pct,,FY2025,organic,Reported,high,asahi_fy2025_sup,Constant currency; cyberattack impact,2026-07-08
+asahi:japan_east_asia,operating_profit,111.6,JPY_bn,JPY,FY2025,normalized,Reported,high,asahi_fy2025_sup,"Core OP; -16.1%; FY2024 133.0; ~JPY17bn cyber impact (inventory disposal, restoration, cancelled promotions)",2026-07-08
+asahi:europe,revenue,768.2,JPY_bn,JPY,FY2025,reported,Reported,high,asahi_fy2025_sup,EUR 4540m; FY2024 JPY 762.8bn,2026-07-08
+asahi:europe,organic_revenue_growth,-2.5,pct,,FY2025,organic,Reported,high,asahi_fy2025_sup,Constant currency; volumes declined (weather),2026-07-08
+asahi:europe,operating_profit,113.1,JPY_bn,JPY,FY2025,normalized,Reported,high,asahi_fy2025_sup,Core OP; EUR 668m; +3.6% cc; FY2024 104.6,2026-07-08
+asahi:asia_pacific,revenue,783.2,JPY_bn,JPY,FY2025,reported,Reported,high,asahi_fy2025_sup,AUD 8116m; Oceania + Southeast & South Asia; FY2024 restated 782.8,2026-07-08
+asahi:asia_pacific,organic_revenue_growth,3.7,pct,,FY2025,organic,Reported,high,asahi_fy2025_sup,Constant currency,2026-07-08
+asahi:asia_pacific,operating_profit,107.5,JPY_bn,JPY,FY2025,normalized,Reported,high,asahi_fy2025_sup,Core OP; AUD 1113m; +2.2% cc; FY2024 109.0,2026-07-08
+asahi:oceania,revenue,4810,AUD_m,AUD,FY2025,reported,Reported,medium,asahi_fy2025_pres,Sub-unit of Asia Pacific; +1.4%,2026-07-08
+asahi:other,revenue,26.7,JPY_bn,JPY,FY2025,reported,Reported,high,asahi_fy2025_sup,Core OP 4.2,2026-07-08
+asahi,revenue,2308.6,JPY_bn,JPY,9M2026,reported,Reported,high,asahi_q3_2026_res,Jan-Sep 2026; +7.1% reported (9M2025 2154.8),2026-11-13
+asahi,organic_revenue_growth,-0.3,pct,,9M2026,organic,Reported,high,asahi_q3_2026_pr,Constant currency,2026-11-13
+asahi,operating_profit,207.1,JPY_bn,JPY,9M2026,normalized,Reported,high,asahi_q3_2026_res,"Core OP; +2.3% reported, -6.5% cc (9M2025 202.4)",2026-11-13
+asahi,organic_volume_growth,,pct,,9M2026,n/a,N/A,low,,"Not disclosed; Super Dry ex-home +33%, Peroni ex-home +6%",
+asahi,ebitda,,JPY_bn,JPY,9M2026,normalized,N/A,low,,Not disclosed for interim,
+asahi,net_debt,1312.5,JPY_bn,JPY,9M2026,reported,Estimate,medium,asahi_q3_2026_res,Bonds & borrowings 1549.7 less cash 237.2 at 2026-09-30; leases excluded,2026-11-13
+asahi:japan_east_asia,organic_revenue_growth,-1.6,pct,,9M2026,organic,Reported,medium,asahi_q3_2026_pres,Constant currency; residual 2025 system-disruption effect; Core OP -1.0%,2026-11-13
+asahi:europe,revenue,3556,EUR_m,EUR,9M2026,reported,Reported,high,asahi_q3_2026_pres,+1.1%; Core OP EUR 545m (-2.7%),2026-11-13
+asahi:asia_pacific,revenue,5598,AUD_m,AUD,9M2026,reported,Reported,high,asahi_q3_2026_pres,-0.0%; Core OP AUD 628m (+0.2%),2026-11-13
+boston_beer,ticker,SAM,text,,n/a,n/a,Reported,medium,boston_beer_fy2025_pr,Class A common stock,2026-02-24
+boston_beer,exchange,NYSE,text,,n/a,n/a,Reported,medium,boston_beer_fy2025_pr,,2026-02-24
+boston_beer,listing_currency,USD,text,,n/a,n/a,Reported,medium,boston_beer_fy2025_pr,,2026-02-24
+boston_beer,headquarters,,text,,n/a,n/a,N/A,,,Not verified in fetched sources (company is Boston-based per common knowledge),
+boston_beer,controlling_shareholders,,text,,n/a,n/a,N/A,,,Founder C. James Koch is understood to control via Class B voting shares; % not verified in fetched sources,
+boston_beer,fiscal_year_end,Last Saturday of December,text,,n/a,n/a,Reported,high,boston_beer_fy2025_pr,FY2025 = 52 weeks ended 27 Dec 2025; FY2024 = 52 weeks ended 28 Dec 2024,2026-02-24
+boston_beer,revenue,1964.994,USD_m,USD,FY2025,reported,Reported,high,boston_beer_fy2025_pr,"Net revenue, -2.4%",2026-02-24
+boston_beer,revenue,2012.926,USD_m,USD,FY2024,reported,Reported,high,boston_beer_fy2025_pr,,2026-02-24
+boston_beer,organic_revenue_growth,-2.4,pct,,FY2025,reported,Reported,high,boston_beer_fy2025_pr,Reported net revenue growth; company has no organic measure (no material M&A),2026-02-24
+boston_beer,total_volume,7.14,m_barrels,,FY2025,reported,Reported,high,boston_beer_fy2025_pr,"Shipments, million US barrels (-4.7%); depletions -4%",2026-02-24
+boston_beer,total_volume,7.493,m_barrels,,FY2024,reported,Reported,high,boston_beer_fy2025_pr,Shipments,2026-02-24
+boston_beer,total_volume,8.379,mhl,,FY2025,reported,Estimate,high,boston_beer_fy2025_pr,Estimate: 7.140m bbl x 1.17348 hl/US beer barrel (31 US gal),2026-02-24
+boston_beer,total_volume,8.793,mhl,,FY2024,reported,Estimate,high,boston_beer_fy2025_pr,Estimate: 7.493m bbl x 1.17348,2026-02-24
+boston_beer,organic_volume_growth,-4.7,pct,,FY2025,reported,Reported,high,boston_beer_fy2025_pr,Shipments; depletions -4%,2026-02-24
+boston_beer,revenue_per_hl_growth,2.4,pct,,FY2025,reported,Estimate,medium,boston_beer_fy2025_pr,"Estimate: (1964.994/7.140)/(2012.926/7.493)-1, net revenue per barrel shipped; company cites increased pricing and favourable mix without %",2026-02-24
+boston_beer,ebitda,235.3,USD_m,USD,FY2025,reported,Estimate,medium,boston_beer_fy2025_pr,Estimate: operating income 144.9 + D&A 90.4 (company does not report EBITDA),2026-02-24
+boston_beer,ebitda,170.0,USD_m,USD,FY2024,reported,Estimate,medium,boston_beer_fy2025_pr,Estimate: operating income 76.0 + D&A 94.0,2026-02-24
+boston_beer,ebitda_margin,12.0,pct,,FY2025,reported,Estimate,medium,boston_beer_fy2025_pr,Estimate: 235.3/1965.0,2026-02-24
+boston_beer,ebitda_margin,8.4,pct,,FY2024,reported,Estimate,medium,boston_beer_fy2025_pr,Estimate: 170.0/2012.9,2026-02-24
+boston_beer,operating_profit,144.882,USD_m,USD,FY2025,reported,Reported,high,boston_beer_fy2025_pr,Operating income; margin 7.4% (Estimate),2026-02-24
+boston_beer,operating_profit,75.973,USD_m,USD,FY2024,reported,Reported,high,boston_beer_fy2025_pr,Operating income; margin 3.8% (Estimate); FY2024 included asset impairment/contract settlement charges,2026-02-24
+boston_beer,net_income_attributable,108.469,USD_m,USD,FY2025,reported,Reported,high,boston_beer_fy2025_pr,,2026-02-24
+boston_beer,net_income_attributable,59.695,USD_m,USD,FY2024,reported,Reported,high,boston_beer_fy2025_pr,,2026-02-24
+boston_beer,underlying_eps,9.89,per_share,USD,FY2025,reported,Reported,high,boston_beer_fy2025_pr,Diluted EPS (GAAP; no non-GAAP EPS cited for FY2025 in release),2026-02-24
+boston_beer,underlying_eps,5.06,per_share,USD,FY2024,reported,Reported,high,boston_beer_fy2025_pr,Diluted EPS (GAAP),2026-02-24
+boston_beer,free_cash_flow,215.6,USD_m,USD,FY2025,reported,Estimate,high,boston_beer_fy2025_pr,Estimate: operating cash flow 270.158 - capex 54.563,2026-02-24
+boston_beer,free_cash_flow,172.6,USD_m,USD,FY2024,reported,Estimate,high,boston_beer_fy2025_pr,Estimate: 248.892 - 76.277,2026-02-24
+boston_beer,capex,54.563,USD_m,USD,FY2025,reported,Reported,high,boston_beer_fy2025_pr,"Purchases of property, plant and equipment",2026-02-24
+boston_beer,capex,76.277,USD_m,USD,FY2024,reported,Reported,high,boston_beer_fy2025_pr,,2026-02-24
+boston_beer,net_debt,-223.378,USD_m,USD,FY2025,reported,Estimate,high,boston_beer_fy2025_pr,"Net cash: no debt, cash 223.4 at 27 Dec 2025 ($150m undrawn line of credit)",2026-02-24
+boston_beer,net_debt_to_ebitda,,x,,FY2025,n/a,N/A,,,Not meaningful: net cash position,
+boston_beer,dividend_per_share,,per_share,USD,FY2025,n/a,N/A,,,No dividend; capital returned via buybacks ($202.4m in FY2025 per cash flow),
+boston_beer,revenue,1522,USD_m,USD,9M2026,reported,Reported,high,boston_beer_q3_2026_pr,39 weeks to 26 Sep 2026; -3.6%,2026-10-22
+boston_beer,organic_revenue_growth,-3.6,pct,,9M2026,reported,Reported,high,boston_beer_q3_2026_pr,Reported growth (no organic measure),2026-10-22
+boston_beer,total_volume,5.4,m_barrels,,9M2026,reported,Reported,high,boston_beer_q3_2026_pr,Shipments ~5.4m bbl (-5.4%); depletions -5%; = 6.34 mhl (Estimate x1.17348),2026-10-22
+boston_beer,organic_volume_growth,-5.4,pct,,9M2026,reported,Reported,high,boston_beer_q3_2026_pr,Shipments; depletions -5%,2026-10-22
+boston_beer,operating_profit,-63.4,USD_m,USD,9M2026,reported,Reported,high,boston_beer_q3_2026_pr,Operating loss due to litigation charge (GAAP EPS impact $14.51/share YTD); 9M2025 177.9,2026-10-22
+boston_beer,revenue,520.1,USD_m,USD,Q3-2026,reported,Reported,high,boston_beer_q3_2026_pr,"-3.2%; shipments -4.9%, depletions -5%, gross margin 51.7%",2026-10-22
+boston_beer,underlying_eps,9.64,per_share,USD,9M2026,normalized,Reported,high,boston_beer_q3_2026_pr,Non-GAAP diluted EPS excl. litigation; GAAP -4.87,2026-10-22
+boston_beer,ebitda,,USD_m,USD,9M2026,n/a,N/A,,,Not reported,
+bud_apac,ticker,1876,text,,FY2025,n/a,Reported,high,bud_apac_fy2025_ann,HKEX stock code; Hang Seng Index constituent,2026-02-12
+bud_apac,exchange,Hong Kong Stock Exchange (Main Board),text,,FY2025,n/a,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac,listing_currency,HKD,text,HKD,FY2025,n/a,Estimate,medium,bud_apac_fy2025_ann,Inferred: HKEX-listed shares trade in HKD; company reports and declares dividends in USD,2026-02-12
+bud_apac,headquarters,"Hong Kong SAR, China (registered office Grand Cayman, Cayman Islands)",text,,H1-2025,n/a,Reported,high,bud_apac_ir2025,Incorporated in Cayman Islands,2025-09-05
+bud_apac,controlling_shareholders,"AB InBev 87.22% (11,550,938,000 shares) via AB InBev Brewing Company (APAC) Limited (beneficial owner); ultimate parent Anheuser-Busch InBev SA/NV",text,,H1-2025,n/a,Reported,high,bud_apac_ir2025,Substantial shareholders table at 30 Jun 2025; FY25 announcement names same immediate/ultimate parents,2025-09-05
+bud_apac,fiscal_year_end,31 December,text,,FY2025,n/a,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac,revenue,5764,USD_m,USD,FY2025,reported,Reported,high,bud_apac_fy2025_ann,Revenue,2026-02-12
+bud_apac,revenue,6246,USD_m,USD,FY2024,reported,Reported,high,bud_apac_fy2025_ann,Revenue (comparative),2026-02-12
+bud_apac,total_volume,79658,khl,,FY2025,reported,Reported,high,bud_apac_fy2025_ann,Total volume,2026-02-12
+bud_apac,total_volume,84811,khl,,FY2024,reported,Reported,high,bud_apac_fy2025_ann,Total volume (comparative),2026-02-12
+bud_apac,ebitda,1588,USD_m,USD,FY2025,normalized,Reported,high,bud_apac_fy2025_ann,Normalized EBITDA,2026-02-12
+bud_apac,ebitda,1807,USD_m,USD,FY2024,normalized,Reported,high,bud_apac_fy2025_ann,Normalized EBITDA (comparative),2026-02-12
+bud_apac,ebitda_margin,27.6,pct,,FY2025,normalized,Reported,high,bud_apac_fy2025_ann,Normalized EBITDA margin,2026-02-12
+bud_apac,ebitda_margin,28.9,pct,,FY2024,normalized,Reported,high,bud_apac_fy2025_ann,Normalized EBITDA margin (comparative),2026-02-12
+bud_apac,operating_profit,986,USD_m,USD,FY2025,normalized,Reported,high,bud_apac_fy2025_ann,Normalized EBIT; reported profit from operations 903 / 1098,2026-02-12
+bud_apac,operating_profit,1160,USD_m,USD,FY2024,normalized,Reported,high,bud_apac_fy2025_ann,Normalized EBIT; reported profit from operations 903 / 1098 (comparative),2026-02-12
+bud_apac,net_income_attributable,489,USD_m,USD,FY2025,reported,Reported,high,bud_apac_fy2025_ann,Profit attributable to equity holders,2026-02-12
+bud_apac,net_income_attributable,726,USD_m,USD,FY2024,reported,Reported,high,bud_apac_fy2025_ann,Profit attributable to equity holders (comparative),2026-02-12
+bud_apac,underlying_eps,5.04,per_share,USD,FY2025,normalized,Reported,high,bud_apac_fy2025_ann,Normalized EPS in US cents (basic EPS 3.70 / 5.51 cents),2026-02-12
+bud_apac,underlying_eps,5.9,per_share,USD,FY2024,normalized,Reported,high,bud_apac_fy2025_ann,Normalized EPS in US cents (basic EPS 3.70 / 5.51 cents) (comparative),2026-02-12
+bud_apac,capex,307,USD_m,USD,FY2025,reported,Reported,high,bud_apac_fy2025_ann,Acquisitions of PP&E and intangible assets,2026-02-12
+bud_apac,capex,379,USD_m,USD,FY2024,reported,Reported,high,bud_apac_fy2025_ann,Acquisitions of PP&E and intangible assets (comparative),2026-02-12
+bud_apac,organic_revenue_growth,-6.1,pct,,FY2025,organic,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac,organic_volume_growth,-6.0,pct,,FY2025,organic,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac,revenue_per_hl_growth,-0.2,pct,,FY2025,organic,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac,ebitda_organic_growth,-9.8,pct,,FY2025,organic,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac,net_debt,-2800,USD_m,USD,FY2025,reported,Reported,medium,bud_apac_fy2025_ann,"Company states net cash of 2.8bn USD (rounded), down 39m vs FY24; net cash = cash net of bank overdrafts; cash & equivalents 2828 (FY25) / 2867 (FY24); negative = net cash",2026-02-12
+bud_apac,net_debt_to_ebitda,,x,,FY2025,n/a,N/A,low,,Not meaningful/not reported: company in net cash,
+bud_apac,free_cash_flow,,USD_m,USD,FY2025,reported,N/A,low,,"Not reported; cash generated from operations 1336 (FY24 1454), operating cash flow 951 (FY24 1134)",
+bud_apac,operating_cash_flow,951,USD_m,USD,FY2025,reported,Reported,high,bud_apac_fy2025_ann,Net cash from operating activities,2026-02-12
+bud_apac,operating_cash_flow,1134,USD_m,USD,FY2024,reported,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac,dividend_per_share,5.66,per_share,USD,FY2025,reported,Reported,high,bud_apac_fy2025_ann,"US cents per share; total 750m USD, in line with FY24",2026-02-12
+bud_apac:apac_west,total_volume,67847,khl,,FY2025,reported,Reported,high,bud_apac_fy2025_ann,"China, India, Vietnam and other export markets; China FY25 volume -8.6%, revenue -11.3%, EBITDA -15.7% organic",2026-02-12
+bud_apac:apac_west,total_volume,72851,khl,,FY2024,reported,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac:apac_west,organic_volume_growth,-6.7,pct,,FY2025,organic,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac:apac_west,revenue,4454,USD_m,USD,FY2025,reported,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac:apac_west,revenue,4894,USD_m,USD,FY2024,reported,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac:apac_west,organic_revenue_growth,-8.2,pct,,FY2025,organic,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac:apac_west,ebitda,1199,USD_m,USD,FY2025,normalized,Reported,high,bud_apac_fy2025_ann,Normalized EBITDA,2026-02-12
+bud_apac:apac_west,ebitda,1401,USD_m,USD,FY2024,normalized,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac:apac_west,ebitda_organic_growth,-12.4,pct,,FY2025,organic,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac:apac_east,total_volume,11811,khl,,FY2025,reported,Reported,high,bud_apac_fy2025_ann,"South Korea, Japan, New Zealand",2026-02-12
+bud_apac:apac_east,total_volume,11960,khl,,FY2024,reported,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac:apac_east,organic_volume_growth,-1.3,pct,,FY2025,organic,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac:apac_east,revenue,1310,USD_m,USD,FY2025,reported,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac:apac_east,revenue,1352,USD_m,USD,FY2024,reported,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac:apac_east,organic_revenue_growth,1.3,pct,,FY2025,organic,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac:apac_east,ebitda,389,USD_m,USD,FY2025,normalized,Reported,high,bud_apac_fy2025_ann,Normalized EBITDA,2026-02-12
+bud_apac:apac_east,ebitda,406,USD_m,USD,FY2024,normalized,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac:apac_east,ebitda_organic_growth,-1.2,pct,,FY2025,organic,Reported,high,bud_apac_fy2025_ann,,2026-02-12
+bud_apac,revenue,4620,USD_m,USD,9M2026,reported,Reported,high,bud_apac_3q26_pr,Unaudited,2026-10-29
+bud_apac,organic_revenue_growth,-3.7,pct,,9M2026,organic,Reported,high,bud_apac_3q26_pr,,2026-10-29
+bud_apac,total_volume,62834,khl,,9M2026,reported,Reported,high,bud_apac_3q26_pr,,2026-10-29
+bud_apac,organic_volume_growth,-4.9,pct,,9M2026,organic,Reported,high,bud_apac_3q26_pr,,2026-10-29
+bud_apac,revenue_per_hl_growth,1.2,pct,,9M2026,organic,Reported,high,bud_apac_3q26_pr,,2026-10-29
+bud_apac,ebitda,1249,USD_m,USD,9M2026,normalized,Reported,high,bud_apac_3q26_pr,Normalized EBITDA,2026-10-29
+bud_apac,ebitda_organic_growth,-13.2,pct,,9M2026,organic,Reported,high,bud_apac_3q26_pr,,2026-10-29
+bud_apac,ebitda_margin,27.0,pct,,9M2026,normalized,Reported,high,bud_apac_3q26_pr,,2026-10-29
+bud_apac,net_income_attributable,565,USD_m,USD,9M2026,reported,Reported,high,bud_apac_3q26_pr,,2026-10-29
+bud_apac,revenue,1449,USD_m,USD,Q3-2026,reported,Reported,high,bud_apac_3q26_pr,Unaudited,2026-10-29
+bud_apac,organic_revenue_growth,-8.4,pct,,Q3-2026,organic,Reported,high,bud_apac_3q26_pr,,2026-10-29
+bud_apac,total_volume,20210,khl,,Q3-2026,reported,Reported,high,bud_apac_3q26_pr,,2026-10-29
+bud_apac,organic_volume_growth,-10.1,pct,,Q3-2026,organic,Reported,high,bud_apac_3q26_pr,,2026-10-29
+bud_apac,revenue_per_hl_growth,1.9,pct,,Q3-2026,organic,Reported,high,bud_apac_3q26_pr,,2026-10-29
+bud_apac,ebitda,323,USD_m,USD,Q3-2026,normalized,Reported,high,bud_apac_3q26_pr,Normalized EBITDA,2026-10-29
+bud_apac,ebitda_organic_growth,-22.9,pct,,Q3-2026,organic,Reported,high,bud_apac_3q26_pr,,2026-10-29
+bud_apac,ebitda_margin,22.3,pct,,Q3-2026,normalized,Reported,high,bud_apac_3q26_pr,,2026-10-29
+bud_apac,net_income_attributable,92,USD_m,USD,Q3-2026,reported,Reported,high,bud_apac_3q26_pr,,2026-10-29
+bud_apac,revenue,3171,USD_m,USD,H1-2026,reported,Reported,high,bud_apac_1h26_pr,Unaudited,2026-07-30
+bud_apac,organic_revenue_growth,-1.4,pct,,H1-2026,organic,Reported,high,bud_apac_1h26_pr,,2026-07-30
+bud_apac,total_volume,42624,khl,,H1-2026,reported,Reported,high,bud_apac_1h26_pr,,2026-07-30
+bud_apac,organic_volume_growth,-2.2,pct,,H1-2026,organic,Reported,high,bud_apac_1h26_pr,,2026-07-30
+bud_apac,revenue_per_hl_growth,0.8,pct,,H1-2026,organic,Reported,high,bud_apac_1h26_pr,,2026-07-30
+bud_apac,ebitda,926,USD_m,USD,H1-2026,normalized,Reported,high,bud_apac_1h26_pr,Normalized EBITDA,2026-07-30
+bud_apac,ebitda_organic_growth,-8.9,pct,,H1-2026,organic,Reported,high,bud_apac_1h26_pr,,2026-07-30
+bud_apac,ebitda_margin,29.2,pct,,H1-2026,normalized,Reported,high,bud_apac_1h26_pr,,2026-07-30
+bud_apac,net_income_attributable,473,USD_m,USD,H1-2026,reported,Reported,high,bud_apac_1h26_pr,,2026-07-30
+bud_apac,underlying_eps,4.75,per_share,USD,9M2026,normalized,Reported,high,bud_apac_3q26_pr,"Normalized basic EPS, US cents (9M25: 5.13)",2026-10-29
+bud_apac,net_debt,-2500,USD_m,USD,H1-2026,reported,Reported,medium,bud_apac_1h26_pr,Net cash 2.5bn USD (rounded) at 30 Jun 2026; negative = net cash,2026-07-30
+carlsberg,ticker,CARL A; CARL B,text,,current,n/a,Third-party,medium,carlsberg_ar2025_esef,"A and B share classes; ticker symbols from market convention, not verified in the opened text",2025-12-31
+carlsberg,exchange,Nasdaq Copenhagen,text,,current,n/a,Reported,medium,carlsberg_ar2025_esef,Not explicitly verified in the opened text,2025-12-31
+carlsberg,listing_currency,DKK,text,DKK,current,n/a,Reported,high,carlsberg_fy2025_fs,Reporting currency DKK,2026-02-04
+carlsberg,headquarters,"Copenhagen, Denmark",text,,current,n/a,Reported,medium,carlsberg_ar2025_esef,Not explicitly verified in the opened text,2025-12-31
+carlsberg,controlling_shareholders,"Carlsberg Foundation 30% of capital, 78% of votes (31 Dec 2025)",text,,FY2025,n/a,Reported,high,carlsberg_ar2025_esef,Foundation charter requires holding at least 51% of votes (carlsberg_foundation_ownership),2025-12-31
+carlsberg,fiscal_year_end,31 December,text,,current,n/a,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg,revenue,89095,DKK_m,DKK,FY2025,reported,Reported,high,carlsberg_fy2025_fs,"Revenue (net of excise); incl. Britvic from 16 Jan 2025 (Britvic contributed DKK 15,581m)",2026-02-04
+carlsberg,total_volume,148.0,mhl,,FY2025,reported,Reported,high,carlsberg_fy2025_fs,Beer 99.0 + soft drinks and other beverages 49.0; Britvic added 24.0m hl,2026-02-04
+carlsberg,beer_volume,99.0,mhl,,FY2025,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg,organic_revenue_growth,-0.6,pct,,FY2025,organic,Reported,high,carlsberg_fy2025_fs,+1.1% excl. loss of San Miguel UK licence (1 Jan 2025),2026-02-04
+carlsberg,organic_volume_growth,-2.0,pct,,FY2025,organic,Reported,high,carlsberg_fy2025_fs,"Beer -2.9%, soft drinks and other +1.7%; -0.6% excl. San Miguel",2026-02-04
+carlsberg,revenue_per_hl_growth,1.4,pct,,FY2025,organic,Reported,high,carlsberg_fy2025_fs,Organic revenue/hl,2026-02-04
+carlsberg,ebitda,18784,DKK_m,DKK,FY2025,reported,Reported,high,carlsberg_fy2025_fs,EBITDA as reported,2026-02-04
+carlsberg,ebitda_margin,21.1,pct,,FY2025,reported,Estimate,medium,carlsberg_fy2025_fs,Computed 18784/89095,2026-02-04
+carlsberg,operating_profit,13996,DKK_m,DKK,FY2025,normalized,Reported,high,carlsberg_fy2025_fs,"Operating profit before special items, MPM (excl. DKK 640m non-cash PPA amortisation, mainly Britvic); margin 15.7%; organic growth +5.0%",2026-02-04
+carlsberg,operating_profit,13356,DKK_m,DKK,FY2025,reported,Reported,high,carlsberg_fy2025_fs,"Operating profit before special items, reported; margin 15.0%",2026-02-04
+carlsberg,net_income_attributable,5955,DKK_m,DKK,FY2025,reported,Reported,high,carlsberg_fy2025_fs,"Attributable to shareholders; net result 6978 (per summary), adjusted net profit (MPM) 8060",2026-02-04
+carlsberg,underlying_eps,61.0,per_share,DKK,FY2025,normalized,Reported,high,carlsberg_fy2025_fs,Adjusted EPS (MPM); 57.3 excl. MPM adjustment,2026-02-04
+carlsberg,free_cash_flow,7011,DKK_m,DKK,FY2025,reported,Reported,high,carlsberg_fy2025_fs,Free operating cash flow,2026-02-04
+carlsberg,capex,5592,DKK_m,DKK,FY2025,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg,net_debt,61617,DKK_m,DKK,FY2025,reported,Reported,high,carlsberg_fy2025_fs,Net interest-bearing debt (Britvic acquisition-financed),2026-02-04
+carlsberg,net_debt_to_ebitda,3.28,x,,FY2025,reported,Reported,high,carlsberg_fy2025_fs,NIBD/EBITDA,2026-02-04
+carlsberg,dividend_per_share,29.0,per_share,DKK,FY2025,reported,Reported,high,carlsberg_fy2025_fs,Proposed,2026-02-04
+carlsberg,revenue,75011,DKK_m,DKK,FY2024,reported,Reported,high,carlsberg_fy2025_fs,"Comparative (continuing ops, excl. Baltika)",2026-02-04
+carlsberg,total_volume,125.7,mhl,,FY2024,reported,Reported,high,carlsberg_fy2025_fs,Beer 101.2 + other 24.5,2026-02-04
+carlsberg,beer_volume,101.2,mhl,,FY2024,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg,organic_revenue_growth,2.4,pct,,FY2024,organic,Reported,high,carlsberg_fy2024_fs,Continuing operations,2025-02-06
+carlsberg,organic_volume_growth,0.4,pct,,FY2024,organic,Reported,high,carlsberg_fy2024_fs,,2025-02-06
+carlsberg,revenue_per_hl_growth,2,pct,,FY2024,organic,Reported,high,carlsberg_fy2024_fs,Rounded as published,2025-02-06
+carlsberg,ebitda,15781,DKK_m,DKK,FY2024,reported,Reported,high,carlsberg_fy2025_fs,Comparative,2026-02-04
+carlsberg,ebitda_margin,21.0,pct,,FY2024,reported,Estimate,medium,carlsberg_fy2025_fs,Computed 15781/75011,2026-02-04
+carlsberg,operating_profit,11411,DKK_m,DKK,FY2024,reported,Reported,high,carlsberg_fy2025_fs,Before special items; margin 15.2%; organic growth +6.0% (FY2024 FS),2026-02-04
+carlsberg,net_income_attributable,6858,DKK_m,DKK,FY2024,reported,Reported,high,carlsberg_fy2025_fs,Continuing operations; 9116 incl. discontinued (Baltika disposal 4 Dec 2024),2026-02-04
+carlsberg,underlying_eps,54.9,per_share,DKK,FY2024,normalized,Reported,high,carlsberg_fy2025_fs,"Adjusted EPS, continuing",2026-02-04
+carlsberg,free_cash_flow,6368,DKK_m,DKK,FY2024,reported,Reported,high,carlsberg_fy2025_fs,Free operating cash flow,2026-02-04
+carlsberg,capex,5030,DKK_m,DKK,FY2024,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg,net_debt,27357,DKK_m,DKK,FY2024,reported,Reported,high,carlsberg_fy2025_fs,NIBD,2026-02-04
+carlsberg,net_debt_to_ebitda,1.73,x,,FY2024,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg,dividend_per_share,27.0,per_share,DKK,FY2024,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg,revenue,25281,DKK_m,DKK,Q3-2026,reported,Reported,high,carlsberg_q3_2026_ts,Reported growth +4.9%,2026-10-29
+carlsberg,organic_revenue_growth,3.0,pct,,Q3-2026,organic,Reported,high,carlsberg_q3_2026_ts,,2026-10-29
+carlsberg,organic_volume_growth,0.3,pct,,Q3-2026,organic,Reported,high,carlsberg_q3_2026_ts,"Soft drinks +9%, alcohol-free brews +11%, premium beer -3%",2026-10-29
+carlsberg,revenue_per_hl_growth,3,pct,,Q3-2026,organic,Reported,high,carlsberg_q3_2026_ts,Rounded,2026-10-29
+carlsberg,ebitda,,,,9M2026,n/a,N/A,,,"Not disclosed in Q3 trading statement; FY2026 outlook organic operating profit growth 4-6% on DKK 13,686m base",
+carlsberg:western_europe,total_volume,63.0,mhl,,FY2025,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:western_europe,total_volume,42.9,mhl,,FY2024,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:western_europe,revenue,51651,DKK_m,DKK,FY2025,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:western_europe,revenue,38081,DKK_m,DKK,FY2024,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:western_europe,organic_revenue_growth,-1.7,pct,,FY2025,organic,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:western_europe,organic_volume_growth,-2.8,pct,,FY2025,organic,Reported,high,carlsberg_fy2025_fs,Western Europe +1.3% excl. San Miguel,2026-02-04
+carlsberg:western_europe,operating_profit,7382,DKK_m,DKK,FY2025,normalized,Reported,high,carlsberg_fy2025_fs,"Before special items, MPM; organic growth 0.7%",2026-02-04
+carlsberg:western_europe,operating_profit,5274,DKK_m,DKK,FY2024,reported,Reported,high,carlsberg_fy2025_fs,Comparative,2026-02-04
+carlsberg:western_europe,organic_revenue_growth,2.5,pct,,Q3-2026,organic,Reported,high,carlsberg_q3_2026_ts,,2026-10-29
+carlsberg:western_europe,organic_volume_growth,0.3,pct,,Q3-2026,organic,Reported,high,carlsberg_q3_2026_ts,,2026-10-29
+carlsberg:asia,total_volume,43.5,mhl,,FY2025,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:asia,total_volume,44.6,mhl,,FY2024,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:asia,revenue,19274,DKK_m,DKK,FY2025,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:asia,revenue,20466,DKK_m,DKK,FY2024,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:asia,organic_revenue_growth,-1.2,pct,,FY2025,organic,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:asia,organic_volume_growth,-2.4,pct,,FY2025,organic,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:asia,operating_profit,4467,DKK_m,DKK,FY2025,normalized,Reported,high,carlsberg_fy2025_fs,"Before special items, MPM; organic growth 0.7%",2026-02-04
+carlsberg:asia,operating_profit,4632,DKK_m,DKK,FY2024,reported,Reported,high,carlsberg_fy2025_fs,Comparative,2026-02-04
+carlsberg:asia,organic_revenue_growth,-4.6,pct,,Q3-2026,organic,Reported,high,carlsberg_q3_2026_ts,,2026-10-29
+carlsberg:asia,organic_volume_growth,-6.7,pct,,Q3-2026,organic,Reported,high,carlsberg_q3_2026_ts,,2026-10-29
+carlsberg:ceei,total_volume,41.5,mhl,,FY2025,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:ceei,total_volume,38.2,mhl,,FY2024,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:ceei,revenue,18158,DKK_m,DKK,FY2025,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:ceei,revenue,16454,DKK_m,DKK,FY2024,reported,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:ceei,organic_revenue_growth,2.7,pct,,FY2025,organic,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:ceei,organic_volume_growth,-0.6,pct,,FY2025,organic,Reported,high,carlsberg_fy2025_fs,,2026-02-04
+carlsberg:ceei,operating_profit,3451,DKK_m,DKK,FY2025,normalized,Reported,high,carlsberg_fy2025_fs,"Before special items, MPM; organic growth 9.0%",2026-02-04
+carlsberg:ceei,operating_profit,3039,DKK_m,DKK,FY2024,reported,Reported,high,carlsberg_fy2025_fs,Comparative,2026-02-04
+carlsberg:ceei,organic_revenue_growth,11.7,pct,,Q3-2026,organic,Reported,high,carlsberg_q3_2026_ts,,2026-10-29
+carlsberg:ceei,organic_volume_growth,7.5,pct,,Q3-2026,organic,Reported,high,carlsberg_q3_2026_ts,,2026-10-29
+constellation,ticker,STZ,text,,n/a,n/a,Reported,medium,constellation_fy2026_pr,Class A common stock,2026-04-08
+constellation,exchange,NYSE,text,,n/a,n/a,Reported,medium,constellation_fy2026_pr,,2026-04-08
+constellation,listing_currency,USD,text,,n/a,n/a,Reported,medium,constellation_fy2026_pr,,2026-04-08
+constellation,headquarters,"Rochester, New York, USA",text,,n/a,n/a,Reported,medium,constellation_q2fy27_pr,Release dateline,2026-10-06
+constellation,controlling_shareholders,,text,,n/a,n/a,N/A,,,Not verified in fetched sources,
+constellation,fiscal_year_end,Last day of February,text,,n/a,n/a,Reported,high,constellation_fy2026_pr,FY2026 = 1 Mar 2025 - 28 Feb 2026,2026-04-08
+constellation,revenue,9139.0,USD_m,USD,FY2026,reported,Reported,high,constellation_fy2026_pr,"Consolidated net sales, FY ended 28 Feb 2026; -10% reported due to 2025 Wine Divestitures",2026-04-08
+constellation,revenue,10208.7,USD_m,USD,FY2025,reported,Reported,high,constellation_fy2026_pr,FY ended 28 Feb 2025,2026-04-08
+constellation,organic_revenue_growth,-3.8,pct,,FY2026,organic,Estimate,high,constellation_fy2026_pr,Estimate: 9139.0/9497.5-1 where 9497.5 = company organic FY2025 base excl. divested wine (release rounds to -4%),2026-04-08
+constellation,operating_profit,2943.2,USD_m,USD,FY2026,normalized,Reported,high,constellation_fy2026_pr,Comparable operating income; reported 2721.4 (FY2025 reported 354.9 after wine impairments),2026-04-08
+constellation,operating_profit,3230.2,USD_m,USD,FY2025,normalized,Reported,high,constellation_fy2026_pr,Comparable operating income,2026-04-08
+constellation,ebitda,,USD_m,USD,FY2026,n/a,N/A,,,Company does not report EBITDA in results release,
+constellation,ebitda_margin,32.2,pct,,FY2026,normalized,Estimate,high,constellation_fy2026_pr,Comparable operating margin (no EBITDA reported): 2943.2/9139.0,2026-04-08
+constellation,ebitda_margin,31.6,pct,,FY2025,normalized,Estimate,high,constellation_fy2026_pr,Comparable operating margin: 3230.2/10208.7,2026-04-08
+constellation,net_income_attributable,1686.7,USD_m,USD,FY2026,reported,Reported,high,constellation_fy2026_pr,Comparable net income 2075.1,2026-04-08
+constellation,net_income_attributable,-81.4,USD_m,USD,FY2025,reported,Reported,high,constellation_fy2026_pr,Comparable net income 2507.3,2026-04-08
+constellation,underlying_eps,11.82,per_share,USD,FY2026,normalized,Reported,high,constellation_fy2026_pr,Comparable diluted EPS; reported 9.61,2026-04-08
+constellation,underlying_eps,13.78,per_share,USD,FY2025,normalized,Reported,high,constellation_fy2026_pr,Comparable diluted EPS; reported -0.45,2026-04-08
+constellation,free_cash_flow,1794.0,USD_m,USD,FY2026,reported,Reported,high,constellation_fy2026_pr,Operating cash flow 2669.0 - capex 875.0 (company definition; release states ~$1.8bn),2026-04-08
+constellation,free_cash_flow,1938.1,USD_m,USD,FY2025,reported,Estimate,medium,constellation_fy2026_pr,Estimate: 3152.2 - 1214.1 using company FCF definition,2026-04-08
+constellation,capex,875.0,USD_m,USD,FY2026,reported,Reported,high,constellation_fy2026_pr,"Purchases of property, plant and equipment",2026-04-08
+constellation,capex,1214.1,USD_m,USD,FY2025,reported,Reported,high,constellation_fy2026_pr,,2026-04-08
+constellation,net_debt,10466.1,USD_m,USD,FY2026,reported,Estimate,medium,constellation_fy2026_pr,Estimate: total borrowings 10568.5 less cash from balance sheet at 28 Feb 2026; not company-defined,2026-04-08
+constellation,net_debt,11429.6,USD_m,USD,FY2025,reported,Estimate,medium,constellation_fy2026_pr,Estimate from balance sheet at 28 Feb 2025,2026-04-08
+constellation,net_debt_to_ebitda,3.0,x,,FY2026,normalized,Reported,medium,constellation_fy2026_pr,"Company: comparable net leverage held at ~3.0x target (approximate, comparable EBITDA basis not disclosed in release)",2026-04-08
+constellation,dividend_per_share,4.08,per_share,USD,FY2026,reported,Reported,high,constellation_fy2026_pr,Dividends declared per Class A share,2026-04-08
+constellation,dividend_per_share,4.04,per_share,USD,FY2025,reported,Reported,high,constellation_fy2026_pr,,2026-04-08
+constellation:beer,revenue,8315.2,USD_m,USD,FY2026,reported,Reported,high,constellation_fy2026_pr,Beer segment net sales (FY2025 8539.8); -2.6%; no M&A in beer so reported ~ organic,2026-04-08
+constellation:beer,revenue,8539.8,USD_m,USD,FY2025,reported,Reported,high,constellation_fy2026_pr,,2026-04-08
+constellation:beer,organic_revenue_growth,-2.6,pct,,FY2026,organic,Estimate,high,constellation_fy2026_pr,Estimate: 8315.2/8539.8-1 (no scope change in Beer),2026-04-08
+constellation:beer,beer_volume,415.4,m_cases_24x12oz,,FY2026,reported,Reported,high,constellation_fy2026_pr,"Shipments, millions of 24-pack 12-oz case equivalents (-3.8%); depletions -2.1%",2026-04-08
+constellation:beer,beer_volume,431.8,m_cases_24x12oz,,FY2025,reported,Reported,high,constellation_fy2026_pr,Shipments,2026-04-08
+constellation:beer,beer_volume,35.38,mhl,,FY2026,reported,Estimate,high,constellation_fy2026_pr,Estimate: 415.4m cases x 0.08517 hl/case (24 x 12 US fl oz = 8.517 L),2026-04-08
+constellation:beer,beer_volume,36.78,mhl,,FY2025,reported,Estimate,high,constellation_fy2026_pr,Estimate: 431.8m cases x 0.08517 hl/case,2026-04-08
+constellation:beer,organic_volume_growth,-3.8,pct,,FY2026,reported,Reported,high,constellation_fy2026_pr,Shipment volume; depletion volume -2.1%,2026-04-08
+constellation:beer,operating_profit,3161.0,USD_m,USD,FY2026,reported,Reported,high,constellation_fy2026_pr,Segment operating income; margin 38.0% (FY2025 3394.4; 39.7%),2026-04-08
+constellation:beer,operating_profit,3394.4,USD_m,USD,FY2025,reported,Reported,high,constellation_fy2026_pr,,2026-04-08
+constellation:beer,ebitda_margin,38.0,pct,,FY2026,reported,Reported,high,constellation_fy2026_pr,Beer segment operating margin (not EBITDA),2026-04-08
+constellation:beer,revenue_per_hl_growth,,pct,,FY2026,organic,N/A,,,Price/mix split not found in fetched pages,
+constellation:wine_spirits,revenue,823.8,USD_m,USD,FY2026,reported,Reported,high,constellation_fy2026_pr,-51% reported; organic -14% (FY2025 organic base 957.7) after 2025 Wine Divestitures,2026-04-08
+constellation:wine_spirits,revenue,1668.9,USD_m,USD,FY2025,reported,Reported,high,constellation_fy2026_pr,,2026-04-08
+constellation:wine_spirits,total_volume,8.3,m_cases_9l,,FY2026,reported,Reported,high,constellation_fy2026_pr,"Shipments, million 9-litre cases (-62.4%; organic -6.7%); = 0.75 mhl (Estimate, 0.09 hl/case)",2026-04-08
+constellation:wine_spirits,operating_profit,10.5,USD_m,USD,FY2026,reported,Reported,high,constellation_fy2026_pr,"Margin 1.3% (FY2025 325.1, 19.5%)",2026-04-08
+constellation,revenue,5065.7,USD_m,USD,H1-FY2027,reported,Reported,high,constellation_q2fy27_pr,Six months to 31 Aug 2026 (+1% reported),2026-10-06
+constellation,organic_revenue_growth,4,pct,,H1-FY2027,organic,Reported,high,constellation_q2fy27_pr,Excludes Mar-May 2025 divested wine sales ($142.0m),2026-10-06
+constellation,operating_profit,1730.8,USD_m,USD,H1-FY2027,normalized,Reported,high,constellation_q2fy27_pr,Comparable operating income (+4%); margin 34.2%,2026-10-06
+constellation,revenue,2633.0,USD_m,USD,Q2-FY2027,reported,Reported,high,constellation_q2fy27_pr,Three months to 31 Aug 2026; +6% reported and organic,2026-10-06
+constellation:beer,revenue,4757.1,USD_m,USD,H1-FY2027,reported,Reported,high,constellation_q2fy27_pr,+4%,2026-10-06
+constellation:beer,beer_volume,237.2,m_cases_24x12oz,,H1-FY2027,reported,Reported,high,constellation_q2fy27_pr,Shipments +3.7%; depletions -0.5%; = 20.20 mhl (Estimate x0.08517),2026-10-06
+constellation:beer,organic_volume_growth,3.7,pct,,H1-FY2027,reported,Reported,high,constellation_q2fy27_pr,"Shipments; depletions -0.5% (Q2: shipments +5.5%, depletions -0.6%)",2026-10-06
+constellation:beer,operating_profit,1855.6,USD_m,USD,H1-FY2027,reported,Reported,high,constellation_q2fy27_pr,Segment operating margin 39.0% (39.9% prior),2026-10-06
+constellation,net_debt,10217.2,USD_m,USD,H1-FY2027,reported,Estimate,medium,constellation_q2fy27_pr,Estimate: ST borrowings 116.5 + current LTD 1103.0 + LTD 9096.2 - cash 98.5 at 31 Aug 2026,2026-10-06
+cr_beer,ticker,0291,text,,FY2025,n/a,Reported,high,cr_fy2025_ann,HKEX stock code 291,2026-03-23
+cr_beer,exchange,HKEX,text,,FY2025,n/a,Reported,high,cr_fy2025_ann,,2026-03-23
+cr_beer,listing_currency,HKD,text,HKD,FY2025,n/a,Reported,medium,cr_fy2025_ann,HKEX listing trades in HKD; reporting currency RMB,2026-03-23
+cr_beer,headquarters,,text,,FY2025,n/a,N/A,low,,Not verified in an opened source (company registered office is in Hong Kong per general knowledge; not recorded),
+cr_beer,controlling_shareholders,CRH (Beer) Limited 51.67%; CRH(Beer) owned 60% China Resources Enterprise / 40% Heineken -> Heineken effective ~20.67% economic interest,text,,FY2025,n/a,Reported,medium,cr_heineken_2018_pr,Structure per 2018 Heineken/CR definitive agreement (completed 2019); current % not re-verified in FY2025 filings,2018-11-04
+cr_beer,fiscal_year_end,31 Dec,text,,FY2025,n/a,Reported,high,cr_fy2025_ann,,2026-03-23
+cr_beer,revenue,37985,CNY_m,CNY,FY2025,reported,Reported,high,cr_fy2025_ann,Group turnover; beer external 36489 + baijiu 1496,2026-03-23
+cr_beer,revenue,38635,CNY_m,CNY,FY2024,reported,Reported,high,cr_fy2025_ann,Comparative; beer 36486 + baijiu 2149,2026-03-23
+cr_beer,total_volume,110.3,mhl,,FY2025,reported,Reported,high,cr_fy2025_ann,"Beer volume ~11,030,000 kl converted x10 = 110.3 mhl (+1.4% YoY); beer_volume = total_volume",2026-03-23
+cr_beer,total_volume,108.8,mhl,,FY2024,reported,Estimate,medium,cr_fy2025_ann,Implied: 110.3 mhl / 1.014; FY2024 absolute not stated in FY2025 announcement,2026-03-23
+cr_beer,organic_revenue_growth,,pct,,FY2025,organic,N/A,low,,"Company does not report organic growth; reported group turnover -1.7%, beer external turnover +0.0%",
+cr_beer,organic_volume_growth,1.4,pct,,FY2025,reported,Reported,high,cr_fy2025_ann,Reported beer volume growth (no organic definition; no material M&A in beer 2025),2026-03-23
+cr_beer,revenue_per_hl_growth,-1.4,pct,,FY2025,reported,Estimate,low,cr_fy2025_ann,"(beer external turnover 36489/36486)/(1.014)-1; not organic, company does not disclose ASP",2026-03-23
+cr_beer,ebitda,7701,CNY_m,CNY,FY2025,reported,Reported,high,cr_fy2025_ann,Group EBITDA as reported (includes 2877 baijiu goodwill impairment and other special items),2026-03-23
+cr_beer,ebitda,9879,CNY_m,CNY,FY2025,normalized,Reported,high,cr_fy2025_ann,"EBITDA excluding special items (baijiu goodwill impairment, asset impairment/one-offs, relocation gain); company says +9.9% YoY (implies FY2024 ~8989)",2026-03-23
+cr_beer,ebitda,8924,CNY_m,CNY,FY2024,reported,Estimate,medium,cr_fy2025_ann,EBIT 6574 + D&A 2350 (segment other info); FY2025 reported EBITDA reconciles same way (5275+2426=7701),2026-03-23
+cr_beer,ebitda_margin,20.3,pct,,FY2025,reported,Estimate,high,cr_fy2025_ann,7701/37985; normalized 9879/37985 = 26.0%,2026-03-23
+cr_beer,ebitda_margin,23.1,pct,,FY2024,reported,Estimate,medium,cr_fy2025_ann,8924/38635,2026-03-23
+cr_beer,operating_profit,5275,CNY_m,CNY,FY2025,reported,Reported,high,cr_fy2025_ann,EBIT = profit before tax + finance costs - interest income,2026-03-23
+cr_beer,operating_profit,6574,CNY_m,CNY,FY2024,reported,Reported,high,cr_fy2025_ann,"EBIT, same definition",2026-03-23
+cr_beer,net_income_attributable,3371,CNY_m,CNY,FY2025,reported,Reported,high,cr_fy2025_ann,-28.9% YoY; excluding special items 5724,2026-03-23
+cr_beer,net_income_attributable,5724,CNY_m,CNY,FY2025,normalized,Reported,high,cr_fy2025_ann,Profit attributable excluding special items; company says +19.6% YoY,2026-03-23
+cr_beer,net_income_attributable,4739,CNY_m,CNY,FY2024,reported,Reported,high,cr_fy2025_ann,,2026-03-23
+cr_beer,underlying_eps,,per_share,CNY,FY2025,normalized,N/A,low,,Not reported; basic EPS RMB1.04 (FY2024 RMB1.46),
+cr_beer,basic_eps,1.04,per_share,CNY,FY2025,reported,Reported,high,cr_fy2025_ann,Basic EPS (extra metric),2026-03-23
+cr_beer,basic_eps,1.46,per_share,CNY,FY2024,reported,Reported,high,cr_fy2025_ann,,2026-03-23
+cr_beer,free_cash_flow,5291,CNY_m,CNY,FY2025,reported,Estimate,medium,cr_fy2025_ann,"Net cash from operating activities 7127 - capex proxy 1836 (additions to fixed & right-of-use assets, not cash capex)",2026-03-23
+cr_beer,free_cash_flow,,CNY_m,CNY,FY2024,reported,N/A,low,,FY2024 operating cash flow not extracted,
+cr_beer,capex,1836,CNY_m,CNY,FY2025,reported,Reported,medium,cr_fy2025_ann,Additions to non-current assets (fixed and right-of-use) from segment note; proxy for capex,2026-03-23
+cr_beer,capex,3489,CNY_m,CNY,FY2024,reported,Reported,medium,cr_fy2025_ann,Same definition,2026-03-23
+cr_beer,net_debt,-4234,CNY_m,CNY,FY2025,reported,Reported,high,cr_fy2025_ann,Net cash 4234 (cash 6918 + restricted 9 - borrowings 2711); negative = net cash,2026-03-23
+cr_beer,net_debt,-2011,CNY_m,CNY,FY2024,reported,Reported,high,cr_fy2025_ann,Net cash 2011,2026-03-23
+cr_beer,net_debt_to_ebitda,-0.55,x,,FY2025,reported,Estimate,high,cr_fy2025_ann,-4234/7701 (net cash),2026-03-23
+cr_beer,net_debt_to_ebitda,-0.23,x,,FY2024,reported,Estimate,medium,cr_fy2025_ann,-2011/8924 (estimated EBITDA),2026-03-23
+cr_beer,dividend_per_share,1.021,per_share,CNY,FY2025,reported,Reported,high,cr_fy2025_ann,Interim 0.464 + proposed final 0.557,2026-03-23
+cr_beer,dividend_per_share,0.760,per_share,CNY,FY2024,reported,Reported,high,cr_fy2025_ann,Interim 0.373 + final 0.387,2026-03-23
+cr_beer:beer,revenue,36489,CNY_m,CNY,FY2025,reported,Reported,high,cr_fy2025_ann,External turnover; segment sub-total incl. inter-segment 38257 (FY2024 38254),2026-03-23
+cr_beer:beer,revenue,36486,CNY_m,CNY,FY2024,reported,Reported,high,cr_fy2025_ann,External turnover,2026-03-23
+cr_beer:beer,total_volume,110.3,mhl,,FY2025,reported,Reported,high,cr_fy2025_ann,11.03m kl x10; +1.4%,2026-03-23
+cr_beer:beer,operating_profit,7908,CNY_m,CNY,FY2025,reported,Reported,high,cr_fy2025_ann,Segment result (EBIT); FY2024 6502,2026-03-23
+cr_beer:beer,ebitda,9611,CNY_m,CNY,FY2025,normalized,Reported,high,cr_fy2025_ann,"Beer EBITDA excl. special items, +17.4% YoY; segment result before D&A 9565 (FY2024 8106)",2026-03-23
+cr_beer:baijiu,revenue,1496,CNY_m,CNY,FY2025,reported,Reported,high,cr_fy2025_ann,FY2024 2149 external (segment table 2161),2026-03-23
+cr_beer:baijiu,operating_profit,-3354,CNY_m,CNY,FY2025,reported,Reported,high,cr_fy2025_ann,Segment result incl. 2877 goodwill impairment; FY2024 +121,2026-03-23
+cr_beer:baijiu,ebitda,264,CNY_m,CNY,FY2025,normalized,Reported,medium,cr_fy2025_ann,Baijiu EBITDA excl. goodwill impairment; reported segment before D&A -2613 (FY2024 852),2026-03-23
+cr_beer,revenue,24240,CNY_m,CNY,H1-2026,reported,Reported,high,cr_h1_2026_ann,"+1.2% YoY (H1-2025 23942); beer 23670 (+2.2%), baijiu 570",2026-08-19
+cr_beer,total_volume,66.0,mhl,,H1-2026,reported,Reported,high,cr_h1_2026_ann,"~6,600,000 kl x10; +1.7% YoY",2026-08-19
+cr_beer,organic_revenue_growth,,pct,,H1-2026,organic,N/A,low,,"Not reported; reported group turnover +1.2%, beer +2.2%",
+cr_beer,organic_volume_growth,1.7,pct,,H1-2026,reported,Reported,high,cr_h1_2026_ann,Reported beer volume growth (no organic definition),2026-08-19
+cr_beer,ebitda,,CNY_m,CNY,H1-2026,reported,N/A,low,,"Group EBITDA not stated; segment result before D&A total 8141 (H1-2025 8311), beer 8057 (8093) - before unallocated items",
+cr_beer,operating_profit,6881,CNY_m,CNY,H1-2026,reported,Reported,high,cr_h1_2026_ann,EBIT; H1-2025 7691; excl. JV relocation income 6801; beer EBIT excl. relocation 7119 (+1.2%),2026-08-19
+cr_beer,net_income_attributable,5169,CNY_m,CNY,H1-2026,reported,Reported,high,cr_h1_2026_ann,H1-2025 5789; excl. JV relocation income 5109,2026-08-19
+cr_beer,net_debt,-9022,CNY_m,CNY,H1-2026,reported,Reported,high,cr_h1_2026_ann,Net cash at 30 Jun 2026,2026-08-19
+cr_beer,dividend_per_share,0.446,per_share,CNY,H1-2026,reported,Reported,high,cr_h1_2026_ann,Interim; H1-2025 0.464,2026-08-19
+heineken,ticker,HEIA,text,,current,n/a,Third-party,medium,heineken_euronext,"Euronext Amsterdam symbol; taken from Euronext company-news listing context, not from the release text",2026-02-11
+heineken,exchange,Euronext Amsterdam,text,,current,n/a,Reported,medium,heineken_euronext,Results published via Euronext company news,2026-02-11
+heineken,listing_currency,EUR,text,EUR,current,n/a,Reported,medium,heineken_fy2025_pr,Reporting and listing currency euro,2026-02-11
+heineken,headquarters,"Amsterdam, Netherlands",text,,current,n/a,Reported,medium,heineken_fy2025_pr,Release datelined Amsterdam,2026-02-11
+heineken,controlling_shareholders,Heineken Holding N.V. 50.005% of issued share capital (50.494% of outstanding shares; 50.966% in 2024),text,,FY2025,n/a,Reported,high,heineken_holding_fy2025_pr,Heineken Holding is itself controlled by the Heineken family (L'Arche Green) - family stake not verified in an opened source,2026-02-11
+heineken,fiscal_year_end,31 December,text,,current,n/a,Reported,high,heineken_fy2025_pr,,2026-02-11
+heineken,revenue,34257,EUR_m,EUR,FY2025,reported,Reported,high,heineken_fy2025_pr,IFRS revenue incl. excise,2026-02-11
+heineken,revenue,28890,EUR_m,EUR,FY2025,normalized,Reported,high,heineken_fy2025_pr,Net revenue (beia); reported net revenue 28753,2026-02-11
+heineken,total_volume,265.8,mhl,,FY2025,reported,Reported,high,heineken_fy2025_pr,Total consolidated volume,2026-02-11
+heineken,beer_volume,234.0,mhl,,FY2025,reported,Reported,high,heineken_fy2025_pr,Consolidated beer volume,2026-02-11
+heineken,organic_revenue_growth,1.6,pct,,FY2025,organic,Reported,high,heineken_fy2025_pr,Net revenue (beia) organic growth,2026-02-11
+heineken,organic_volume_growth,-2.1,pct,,FY2025,organic,Reported,high,heineken_fy2025_pr,Total consolidated volume; organic beer volume -2.4%,2026-02-11
+heineken,revenue_per_hl_growth,3.8,pct,,FY2025,organic,Reported,high,heineken_fy2025_pr,Net revenue per hl (net revenue / total consolidated volume); price-mix on constant geographic basis +4.1%,2026-02-11
+heineken,ebitda,6560,EUR_m,EUR,FY2025,normalized,Reported,high,heineken_fy2025_pr,EBITDA (beia),2026-02-11
+heineken,ebitda_margin,22.7,pct,,FY2025,normalized,Estimate,medium,heineken_fy2025_pr,Computed: EBITDA beia 6560 / net revenue beia 28890,2026-02-11
+heineken,operating_profit,4385,EUR_m,EUR,FY2025,normalized,Reported,high,heineken_fy2025_pr,Operating profit (beia); margin 15.2% of net revenue beia (FY2024 15.1%),2026-02-11
+heineken,operating_profit,3406,EUR_m,EUR,FY2025,reported,Reported,high,heineken_fy2025_pr,IFRS operating profit,2026-02-11
+heineken,net_income_attributable,1885,EUR_m,EUR,FY2025,reported,Reported,high,heineken_fy2025_pr,Net profit (IFRS); net profit beia 2662,2026-02-11
+heineken,underlying_eps,4.78,per_share,EUR,FY2025,normalized,Reported,high,heineken_fy2025_pr,Diluted EPS (beia),2026-02-11
+heineken,free_cash_flow,2602,EUR_m,EUR,FY2025,reported,Reported,high,heineken_fy2025_pr,Free operating cash flow,2026-02-11
+heineken,capex,2402,EUR_m,EUR,FY2025,reported,Reported,high,heineken_fy2025_pr,Capex as reported,2026-02-11
+heineken,net_debt,14479,EUR_m,EUR,FY2025,reported,Reported,high,heineken_fy2025_pr,,2026-02-11
+heineken,net_debt_to_ebitda,2.2,x,,FY2025,normalized,Reported,high,heineken_fy2025_pr,Net debt / EBITDA (beia),2026-02-11
+heineken,dividend_per_share,1.9,per_share,EUR,FY2025,reported,Reported,high,heineken_fy2025_pr,Total proposed dividend for 2025,2026-02-11
+heineken,revenue,35955,EUR_m,EUR,FY2024,reported,Reported,high,heineken_fy2025_pr,Comparative in FY2025 release,2026-02-11
+heineken,revenue,29964,EUR_m,EUR,FY2024,normalized,Reported,high,heineken_fy2025_pr,"Net revenue (beia), comparative; reported net revenue 29821",2026-02-11
+heineken,total_volume,272.7,mhl,,FY2024,reported,Reported,high,heineken_fy2025_pr,"Total consolidated volume, comparative",2026-02-11
+heineken,beer_volume,240.7,mhl,,FY2024,reported,Reported,high,heineken_fy2025_pr,Comparative,2026-02-11
+heineken,organic_revenue_growth,5.0,pct,,FY2024,organic,Reported,medium,heineken_fy2024_pr,Net revenue (beia) organic growth; read via third-party reproduction of company release,2025-02-12
+heineken,organic_volume_growth,1.6,pct,,FY2024,organic,Reported,medium,heineken_fy2024_pr,Organic BEER volume growth (total consolidated volume growth not captured),2025-02-12
+heineken,revenue_per_hl_growth,3.5,pct,,FY2024,organic,Reported,medium,heineken_fy2024_pr,Net revenue (beia) per hl organic,2025-02-12
+heineken,ebitda,6685,EUR_m,EUR,FY2024,normalized,Reported,high,heineken_fy2025_pr,"EBITDA (beia), comparative",2026-02-11
+heineken,ebitda_margin,22.3,pct,,FY2024,normalized,Estimate,medium,heineken_fy2025_pr,Computed: 6685 / 29964,2026-02-11
+heineken,operating_profit,4512,EUR_m,EUR,FY2024,normalized,Reported,high,heineken_fy2025_pr,Operating profit (beia); margin 15.1%,2026-02-11
+heineken,operating_profit,3517,EUR_m,EUR,FY2024,reported,Reported,high,heineken_fy2025_pr,IFRS,2026-02-11
+heineken,net_income_attributable,978,EUR_m,EUR,FY2024,reported,Reported,high,heineken_fy2025_pr,Net profit IFRS (depressed by impairments); beia 2739,2026-02-11
+heineken,underlying_eps,4.89,per_share,EUR,FY2024,normalized,Reported,high,heineken_fy2025_pr,Diluted EPS (beia),2026-02-11
+heineken,free_cash_flow,3058,EUR_m,EUR,FY2024,reported,Reported,high,heineken_fy2025_pr,Free operating cash flow,2026-02-11
+heineken,capex,2465,EUR_m,EUR,FY2024,reported,Reported,high,heineken_fy2025_pr,,2026-02-11
+heineken,net_debt,14651,EUR_m,EUR,FY2024,reported,Reported,high,heineken_fy2025_pr,,2026-02-11
+heineken,net_debt_to_ebitda,2.2,x,,FY2024,normalized,Reported,medium,heineken_fy2024_pr,Net debt / EBITDA (beia),2025-02-12
+heineken,dividend_per_share,1.86,per_share,EUR,FY2024,reported,Reported,high,heineken_fy2025_pr,,2026-02-11
+heineken,revenue,9558,EUR_m,EUR,Q3-2026,reported,Reported,medium,heineken_q3_2026_tu,"IFRS revenue, +9.7% total growth; includes FIFCO Central America (acquired 30 Jan 2026)",2026-10-28
+heineken,revenue,8090,EUR_m,EUR,Q3-2026,normalized,Reported,medium,heineken_q3_2026_tu,Net revenue (beia),2026-10-28
+heineken,organic_revenue_growth,4.6,pct,,Q3-2026,organic,Reported,high,heineken_q3_2026_tu,Net revenue organic,2026-10-28
+heineken,organic_revenue_growth,3.4,pct,,9M2026,organic,Reported,high,heineken_q3_2026_tu,Net revenue organic YTD,2026-10-28
+heineken,total_volume,76.0,mhl,,Q3-2026,reported,Reported,medium,heineken_q3_2026_tu,Total volume (consolidated + licensed per 2026 definition); not comparable with FY consolidated volume,2026-10-28
+heineken,organic_volume_growth,3.9,pct,,Q3-2026,organic,Reported,high,heineken_q3_2026_tu,Consolidated volume organic; total volume incl. licensed +4.8%,2026-10-28
+heineken,organic_volume_growth,1.6,pct,,9M2026,organic,Reported,high,heineken_q3_2026_tu,Consolidated volume organic; total volume incl. licensed +2.7%,2026-10-28
+heineken,revenue_per_hl_growth,0.7,pct,,Q3-2026,organic,Reported,high,heineken_q3_2026_tu,Net revenue per hl; price-mix constant geographic basis +1.8%,2026-10-28
+heineken,revenue_per_hl_growth,1.7,pct,,9M2026,organic,Reported,high,heineken_q3_2026_tu,Price-mix constant geographic basis +2.4%,2026-10-28
+heineken,ebitda,,,,9M2026,n/a,N/A,,,Not disclosed in Q3 trading update; FY2026 guidance organic operating profit growth 2-6% reiterated,
+heineken:africa_middle_east,revenue,4282,EUR_m,EUR,FY2025,normalized,Reported,high,heineken_fy2025_pr,Net revenue (beia),2026-02-11
+heineken:africa_middle_east,revenue,4133,EUR_m,EUR,FY2024,normalized,Reported,high,heineken_fy2025_pr,"Net revenue (beia), comparative",2026-02-11
+heineken:africa_middle_east,organic_revenue_growth,15.7,pct,,FY2025,organic,Reported,high,heineken_fy2025_pr,Net revenue (beia) organic,2026-02-11
+heineken:africa_middle_east,beer_volume,28.9,mhl,,FY2025,reported,Reported,high,heineken_fy2025_pr,Consolidated beer volume,2026-02-11
+heineken:africa_middle_east,beer_volume,29.5,mhl,,FY2024,reported,Reported,high,heineken_fy2025_pr,Comparative,2026-02-11
+heineken:africa_middle_east,organic_volume_growth,0.9,pct,,FY2025,organic,Reported,high,heineken_fy2025_pr,Organic beer volume,2026-02-11
+heineken:africa_middle_east,operating_profit,550,EUR_m,EUR,FY2025,normalized,Reported,high,heineken_fy2025_pr,Operating profit (beia),2026-02-11
+heineken:africa_middle_east,operating_profit,423,EUR_m,EUR,FY2024,normalized,Reported,high,heineken_fy2025_pr,"Operating profit (beia), comparative",2026-02-11
+heineken:americas,revenue,9542,EUR_m,EUR,FY2025,normalized,Reported,high,heineken_fy2025_pr,Net revenue (beia),2026-02-11
+heineken:americas,revenue,10407,EUR_m,EUR,FY2024,normalized,Reported,high,heineken_fy2025_pr,"Net revenue (beia), comparative",2026-02-11
+heineken:americas,organic_revenue_growth,-1.0,pct,,FY2025,organic,Reported,high,heineken_fy2025_pr,Net revenue (beia) organic,2026-02-11
+heineken:americas,beer_volume,86.1,mhl,,FY2025,reported,Reported,high,heineken_fy2025_pr,Consolidated beer volume,2026-02-11
+heineken:americas,beer_volume,89.3,mhl,,FY2024,reported,Reported,high,heineken_fy2025_pr,Comparative,2026-02-11
+heineken:americas,organic_volume_growth,-3.5,pct,,FY2025,organic,Reported,high,heineken_fy2025_pr,Organic beer volume,2026-02-11
+heineken:americas,operating_profit,1665,EUR_m,EUR,FY2025,normalized,Reported,high,heineken_fy2025_pr,Operating profit (beia),2026-02-11
+heineken:americas,operating_profit,1830,EUR_m,EUR,FY2024,normalized,Reported,high,heineken_fy2025_pr,"Operating profit (beia), comparative",2026-02-11
+heineken:asia_pacific,revenue,4121,EUR_m,EUR,FY2025,normalized,Reported,high,heineken_fy2025_pr,Net revenue (beia),2026-02-11
+heineken:asia_pacific,revenue,4226,EUR_m,EUR,FY2024,normalized,Reported,high,heineken_fy2025_pr,"Net revenue (beia), comparative",2026-02-11
+heineken:asia_pacific,organic_revenue_growth,4.2,pct,,FY2025,organic,Reported,high,heineken_fy2025_pr,Net revenue (beia) organic,2026-02-11
+heineken:asia_pacific,beer_volume,45.5,mhl,,FY2025,reported,Reported,high,heineken_fy2025_pr,Consolidated beer volume,2026-02-11
+heineken:asia_pacific,beer_volume,45.3,mhl,,FY2024,reported,Reported,high,heineken_fy2025_pr,Comparative,2026-02-11
+heineken:asia_pacific,organic_volume_growth,0.5,pct,,FY2025,organic,Reported,high,heineken_fy2025_pr,Organic beer volume,2026-02-11
+heineken:asia_pacific,operating_profit,904,EUR_m,EUR,FY2025,normalized,Reported,high,heineken_fy2025_pr,Operating profit (beia),2026-02-11
+heineken:asia_pacific,operating_profit,914,EUR_m,EUR,FY2024,normalized,Reported,high,heineken_fy2025_pr,"Operating profit (beia), comparative",2026-02-11
+heineken:europe,revenue,11457,EUR_m,EUR,FY2025,normalized,Reported,high,heineken_fy2025_pr,Net revenue (beia),2026-02-11
+heineken:europe,revenue,11845,EUR_m,EUR,FY2024,normalized,Reported,high,heineken_fy2025_pr,"Net revenue (beia), comparative",2026-02-11
+heineken:europe,organic_revenue_growth,-3.2,pct,,FY2025,organic,Reported,high,heineken_fy2025_pr,Net revenue (beia) organic,2026-02-11
+heineken:europe,beer_volume,73.5,mhl,,FY2025,reported,Reported,high,heineken_fy2025_pr,Consolidated beer volume,2026-02-11
+heineken:europe,beer_volume,76.6,mhl,,FY2024,reported,Reported,high,heineken_fy2025_pr,Comparative,2026-02-11
+heineken:europe,organic_volume_growth,-4.1,pct,,FY2025,organic,Reported,high,heineken_fy2025_pr,Organic beer volume,2026-02-11
+heineken:europe,operating_profit,1276,EUR_m,EUR,FY2025,normalized,Reported,high,heineken_fy2025_pr,Operating profit (beia),2026-02-11
+heineken:europe,operating_profit,1354,EUR_m,EUR,FY2024,normalized,Reported,high,heineken_fy2025_pr,"Operating profit (beia), comparative",2026-02-11
+kirin,ticker,2503,text,,,n/a,Reported,medium,kirin_q3_2026_tanshin,Securities code 2503,2026-11-11
+kirin,exchange,Tokyo Stock Exchange (Prime),text,,,n/a,Reported,medium,kirin_q3_2026_tanshin,,2026-11-11
+kirin,listing_currency,JPY,text,,,n/a,Reported,high,kirin_q3_2026_tanshin,,2026-11-11
+kirin,headquarters,"Tokyo, Japan",text,,,n/a,Reported,medium,kirin_q3_2026_tanshin,,2026-11-11
+kirin,controlling_shareholders,"No controlling shareholder; largest holders Master Trust Bank of Japan (trust) 17.46%, Custody Bank of Japan (trust) 6.75%, Meiji Yasuda Life 3.86%, State Street Bank & Trust 505001 3.11%",text,,FY2025,n/a,Reported,high,kirin_factbook2026,As of 2025-12-31; trust banks are custodial nominees,2026-08-01
+kirin,fiscal_year_end,December 31,text,,,n/a,Reported,high,kirin_factbook2026,,2026-08-01
+kirin,revenue,2433.4,JPY_bn,JPY,FY2025,reported,Reported,high,kirin_factbook2026,+4.1% YoY; Fancl consolidated full-year 2025 (acquired 2024) - scope change. Factbook dated Aug-2026 (exact day unknown; as_of set to 2026-08-01),2026-08-01
+kirin,revenue,2338.4,JPY_bn,JPY,FY2024,reported,Reported,high,kirin_factbook2026,,2026-08-01
+kirin,organic_revenue_growth,,pct,,FY2025,n/a,N/A,low,,Kirin does not report organic or constant-currency growth,
+kirin,total_volume,,khl,,FY2025,n/a,N/A,low,,"No group volume; Kirin Brewery 2025 volumes not in factbook (2024: beer products 1,415 thousand kl)",
+kirin,beer_volume,14150,khl,,FY2024,reported,Reported,medium,kirin_factbook2026,"Kirin Brewery total beer products 1,415 thousand kl (=14,150 khl, converted); RTD 449 thousand kl; non-alc beer 42 thousand kl",2026-08-01
+kirin,beer_volume,,khl,,FY2025,n/a,N/A,low,,Not shown; Japanese beer market 2025 not calculated due to competitor (Asahi) cyber incident,
+kirin,organic_volume_growth,,pct,,FY2025,n/a,N/A,low,,"Not disclosed; Kirin Brewery reports 2025 beer total +-0% on a sales value basis, RTD +1%",
+kirin,revenue_per_hl_growth,,pct,,FY2025,n/a,N/A,low,,Not disclosed,
+kirin,ebitda,358.9,JPY_bn,JPY,FY2025,normalized,Reported,high,kirin_factbook2026,Normalized EBITDA = normalized OP + D&A + dividends from equity-method affiliates,2026-08-01
+kirin,ebitda,309.0,JPY_bn,JPY,FY2024,normalized,Reported,high,kirin_factbook2026,Same definition,2026-08-01
+kirin,ebitda_margin,14.75,pct,,FY2025,normalized,Estimate,high,kirin_factbook2026,358.9/2433.4,2026-08-01
+kirin,ebitda_margin,13.21,pct,,FY2024,normalized,Estimate,high,kirin_factbook2026,309.0/2338.4,2026-08-01
+kirin,operating_profit,251.8,JPY_bn,JPY,FY2025,normalized,Reported,high,kirin_factbook2026,Normalized OP = revenue - COGS - SG&A ('profit indicator for measuring recurring performance'); +19.3%; margin 10.35% (calc),2026-08-01
+kirin,operating_profit,211.0,JPY_bn,JPY,FY2024,normalized,Reported,high,kirin_factbook2026,Margin 9.02% (calc),2026-08-01
+kirin,operating_profit,209.7,JPY_bn,JPY,FY2025,reported,Reported,high,kirin_fy2025_mda,IFRS operating profit; FY2024 125.3,2026-12-16
+kirin,net_income_attributable,147.5,JPY_bn,JPY,FY2025,reported,Reported,high,kirin_fy2025_mda,,2026-12-16
+kirin,net_income_attributable,58.2,JPY_bn,JPY,FY2024,reported,Reported,high,kirin_fy2025_mda,Depressed by impairments/other operating expenses,2026-12-16
+kirin,underlying_eps,211,JPY_per_share,JPY,FY2025,normalized,Reported,high,kirin_factbook2026,Normalized EPS (profit adj. for other operating income/expenses etc. after tax); basic EPS 182,2026-08-01
+kirin,underlying_eps,172,JPY_per_share,JPY,FY2024,normalized,Reported,high,kirin_factbook2026,Basic EPS 72,2026-08-01
+kirin,free_cash_flow,119.8,JPY_bn,JPY,FY2025,reported,Estimate,medium,kirin_fy2025_mda,Operating CF 295.4 less PP&E/intangibles payments 175.6; company FCF not stated,2026-12-16
+kirin,free_cash_flow,62.2,JPY_bn,JPY,FY2024,reported,Estimate,medium,kirin_fy2025_mda,Operating CF 242.8 less capex ~180.6 (175.6+5.0),2026-12-16
+kirin,capex,175.6,JPY_bn,JPY,FY2025,reported,Reported,high,kirin_fy2025_mda,Cash payments for PP&E and intangibles,2026-12-16
+kirin,capex,180.6,JPY_bn,JPY,FY2024,reported,Estimate,medium,kirin_fy2025_mda,FY2025 175.6 + stated decrease 5.0,2026-12-16
+kirin,net_debt,796.8,JPY_bn,JPY,FY2025,reported,Estimate,medium,kirin_factbook2026,2.22x x normalized EBITDA 358.9; interest-bearing debt 923.4,2026-08-01
+kirin,net_debt,738.5,JPY_bn,JPY,FY2024,reported,Estimate,medium,kirin_factbook2026,2.39x x normalized EBITDA 309.0; interest-bearing debt 857.6,2026-08-01
+kirin,net_debt_to_ebitda,2.22,x,,FY2025,normalized,Reported,high,kirin_factbook2026,Net debt / normalized EBITDA,2026-08-01
+kirin,net_debt_to_ebitda,2.39,x,,FY2024,normalized,Reported,high,kirin_factbook2026,,2026-08-01
+kirin,dividend_per_share,74,JPY_per_share,JPY,FY2025,reported,Reported,high,kirin_factbook2026,Policy: consolidated DOE >=5%,2026-08-01
+kirin,dividend_per_share,71,JPY_per_share,JPY,FY2024,reported,Reported,high,kirin_factbook2026,,2026-08-01
+kirin:alcoholic_beverages,revenue,1075.3,JPY_bn,JPY,FY2025,reported,Reported,high,kirin_factbook2026,Segment; FY2024 1081.7,2026-08-01
+kirin:alcoholic_beverages,operating_profit,135.4,JPY_bn,JPY,FY2025,normalized,Reported,high,kirin_factbook2026,Normalized OP; FY2024 124.0; margin 12.6% (calc),2026-08-01
+kirin:kirin_brewery,revenue,665.5,JPY_bn,JPY,FY2025,reported,Reported,high,kirin_factbook2026,Japan beer/RTD/spirits; FY2024 662.7; incl. liquor tax,2026-08-01
+kirin:kirin_brewery,operating_profit,88.9,JPY_bn,JPY,FY2025,normalized,Reported,high,kirin_factbook2026,FY2024 75.1,2026-08-01
+kirin:lion,revenue,283.5,JPY_bn,JPY,FY2025,reported,Reported,high,kirin_factbook2026,AUD 2935m (FY2024 AUD 2942m; JPY 294.7bn),2026-08-01
+kirin:lion,operating_profit,30.9,JPY_bn,JPY,FY2025,normalized,Reported,high,kirin_factbook2026,AUD 320m (FY2024 AUD 313m; JPY 31.4bn),2026-08-01
+kirin:new_belgium_us_craft,revenue,87.8,JPY_bn,JPY,FY2025,reported,Reported,high,kirin_factbook2026,FY2024 91.7; normalized OP 8.4 (FY2024 9.8),2026-08-01
+kirin:non_alcoholic_beverages,revenue,578.2,JPY_bn,JPY,FY2025,reported,Reported,high,kirin_factbook2026,Kirin Beverage 269.7 + Coca-Cola Beverages Northeast 299.9; FY2024 564.9; normalized OP 67.7 (64.0),2026-08-01
+kirin:pharmaceuticals,revenue,496.8,JPY_bn,JPY,FY2025,reported,Reported,high,kirin_factbook2026,Kyowa Kirin; normalized OP 102.3 (FY2024 91.9); MD&A page shows 496.5 (likely external basis),2026-08-01
+kirin:health_science,revenue,251.4,JPY_bn,JPY,FY2025,reported,Reported,high,kirin_factbook2026,"Incl. FANCL 112.6, Blackmores 70.2; normalized OP 11.1 (FY2024 -10.9)",2026-08-01
+kirin:others,revenue,32.0,JPY_bn,JPY,FY2025,reported,Reported,medium,kirin_fy2025_mda,Normalized OP -64.7 incl. corporate costs,2026-12-16
+kirin,revenue,1851.6,JPY_bn,JPY,9M2026,reported,Reported,high,kirin_q3_2026_tanshin,"Jan-Sep 2026, +5.4% (9M2025 1756.1)",2026-11-11
+kirin,operating_profit,201.2,JPY_bn,JPY,9M2026,normalized,Reported,high,kirin_q3_2026_tanshin,Normalized OP +18.0% (9M2025 170.5),2026-11-11
+kirin,organic_revenue_growth,,pct,,9M2026,n/a,N/A,low,,Not reported,
+kirin,ebitda,,JPY_bn,JPY,9M2026,normalized,N/A,low,,Not in summary,
+kirin:alcoholic_beverages,revenue,797.5,JPY_bn,JPY,9M2026,reported,Reported,high,kirin_q3_2026_tanshin,External revenue; 9M2025 769.4 (+3.7% calc); normalized OP 95.6 vs 90.9,2026-11-11
+kirin:non_alcoholic_beverages,revenue,456.2,JPY_bn,JPY,9M2026,reported,Reported,high,kirin_q3_2026_tanshin,9M2025 429.6; normalized OP 51.8 vs 52.7,2026-11-11
+kirin:pharmaceuticals,revenue,384.8,JPY_bn,JPY,9M2026,reported,Reported,high,kirin_q3_2026_tanshin,9M2025 349.2; normalized OP 88.1 vs 61.1,2026-11-11
+kirin:health_science,revenue,193.5,JPY_bn,JPY,9M2026,reported,Reported,high,kirin_q3_2026_tanshin,9M2025 187.9; normalized OP 17.0 vs 12.7,2026-11-11
+molson_coors,ticker,TAP,text,,n/a,n/a,Reported,medium,molson_coors_q3_2026_pr,NYSE Class B common stock ticker; as cited in releases,2026-11-05
+molson_coors,exchange,NYSE,text,,n/a,n/a,Reported,medium,molson_coors_q3_2026_pr,Also TSX listing of Class A/B exchangeable shares not verified in this pass,2026-11-05
+molson_coors,listing_currency,USD,text,,n/a,n/a,Reported,medium,molson_coors_q3_2026_pr,Reporting currency USD,2026-11-05
+molson_coors,headquarters,,text,,n/a,n/a,N/A,,,Not verified in fetched sources,
+molson_coors,controlling_shareholders,,text,,n/a,n/a,N/A,,,Molson and Coors families control via Class A voting stock (dual-class); % stakes not verified in fetched sources,
+molson_coors,fiscal_year_end,December 31,text,,n/a,n/a,Reported,high,molson_coors_fy2025_pr,Calendar year,2026-02-18
+molson_coors,revenue,11140.8,USD_m,USD,FY2025,reported,Reported,high,molson_coors_fy2025_pr,Net sales,2026-02-18
+molson_coors,revenue,11627.0,USD_m,USD,FY2024,reported,Reported,high,molson_coors_fy2025_pr,Net sales,2026-02-18
+molson_coors,organic_revenue_growth,-4.8,pct,,FY2025,organic,Reported,high,molson_coors_fy2025_pr,Constant-currency net sales growth (company does not report a strict organic measure; reported -4.2%),2026-02-18
+molson_coors,total_volume,72.81,mhl,,FY2025,reported,Reported,high,molson_coors_fy2025_pr,"Financial volume (shipments incl. contract brewing/factored, excl. royalty); brand volume 74.553 mhl",2026-02-18
+molson_coors,total_volume,79.618,mhl,,FY2024,reported,Reported,high,molson_coors_fy2025_pr,Financial volume; brand volume 78.816 mhl,2026-02-18
+molson_coors,beer_volume,74.553,mhl,,FY2025,reported,Reported,high,molson_coors_fy2025_pr,"Brand volume (company definition, incl. royalty volume; includes non-beer brands)",2026-02-18
+molson_coors,beer_volume,78.816,mhl,,FY2024,reported,Reported,high,molson_coors_fy2025_pr,Brand volume,2026-02-18
+molson_coors,organic_volume_growth,-8.6,pct,,FY2025,reported,Reported,high,molson_coors_fy2025_pr,Financial volume change; brand volume -5.4%. Gap vs brand volume suggests contract-brewing exits (e.g. Pabst) - not verified in fetched pages,2026-02-18
+molson_coors,revenue_per_hl_growth,4.8,pct,,FY2025,reported,Estimate,medium,molson_coors_fy2025_pr,"Estimate: (11140.8/72.810)/(11627.0/79.618)-1 = net sales per financial hl, reported currency; company FY figure not found in fetched pages",2026-02-18
+molson_coors,ebitda,2315.3,USD_m,USD,FY2025,normalized,Reported,high,molson_coors_q4_2025_deck,Underlying EBITDA (non-GAAP),2026-02-18
+molson_coors,ebitda,2477.1,USD_m,USD,FY2024,normalized,Reported,high,molson_coors_q4_2025_deck,Underlying EBITDA (non-GAAP),2026-02-18
+molson_coors,ebitda_margin,20.8,pct,,FY2025,normalized,Estimate,high,molson_coors_q4_2025_deck,Estimate: 2315.3/11140.8,2026-02-18
+molson_coors,ebitda_margin,21.3,pct,,FY2024,normalized,Estimate,high,molson_coors_q4_2025_deck,Estimate: 2477.1/11627.0,2026-02-18
+molson_coors,operating_profit,1385.4,USD_m,USD,FY2025,normalized,Reported,high,molson_coors_fy2025_pr,Underlying income before income taxes (company KPI; no EBIT reported). US GAAP pre-tax loss -2518.0 due to $3645.7m goodwill + $273.9m intangible impairments (Q3 2025),2026-02-18
+molson_coors,operating_profit,1610.5,USD_m,USD,FY2024,normalized,Reported,high,molson_coors_fy2025_pr,Underlying income before income taxes; US GAAP pre-tax 1503.0,2026-02-18
+molson_coors,net_income_attributable,-2139.6,USD_m,USD,FY2025,reported,Reported,high,molson_coors_fy2025_pr,Loss driven by non-cash impairments; underlying net income 1082.0,2026-02-18
+molson_coors,net_income_attributable,1122.4,USD_m,USD,FY2024,reported,Reported,high,molson_coors_fy2025_pr,Underlying net income 1250.0,2026-02-18
+molson_coors,underlying_eps,5.42,per_share,USD,FY2025,normalized,Reported,high,molson_coors_fy2025_pr,Underlying diluted EPS; reported diluted EPS -10.75,2026-02-18
+molson_coors,underlying_eps,5.96,per_share,USD,FY2024,normalized,Reported,high,molson_coors_fy2025_pr,Underlying diluted EPS; reported 5.35,2026-02-18
+molson_coors,free_cash_flow,1141.4,USD_m,USD,FY2025,normalized,Reported,high,molson_coors_q4_2025_deck,Underlying free cash flow,2026-02-18
+molson_coors,free_cash_flow,1240.6,USD_m,USD,FY2024,normalized,Reported,high,molson_coors_q4_2025_deck,Underlying free cash flow,2026-02-18
+molson_coors,capex,716.6,USD_m,USD,FY2025,reported,Reported,high,molson_coors_fy2025_pr,Additions to properties,2026-02-18
+molson_coors,capex,674.1,USD_m,USD,FY2024,reported,Reported,high,molson_coors_fy2025_pr,Additions to properties,2026-02-18
+molson_coors,net_debt,5403.0,USD_m,USD,FY2025,reported,Reported,high,molson_coors_q4_2025_deck,At 31 Dec 2025,2026-02-18
+molson_coors,net_debt,5176.8,USD_m,USD,FY2024,reported,Reported,high,molson_coors_q4_2025_deck,At 31 Dec 2024,2026-02-18
+molson_coors,net_debt_to_ebitda,2.33,x,,FY2025,normalized,Reported,high,molson_coors_q4_2025_deck,Net debt / underlying EBITDA,2026-02-18
+molson_coors,net_debt_to_ebitda,2.09,x,,FY2024,normalized,Reported,high,molson_coors_q4_2025_deck,Net debt / underlying EBITDA,2026-02-18
+molson_coors,dividend_per_share,1.88,per_share,USD,FY2025,reported,Reported,high,molson_coors_fy2025_pr,Dividends per share declared/paid in year,2026-02-18
+molson_coors,dividend_per_share,1.76,per_share,USD,FY2024,reported,Reported,high,molson_coors_fy2025_pr,,2026-02-18
+molson_coors:americas,revenue,8712.8,USD_m,USD,FY2025,reported,Reported,high,molson_coors_fy2025_pr,Segment net sales; FY2024 9240.2,2026-02-18
+molson_coors:americas,organic_revenue_growth,-5.5,pct,,FY2025,organic,Reported,high,molson_coors_fy2025_pr,Constant currency; reported -5.7%,2026-02-18
+molson_coors:americas,total_volume,53.507,mhl,,FY2025,reported,Reported,high,molson_coors_fy2025_pr,Financial volume -9.2%; brand volume 55.273 mhl (-4.9%),2026-02-18
+molson_coors:americas,operating_profit,1398.0,USD_m,USD,FY2025,normalized,Reported,high,molson_coors_fy2025_pr,"Underlying income before taxes, -12.0% cc",2026-02-18
+molson_coors:emea_apac,revenue,2455.7,USD_m,USD,FY2025,reported,Reported,high,molson_coors_fy2025_pr,Segment net sales; FY2024 2411.1,2026-02-18
+molson_coors:emea_apac,organic_revenue_growth,-2.3,pct,,FY2025,organic,Reported,high,molson_coors_fy2025_pr,Constant currency; reported +1.8%,2026-02-18
+molson_coors:emea_apac,total_volume,19.31,mhl,,FY2025,reported,Reported,high,molson_coors_fy2025_pr,Financial volume -6.8%; brand volume 19.280 mhl (-6.7%),2026-02-18
+molson_coors:emea_apac,operating_profit,197.2,USD_m,USD,FY2025,normalized,Reported,high,molson_coors_fy2025_pr,"Underlying income before taxes, -3.0% cc",2026-02-18
+molson_coors,revenue,8374.1,USD_m,USD,9M2026,reported,Reported,high,molson_coors_q3_2026_pr,Nine months to 30 Sep 2026 (9M2025 8478.4),2026-11-05
+molson_coors,organic_revenue_growth,-1.8,pct,,9M2026,organic,Reported,high,molson_coors_q3_2026_pr,Constant currency; reported -1.2%,2026-11-05
+molson_coors,organic_volume_growth,-3.9,pct,,9M2026,reported,Reported,high,molson_coors_q3_2026_pr,Financial volume 53.507 mhl; brand volume 54.072 mhl (-4.3%),2026-11-05
+molson_coors,total_volume,53.507,mhl,,9M2026,reported,Reported,high,molson_coors_q3_2026_pr,Financial volume,2026-11-05
+molson_coors,revenue,2926.5,USD_m,USD,Q3-2026,reported,Reported,high,molson_coors_q3_2026_pr,Q3 2025 2973.5,2026-11-05
+molson_coors,organic_revenue_growth,-1.2,pct,,Q3-2026,organic,Reported,high,molson_coors_q3_2026_pr,Constant currency; reported -1.6%,2026-11-05
+molson_coors,organic_volume_growth,-3.0,pct,,Q3-2026,reported,Reported,high,molson_coors_q3_2026_pr,Financial volume 18.809 mhl; brand volume -4.9%,2026-11-05
+molson_coors,revenue_per_hl_growth,1.8,pct,,Q3-2026,organic,Reported,high,molson_coors_q3_2026_pr,"Net sales per hl, constant currency (+1.4% reported)",2026-11-05
+molson_coors,ebitda,592.1,USD_m,USD,Q3-2026,normalized,Reported,high,molson_coors_q3_2026_pr,Underlying EBITDA (Q3 2025 665.4); TTM to Sep 2026 2135.4,2026-11-05
+molson_coors,operating_profit,880.1,USD_m,USD,9M2026,normalized,Reported,high,molson_coors_q3_2026_pr,"Underlying income before taxes, -18.4% cc",2026-11-05
+molson_coors,net_debt,5393.6,USD_m,USD,Q3-2026,reported,Reported,high,molson_coors_q3_2026_pr,At 30 Sep 2026,2026-11-05
+molson_coors,net_debt_to_ebitda,2.53,x,,Q3-2026,normalized,Reported,high,molson_coors_q3_2026_pr,Net debt / TTM underlying EBITDA at 30 Sep 2026,2026-11-05
+royal_unibrew,ticker,RBREW,text,,current,n/a,Reported,medium,royal_unibrew_fy2025_ann,Shown on the Inderes release page,2026-02-26
+royal_unibrew,exchange,Nasdaq Copenhagen,text,,current,n/a,Reported,medium,royal_unibrew_fy2025_ann,Not explicitly verified in the opened text,2026-02-26
+royal_unibrew,listing_currency,DKK,text,DKK,current,n/a,Reported,medium,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew,headquarters,"Faxe, Denmark (Faxe Alle 1, DK-4640 Faxe)",text,,current,n/a,Reported,high,royal_unibrew_q1_2026_ts,Address in announcement header,2026-04-21
+royal_unibrew,controlling_shareholders,"None (widely held); largest notified holder Wellington Management Group LLP 5.45% of voting rights (5.28% direct + 0.17% instruments, April 2026)",text,,current,n/a,Reported,medium,royal_unibrew_major_shareholder_2026,No controlling shareholder identified; other >5% holders not checked,2026-04-30
+royal_unibrew,fiscal_year_end,31 December,text,,current,n/a,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew,total_volume,18.1,mhl,,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,"Total sales volume, beer + soft drinks/other (multi-beverage)",2026-02-26
+royal_unibrew,revenue,15723,DKK_m,DKK,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,Net revenue; acquisitions (mainly BeLux PepsiCo partnership from 1 Oct 2024) added DKK 189m,2026-02-26
+royal_unibrew,organic_revenue_growth,3,pct,,FY2025,organic,Reported,high,royal_unibrew_fy2025_ann,Rounded as published,2026-02-26
+royal_unibrew,organic_volume_growth,4,pct,,FY2025,organic,Reported,high,royal_unibrew_fy2025_ann,Rounded as published,2026-02-26
+royal_unibrew,revenue_per_hl_growth,,,,FY2025,n/a,N/A,,,Not quantified; price/pack mix described qualitatively,
+royal_unibrew,ebitda,2931,DKK_m,DKK,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew,ebitda_margin,18.6,pct,,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew,operating_profit,2202,DKK_m,DKK,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,EBIT; margin 14.0%; organic EBIT growth 10%,2026-02-26
+royal_unibrew,net_income_attributable,1560,DKK_m,DKK,FY2025,reported,Reported,medium,royal_unibrew_q1_2026_ts,"Net profit, FY2025 column in Q1 2026 statement; may include minorities (not split)",2026-04-21
+royal_unibrew,underlying_eps,31.4,per_share,DKK,FY2025,normalized,Reported,high,royal_unibrew_fy2025_ann,Adjusted EPS = reported EPS 31.4,2026-02-26
+royal_unibrew,free_cash_flow,1413,DKK_m,DKK,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew,capex,797,DKK_m,DKK,FY2025,reported,Reported,medium,royal_unibrew_q1_2026_ts,"Purchase of PP&E only. The FY announcement states capex of ~6.4% of net revenue (~DKK 1,006m), presumably incl. intangibles/other: definition mismatch",2026-04-21
+royal_unibrew,net_debt,5730,DKK_m,DKK,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,NIBD,2026-02-26
+royal_unibrew,net_debt_to_ebitda,2.0,x,,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,Target below 2.5x,2026-02-26
+royal_unibrew,dividend_per_share,16.0,per_share,DKK,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,Proposed,2026-02-26
+royal_unibrew,total_volume,17.4,mhl,,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,Comparative,2026-02-26
+royal_unibrew,revenue,15036,DKK_m,DKK,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,Comparative,2026-02-26
+royal_unibrew,organic_revenue_growth,6,pct,,FY2024,organic,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew,organic_volume_growth,5,pct,,FY2024,organic,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew,ebitda,2634,DKK_m,DKK,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew,ebitda_margin,17.5,pct,,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew,operating_profit,1968,DKK_m,DKK,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,EBIT; margin 13.1%; organic EBIT growth 15%,2026-02-26
+royal_unibrew,net_income_attributable,,,,FY2024,n/a,N/A,,,Not found in opened sources; FY2024 included a DKK 204m gain on sale of Polish shareholdings (financial income),
+royal_unibrew,underlying_eps,25.1,per_share,DKK,FY2024,normalized,Reported,high,royal_unibrew_fy2025_ann,Adjusted EPS excl. DKK 204m gain on Polish shareholdings; reported EPS 29.2,2026-02-26
+royal_unibrew,free_cash_flow,1434,DKK_m,DKK,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew,capex,,,,FY2024,n/a,N/A,,,Not found in opened sources,
+royal_unibrew,net_debt,5696,DKK_m,DKK,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew,net_debt_to_ebitda,2.2,x,,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew,dividend_per_share,15.0,per_share,DKK,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew,total_volume,14.0,mhl,,9M2026,reported,Reported,high,royal_unibrew_q3_2026_ts,+1.6%,2026-11-11
+royal_unibrew,revenue,12082,DKK_m,DKK,9M2026,reported,Reported,high,royal_unibrew_q3_2026_ts,+1.1%; ~+4% excl. exited lower-margin activities (snacks etc.),2026-11-11
+royal_unibrew,organic_revenue_growth,0.8,pct,,9M2026,organic,Reported,high,royal_unibrew_q3_2026_ts,,2026-11-11
+royal_unibrew,organic_volume_growth,1.5,pct,,9M2026,organic,Reported,high,royal_unibrew_q3_2026_ts,,2026-11-11
+royal_unibrew,operating_profit,1845,DKK_m,DKK,9M2026,reported,Reported,high,royal_unibrew_q3_2026_ts,EBIT +6.3% (organic +6.1%); margin 15.3%,2026-11-11
+royal_unibrew,total_volume,5.0,mhl,,Q3-2026,reported,Reported,high,royal_unibrew_q3_2026_ts,+1.4%,2026-11-11
+royal_unibrew,revenue,4345,DKK_m,DKK,Q3-2026,reported,Reported,high,royal_unibrew_q3_2026_ts,+1.0%,2026-11-11
+royal_unibrew,organic_revenue_growth,1.0,pct,,Q3-2026,organic,Reported,high,royal_unibrew_q3_2026_ts,,2026-11-11
+royal_unibrew,organic_volume_growth,1.4,pct,,Q3-2026,organic,Reported,high,royal_unibrew_q3_2026_ts,,2026-11-11
+royal_unibrew,operating_profit,820,DKK_m,DKK,Q3-2026,reported,Reported,high,royal_unibrew_q3_2026_ts,EBIT; margin 18.9%; organic +5.5%,2026-11-11
+royal_unibrew,net_debt,6160,DKK_m,DKK,9M2026,reported,Reported,high,royal_unibrew_q3_2026_ts,NIBD at end Q3 2026,2026-11-11
+royal_unibrew,net_debt_to_ebitda,2.0,x,,9M2026,reported,Reported,high,royal_unibrew_q3_2026_ts,Trailing 12 months,2026-11-11
+royal_unibrew,ebitda,,,,9M2026,n/a,N/A,,,Not disclosed in Q3 trading statement,
+royal_unibrew:northern_europe,total_volume,11.0,mhl,,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew:northern_europe,total_volume,11.0,mhl,,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew:northern_europe,organic_volume_growth,-1,pct,,FY2025,organic,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew:northern_europe,revenue,10440,DKK_m,DKK,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,Net revenue,2026-02-26
+royal_unibrew:northern_europe,revenue,10274,DKK_m,DKK,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,Net revenue,2026-02-26
+royal_unibrew:northern_europe,organic_revenue_growth,0,pct,,FY2025,organic,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew:northern_europe,operating_profit,1518,DKK_m,DKK,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,EBIT; margin 14.5%; organic EBIT growth 2%,2026-02-26
+royal_unibrew:northern_europe,operating_profit,1454,DKK_m,DKK,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,EBIT,2026-02-26
+royal_unibrew:western_europe,total_volume,5.5,mhl,,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew:western_europe,total_volume,5.0,mhl,,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew:western_europe,organic_volume_growth,10,pct,,FY2025,organic,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew:western_europe,revenue,3741,DKK_m,DKK,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,Net revenue,2026-02-26
+royal_unibrew:western_europe,revenue,3316,DKK_m,DKK,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,Net revenue,2026-02-26
+royal_unibrew:western_europe,organic_revenue_growth,12,pct,,FY2025,organic,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew:western_europe,operating_profit,480,DKK_m,DKK,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,EBIT; margin 12.8%; organic EBIT growth 56%,2026-02-26
+royal_unibrew:western_europe,operating_profit,309,DKK_m,DKK,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,EBIT,2026-02-26
+royal_unibrew:international,total_volume,1.6,mhl,,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew:international,total_volume,1.4,mhl,,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew:international,organic_volume_growth,16,pct,,FY2025,organic,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew:international,revenue,1542,DKK_m,DKK,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,Net revenue,2026-02-26
+royal_unibrew:international,revenue,1446,DKK_m,DKK,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,Net revenue,2026-02-26
+royal_unibrew:international,organic_revenue_growth,7,pct,,FY2025,organic,Reported,high,royal_unibrew_fy2025_ann,,2026-02-26
+royal_unibrew:international,operating_profit,239,DKK_m,DKK,FY2025,reported,Reported,high,royal_unibrew_fy2025_ann,EBIT; margin 15.5%; organic EBIT growth 14%,2026-02-26
+royal_unibrew:international,operating_profit,209,DKK_m,DKK,FY2024,reported,Reported,high,royal_unibrew_fy2025_ann,EBIT,2026-02-26
+tsingtao,ticker,600600 (A); 0168 (H),text,,FY2025,n/a,Reported,high,tsingtao_fy2025_ann,H-share code 168 on announcement; A-share 600600 Shanghai,2026-03-26
+tsingtao,exchange,SSE (A-share); HKEX (H-share),text,,FY2025,n/a,Reported,high,tsingtao_fy2025_ann,,2026-03-26
+tsingtao,listing_currency,CNY (A); HKD (H),text,,FY2025,n/a,Reported,medium,tsingtao_fy2025_ann,Reporting currency RMB,2026-03-26
+tsingtao,headquarters,,text,,FY2025,n/a,N/A,low,,"Not verified in an opened source (Qingdao, Shandong per company name; not recorded as sourced)",
+tsingtao,controlling_shareholders,"Tsingtao Brewery Group Co Ltd 32.51% (443,467,655 shares incl. 38,335,600 H-shares held directly and via HK Xinhaisheng Investment); HKSCC Nominees 45.02% (nominee)",text,,FY2025,n/a,Reported,high,tsingtao_fy2025_summary_csj,At 31 Dec 2025 (summary) and 31 Mar 2026 (Q1 report); state-owned (Qingdao) actual controller not named in text read,2026-03-26
+tsingtao,fiscal_year_end,31 Dec,text,,FY2025,n/a,Reported,high,tsingtao_fy2025_ann,Accounts under China Accounting Standards for Business Enterprises (CAS),2026-03-26
+tsingtao,revenue,32473,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,"Operating revenue RMB32,473,493,664; +1.0%; CAS",2026-03-26
+tsingtao,revenue,32138,CNY_m,CNY,FY2024,reported,Reported,high,tsingtao_fy2025_ann,Comparative,2026-03-26
+tsingtao,total_volume,76.48,mhl,,FY2025,reported,Reported,high,tsingtao_fy2025_ann,7.648m kl x10 = 76.48 mhl (+1.5%); all beer; brand scope (incl. Laoshan etc.) not stated,2026-03-26
+tsingtao,total_volume,75.35,mhl,,FY2024,reported,Estimate,medium,tsingtao_fy2025_ann,Implied 76.48/1.015; FY2024 absolute not stated in FY2025 announcement,2026-03-26
+tsingtao,beer_volume_tsingtao_brand,44.94,mhl,,FY2025,reported,Reported,high,tsingtao_fy2025_ann,Tsingtao Beer main brand 4.494m kl x10 (+3.5%); mid-to-high-end and above 3.318m kl = 33.18 mhl (+5.2%),2026-03-26
+tsingtao,organic_revenue_growth,,pct,,FY2025,organic,N/A,low,,Not reported; reported revenue +1.0%,
+tsingtao,organic_volume_growth,1.5,pct,,FY2025,reported,Reported,high,tsingtao_fy2025_ann,Reported volume growth (no organic definition),2026-03-26
+tsingtao,revenue_per_hl_growth,-0.5,pct,,FY2025,reported,Estimate,low,tsingtao_fy2025_ann,(32473/32138)/1.015-1; total revenue incl. minor non-beer items; not organic,2026-03-26
+tsingtao,ebitda,7111,CNY_m,CNY,FY2025,reported,Estimate,low,tsingtao_fy2025_ann,"Not reported. CAS operating profit 6218 + net financial expenses (-402, i.e. net interest income removed) + D&A 1294 (segment note); CAS operating profit also includes investment income/other gains",2026-03-26
+tsingtao,ebitda,6516,CNY_m,CNY,FY2024,reported,Estimate,low,tsingtao_fy2025_ann,"5843 - 568 + 1241, same method",2026-03-26
+tsingtao,ebitda_margin,21.9,pct,,FY2025,reported,Estimate,low,tsingtao_fy2025_ann,7111/32473,2026-03-26
+tsingtao,ebitda_margin,20.3,pct,,FY2024,reported,Estimate,low,tsingtao_fy2025_ann,6516/32138,2026-03-26
+tsingtao,operating_profit,6218,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,CAS 'operating profit' (includes net finance income 402 and investment income); total profit 6291,2026-03-26
+tsingtao,operating_profit,5843,CNY_m,CNY,FY2024,reported,Reported,high,tsingtao_fy2025_ann,CAS operating profit; total profit 5881,2026-03-26
+tsingtao,net_income_attributable,4588,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,+5.6%,2026-03-26
+tsingtao,net_income_attributable,4130,CNY_m,CNY,FY2025,normalized,Reported,high,tsingtao_fy2025_summary_csj,Excluding non-recurring gains/losses (+4.53%),2026-03-26
+tsingtao,net_income_attributable,4345,CNY_m,CNY,FY2024,reported,Reported,high,tsingtao_fy2025_ann,,2026-03-26
+tsingtao,net_income_attributable,3951,CNY_m,CNY,FY2024,normalized,Reported,high,tsingtao_fy2025_summary_csj,Excluding non-recurring items,2026-03-26
+tsingtao,underlying_eps,,per_share,CNY,FY2025,normalized,N/A,low,,Not reported; basic EPS RMB3.363 (FY2024 3.191),
+tsingtao,basic_eps,3.363,per_share,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,,2026-03-26
+tsingtao,basic_eps,3.191,per_share,CNY,FY2024,reported,Reported,high,tsingtao_fy2025_ann,,2026-03-26
+tsingtao,operating_cash_flow,4593,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_summary_csj,"Net cash from operating activities, -10.9%",2026-03-26
+tsingtao,operating_cash_flow,5155,CNY_m,CNY,FY2024,reported,Reported,high,tsingtao_fy2025_summary_csj,,2026-03-26
+tsingtao,free_cash_flow,,CNY_m,CNY,FY2025,reported,N/A,low,,Capex not found in sources read,
+tsingtao,capex,,CNY_m,CNY,FY2025,reported,N/A,low,,Cash paid for fixed/intangible/long-term assets not in announcement/summary read,
+tsingtao,net_debt,-12782,CNY_m,CNY,FY2025,reported,Estimate,low,tsingtao_fy2025_ann,Cash and bank balances 12860 - lease liabilities 78; no bank borrowings line in balance sheet. Excludes term deposits/financial assets classified elsewhere (cash fell from 17979),2026-03-26
+tsingtao,net_debt,-17911,CNY_m,CNY,FY2024,reported,Estimate,low,tsingtao_fy2025_ann,"17979 - 68 lease liabilities, same method",2026-03-26
+tsingtao,net_debt_to_ebitda,-1.80,x,,FY2025,reported,Estimate,low,tsingtao_fy2025_ann,-12782/7111,2026-03-26
+tsingtao,dividend_per_share,2.35,per_share,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,"Proposed final cash dividend (tax incl.), total RMB3,206m; no special",2026-03-26
+tsingtao,dividend_per_share,2.20,per_share,CNY,FY2024,reported,Reported,high,tsingtao_fy2025_ann,"Total RMB3,001m",2026-03-26
+tsingtao:shandong,revenue,20522,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,"External revenue, geographic segment; volume by segment not disclosed",2026-03-26
+tsingtao:shandong,segment_total_profit,4297,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,Segment total profit (pre-tax),2026-03-26
+tsingtao:south_china,revenue,2659,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,"External revenue, geographic segment; volume by segment not disclosed",2026-03-26
+tsingtao:south_china,segment_total_profit,485,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,Segment total profit (pre-tax),2026-03-26
+tsingtao:north_china,revenue,5760,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,"External revenue, geographic segment; volume by segment not disclosed",2026-03-26
+tsingtao:north_china,segment_total_profit,1390,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,Segment total profit (pre-tax),2026-03-26
+tsingtao:east_china,revenue,2288,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,"External revenue, geographic segment; volume by segment not disclosed",2026-03-26
+tsingtao:east_china,segment_total_profit,196,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,Segment total profit (pre-tax),2026-03-26
+tsingtao:southeast_china,revenue,663,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,"External revenue, geographic segment; volume by segment not disclosed",2026-03-26
+tsingtao:southeast_china,segment_total_profit,-67,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,Segment total profit (pre-tax),2026-03-26
+tsingtao:hk_macau_overseas,revenue,568,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,"External revenue, geographic segment; volume by segment not disclosed",2026-03-26
+tsingtao:hk_macau_overseas,segment_total_profit,121,CNY_m,CNY,FY2025,reported,Reported,high,tsingtao_fy2025_ann,Segment total profit (pre-tax),2026-03-26
+tsingtao,revenue,19655,CNY_m,CNY,H1-2026,reported,Reported,high,tsingtao_h1_2026_ann,"-4.08% YoY (H1-2025 20491), 'mainly due to sales volume'",2026-08-26
+tsingtao,total_volume,45.0,mhl,,H1-2026,reported,Reported,high,tsingtao_h1_2026_ann,4.5m kl x10; YoY growth not stated in text read; Tsingtao brand 2.708m kl; mid-to-high-end 2.044m kl,2026-08-26
+tsingtao,organic_volume_growth,,pct,,H1-2026,organic,N/A,low,,H1-2025 volume not found in sources read,
+tsingtao,organic_revenue_growth,,pct,,H1-2026,organic,N/A,low,,Not reported; reported revenue -4.08%,
+tsingtao,operating_profit,5365,CNY_m,CNY,H1-2026,reported,Reported,high,tsingtao_h1_2026_ann,CAS operating profit; H1-2025 5250,2026-08-26
+tsingtao,ebitda,,CNY_m,CNY,H1-2026,reported,N/A,low,,Not reported; inputs: CAS operating profit 5365 + D&A 667 (net finance income not extracted),
+tsingtao,net_income_attributable,3920,CNY_m,CNY,H1-2026,reported,Reported,high,tsingtao_h1_2026_ann,H1-2025 3904 (+0.4%),2026-08-26
+tsingtao,operating_cash_flow,5505,CNY_m,CNY,H1-2026,reported,Reported,high,tsingtao_h1_2026_ann,+14.7%,2026-08-26
+tsingtao,revenue,28040,CNY_m,CNY,9M2026,reported,Third-party,medium,tsingtao_q3_2026_quartr,-4.53% YoY (9M2025 29367 per MarketScreener); Q3 alone 8380 (-5.58%),2026-10-28
+tsingtao,total_volume,64.65,mhl,,9M2026,reported,Third-party,medium,tsingtao_q3_2026_quartr,6.465m kl x10; YoY not given; Tsingtao brand 3.95m kl; mid-to-high-end 2.994m kl (+2%),2026-10-28
+tsingtao,net_income_attributable,5050,CNY_m,CNY,9M2026,reported,Third-party,medium,tsingtao_q3_2026_quartr,-4.16% YoY; Q3 alone 1140 (-17.15%); excl. non-recurring 9M 4630 (-5.91%),2026-10-28
