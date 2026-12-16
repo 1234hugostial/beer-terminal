@@ -32,6 +32,7 @@ const META:Record<string,[string,string]> = {
   beer_production_hl:['Beer production','hl'],
   beer_volume_hl:['Beer consumption volume','hl'],
   beer_volume_per_capita_liters:['Beer consumption per capita','litres per person'],
+  beer_litres_per_adult_est:['Beer per adult · estimate','litres per person aged 15+'],
   beer_alcohol_per_adult_liters:['Beer drinking per adult (WHO)','litres of pure alcohol'],
   beer_servings_per_adult:['Beer servings per adult','servings per year'],
   beer_share_in_alcohol_consumption_pct:['Beer share of alcohol consumed','% of total alcohol'],

@@ -71,6 +71,7 @@ const mapWidth=900
 const mapHeight=450
 const dataPath=(file:string)=>`${import.meta.env.BASE_URL}data/${file}`
 let decodedCountries:CountryShape[]|null=null
+let arrivedBy=''
 
 function decodeTopology(topology:Topology):CountryShape[] {
   const {scale,translate}=topology.transform
@@ -126,6 +127,10 @@ function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,valu
   const [loadError,setLoadError]=useState(false)
   const [zoom,setZoom]=useState(1)
   const [progress,setProgress]=useState(0)
+  const [flight,setFlight]=useState<{lon:number;lat:number;scale:number}|null>(null)
+  const flightFrame=useRef(0)
+  const moved=useRef(false)
+  useEffect(()=>()=>cancelAnimationFrame(flightFrame.current),[])
   const [rotation,setRotation]=useState(0)
   const [latitudeRotation,setLatitudeRotation]=useState(0)
   const [isRotating,setIsRotating]=useState(!zoomed)
@@ -137,9 +142,11 @@ function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,valu
   const focus=useMemo(()=>zoomed&&selected?focusOf(selected):null,[zoomed,selected])
   // Fly from a whole-globe view to the selected country.
   useEffect(()=>{
-    if(!focus)return
+    if(!focus||!selected)return
+    const arrived=arrivedBy===selected.name
+    arrivedBy=''
     setRotation(0);setLatitudeRotation(0);setZoom(1)
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){setProgress(1);return}
+    if(arrived||window.matchMedia('(prefers-reduced-motion: reduce)').matches){setProgress(1);return}
     let frame=0, start=0
     const step=(time:number)=>{
       start||=time
@@ -150,9 +157,11 @@ function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,valu
     setProgress(0);frame=requestAnimationFrame(step)
     return()=>cancelAnimationFrame(frame)
   },[focus])
-  const scaleFactor=zoom*(focus?1+(focus.zoom-1)*progress:1)
-  const focusLongitude=(focus?focus.centre[0]-60*(1-progress):0)+rotation
-  const focusLatitude=(focus?focus.centre[1]*progress:0)+latitudeRotation
+  const baseScale=zoom*(focus?1+(focus.zoom-1)*progress:1)
+  const scaleFactor=flight?.scale??baseScale
+  const baseLongitude=(focus?focus.centre[0]-60*(1-progress):0)+rotation
+  const focusLongitude=flight?.lon??baseLongitude
+  const focusLatitude=flight?.lat??(focus?focus.centre[1]*progress:0)+latitudeRotation
   const projection=useMemo(()=>geoOrthographic()
     .scale(Math.min(mapWidth*.24,mapHeight*.46)*scaleFactor)
     .translate([mapWidth/2,mapHeight/2])
@@ -201,17 +210,36 @@ function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,valu
     event.preventDefault()
     setZoom(value=>Math.max(zoomed?.2:1,Math.min(4,value+(event.deltaY<0?.2:-.2))))
   }
+  // On a world map, fly to the country first, then open its page.
   const choose=(country:CountryShape)=>{
-    onCountry({id:country.id,name:country.name})
+    if(flight||moved.current)return
+    const open=()=>onCountry({id:country.id,name:country.name})
+    if(zoomed||window.matchMedia('(prefers-reduced-motion: reduce)').matches){open();return}
+    const target=focusOf(country), from={lon:focusLongitude,lat:focusLatitude,scale:scaleFactor}
+    const turn=((target.centre[0]-from.lon)%360+540)%360-180
+    let start=0
+    const step=(time:number)=>{
+      start||=time
+      const t=Math.min(1,(time-start)/900), ease=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2
+      setFlight({lon:from.lon+turn*ease,lat:from.lat+(target.centre[1]-from.lat)*ease,scale:from.scale+(target.zoom-from.scale)*ease})
+      if(t<1){flightFrame.current=requestAnimationFrame(step);return}
+      arrivedBy=country.name
+      open()
+    }
+    setFlight(from);flightFrame.current=requestAnimationFrame(step)
   }
-  return <div className={`globe ${zoomed?'globe-zoomed':''}`}>
+  return <div className={`globe ${zoomed||flight?'globe-zoomed':''}`}>
     <svg viewBox={`0 0 ${mapWidth} ${mapHeight}`} role="group" aria-label="Rotating 3D globe with clickable country borders" onWheel={handleWheel}
       onPointerEnter={()=>{pointerInside.current=true}} onPointerLeave={()=>{pointerInside.current=false}}
-      onPointerDown={event=>{dragging.current=true;lastPointer.current={x:event.clientX,y:event.clientY};event.currentTarget.setPointerCapture(event.pointerId)}}
+      onPointerDown={event=>{dragging.current=true;moved.current=false;lastPointer.current={x:event.clientX,y:event.clientY}}}
       onPointerMove={event=>{if(dragging.current){
         const bounds=event.currentTarget.getBoundingClientRect()
         const deltaX=event.clientX-lastPointer.current.x
         const deltaY=event.clientY-lastPointer.current.y
+        if(!moved.current){
+          if(Math.hypot(deltaX,deltaY)<5)return
+          moved.current=true;event.currentTarget.setPointerCapture(event.pointerId)
+        }
         lastPointer.current={x:event.clientX,y:event.clientY}
         setRotation(value=>(value-deltaX/bounds.width*360/scaleFactor+360)%360)
         setLatitudeRotation(value=>((value+deltaY/bounds.height*180/scaleFactor+540)%360)-180)
@@ -439,8 +467,11 @@ function App() {
         <section className="report-header"><div><div className="eyebrow">Country report · {countryProfile?.priority??'Map profile'}</div><h1>{selectedCountry}</h1><p>{countryProfile?.coverage??'Geographic profile'} · Source date: {countryProfile?.dataAsOf??'Not available'}</p></div><div className="header-actions"><button onClick={()=>setView('world')}>Back to globe <ChevronRight size={14}/></button></div></section>
         <section className="country-map-card"><Globe mode={mapMode} layer={layer} selectedCountry={selectedCountry} onCountry={country=>setSelectedCountry(country.name)} zoomed indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/><div><span className="card-label">Map detail</span><strong>{selectedCountry}</strong><p>{countryProfile&&countryProfile.coverage.includes('not drawn')?'This territory is too small to appear on the map.':'Drag to move, use + and − to zoom, or click a neighbouring country.'}</p><StatusBadge status={countryProfile?.status??'N/A'}/></div></section>
         <div className="metrics-grid">{([['Beer production','beer_production_hl_barthhaas','hl'],['Consumption per capita','beer_volume_per_capita_liters','L'],['Consumption volume','beer_volume_hl','hl'],['Beer drinking per adult (pure alcohol)','beer_alcohol_per_adult_liters','L']] as const).map(([title,id,unit])=>{
-          const point=latest(Object.values(library.countries).find(c=>c.name===selectedCountry),id)
-          return <Metric key={id} label={point?`${title} · ${point.y}`:title} value={point?`${formatPoint(point)} ${unit}`:'Not available'} status={point?'Third-party':'N/A'}/>
+          const entry=Object.values(library.countries).find(c=>c.name===selectedCountry)
+          const reported=latest(entry,id)
+          const estimate=!reported&&id==='beer_volume_per_capita_liters'?latest(entry,'beer_litres_per_adult_est'):undefined
+          const point=reported??estimate
+          return <Metric key={id} label={estimate?`Beer per adult · estimate · ${estimate.y}`:point?`${title} · ${point.y}`:title} value={point?`${estimate?'≈ ':''}${formatPoint(point)} ${unit}`:'Not available'} status={estimate?'Estimate':point?'Third-party':'N/A'}/>
         })}</div>
         <section className="country-indicator-section">
           <div className="card-heading"><div><div className="card-label">Selected global indicator · {selectedIndicator?.category??'Data'}</div><h2>{selectedIndicator?.label??'Historical indicator'}</h2></div><StatusBadge status={selectedIndicatorSeries?'Third-party':'N/A'}/></div>

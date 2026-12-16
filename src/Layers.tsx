@@ -23,12 +23,20 @@ function lastYear(country:LibCountry|undefined) {
   return country?.kirinGrowth===undefined?null:{value:country.kirinGrowth,from:'2023',to:'2024'}
 }
 
-type Trend = { id:string; name:string; definition:string; kind:'change'|'share'; get:(c:LibCountry|undefined)=>{value:number;from:string;to:string}|null }
+// Reported litres per inhabitant first; otherwise the WHO-based estimate per adult.
+export function litres(country:LibCountry|undefined) {
+  const newest=(id:string)=>[...(country?.points.filter(p=>p.i===id)??[])].sort((a,b)=>Number(b.y)-Number(a.y))[0]
+  const reported=newest('beer_volume_per_capita_liters'), point=reported??newest('beer_litres_per_adult_est')
+  return point?{value:Number(point.v),from:point.y,to:reported?'reported':'estimate'}:null
+}
+
+type Trend = { id:string; name:string; definition:string; kind:'change'|'share'|'level'; get:(c:LibCountry|undefined)=>{value:number;from:string;to:string}|null }
 export const TRENDS:Trend[]=[
   {id:'production',name:'Beer production · 2023 to 2024',definition:'Change in beer output between 2023 and 2024 (BarthHaas, some figures are publisher estimates).',kind:'change',get:c=>change(c,'beer_production_hl_barthhaas')},
   {id:'consumption-yoy',name:'Beer volume growth · last year',definition:'Change in beer consumed over the latest year: 2024 to 2025 for Europe (Brewers of Europe), 2023 to 2024 for large markets elsewhere (Kirin).',kind:'change',get:c=>lastYear(c)},
   {id:'consumption',name:'Beer volume · long term',definition:'Change in beer consumed between the first and last year available. Periods differ: check the years for each country.',kind:'change',get:c=>change(c,'beer_volume_hl')},
-  {id:'per-capita',name:'Consumption per capita',definition:'Change in litres of beer per person between the first and last year available. Periods differ by country, and the report does not explain its per capita method, and some values differ from volume divided by population.',kind:'change',get:c=>change(c,'beer_volume_per_capita_liters')},
+  {id:'litres',name:'Beer per capita · litres',definition:'Latest litres of beer per person. Reported figures (per inhabitant) where published; elsewhere an estimate per adult from WHO data, assuming 5% strength. The two bases differ.',kind:'level',get:c=>litres(c)},
+  {id:'per-capita',name:'Beer per capita · change over time',definition:'Change in litres of beer per person between the first and last year available. Periods differ by country, and the report does not explain its per capita method, and some values differ from volume divided by population.',kind:'change',get:c=>change(c,'beer_volume_per_capita_liters')},
   {id:'hops',name:'Hop crop · 2023 to 2024',definition:'Change in hop production in tonnes (BarthHaas). Only hop-growing countries are covered.',kind:'change',get:c=>c?.hops&&c.hops.production2023?{value:(c.hops.production2024/c.hops.production2023-1)*100,from:'2023',to:'2024'}:null},
   {id:'drinking',name:'Beer drinking per adult · 2019 to 2022',definition:'Change in litres of pure alcohol drunk as beer per person aged 15+ (WHO, recorded consumption). 2022 is the latest year in this series.',kind:'change',get:c=>change(c,'beer_alcohol_per_adult_liters')},
   {id:'alcohol-free',name:'Alcohol-free beer share',definition:'Share of alcohol-free beer in beer consumption. Only a few countries are published, from different sources and years, so compare with care.',kind:'share',get:c=>c?.alcoholFree?{value:c.alcoholFree.share,from:c.alcoholFree.source,to:c.alcoholFree.label}:null}
@@ -36,6 +44,7 @@ export const TRENDS:Trend[]=[
 
 const SCALE:Array<[number,string,string]>=[[-5,'#b0493c','Down more than 5%'],[-1,'#c98a6a','Down 1 to 5%'],[1,'#8a8f86','Stable (±1%)'],[5,'#7fa877','Up 1 to 5%'],[Infinity,'#3f8a55','Up more than 5%']]
 const colour=(v:number)=>SCALE.find(([max])=>v<=max)![1]
+const LEVEL:Array<[number,string,string]>=[[10,'#3f5660','Under 10 L'],[25,'#6d5a3c','10 to 25 L'],[50,'#9a7440','25 to 50 L'],[75,'#c8923f','50 to 75 L'],[Infinity,'#f0b654','Over 75 L']]
 const SHARE:Array<[number,string,string]>=[[3,'#56707a','Under 3%'],[10,'#b9833f','3 to 10%'],[Infinity,'#e8a84a','Over 10%']]
 
 export function trendLayer(library:Library,id:string):MapLayer {
@@ -44,10 +53,10 @@ export function trendLayer(library:Library,id:string):MapLayer {
   entries(library).forEach(([key,country])=>{
     const r=trend.get(country)
     if(!r)return
-    fills.set(key,trend.kind==='share'?SHARE.find(([max])=>r.value<=max)![1]:colour(r.value))
-    tips.set(key,trend.kind==='share'?`${r.to} (${r.from})`:`${signed(r.value)} (${r.from} → ${r.to})`)
+    fills.set(key,trend.kind==='share'?SHARE.find(([max])=>r.value<=max)![1]:trend.kind==='level'?LEVEL.find(([max])=>r.value<=max)![1]:colour(r.value))
+    tips.set(key,trend.kind==='share'?`${r.to} (${r.from})`:trend.kind==='level'?(r.to==='estimate'?`≈ ${Math.round(r.value)} L per adult (estimate, ${r.from})`:`${r.value} L (${r.from})`):`${signed(r.value)} (${r.from} → ${r.to})`)
   })
-  return {title:trend.name,fills,tips,legend:(trend.kind==='share'?SHARE:SCALE).map(([,c,t])=>[c,t]),note:`${fills.size} countries with data`}
+  return {title:trend.name,fills,tips,legend:(trend.kind==='share'?SHARE:trend.kind==='level'?LEVEL:SCALE).map(([,c,t])=>[c,t]),note:`${fills.size} countries with data`}
 }
 
 const brandKey=(name:string)=>name.replace(/ \(Mexico\)$/,'').replace(/^Corona Extra$/,'Corona')
