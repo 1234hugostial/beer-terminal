@@ -150,22 +150,22 @@ export function CompareTable({library,names}:{library:Library;names:string[]}) {
 }
 
 const METRICS:Array<[string,string]>=[['revenue','Revenue'],['organic_revenue_growth','Organic revenue growth'],['total_volume','Total volume'],['beer_volume','Beer volume'],['organic_volume_growth','Organic volume growth'],['ebitda','EBITDA'],['ebitda_margin','EBITDA margin'],['operating_profit','Operating profit'],['net_income_attributable','Net income'],['free_cash_flow','Free cash flow'],['net_debt','Net debt'],['net_debt_to_ebitda','Net debt / EBITDA'],['underlying_eps','Underlying EPS'],['dividend_per_share','Dividend per share'],['capex','Capex']]
-const NAMES:Record<string,string>={abi:'AB InBev',ambev:'Ambev',asahi:'Asahi',boston_beer:'Boston Beer',bud_apac:'Budweiser APAC',carlsberg:'Carlsberg',constellation:'Constellation Brands',cr_beer:'China Resources Beer',heineken:'Heineken',kirin:'Kirin',molson_coors:'Molson Coors',royal_unibrew:'Royal Unibrew',tsingtao:'Tsingtao'}
+export const BREWER_NAMES:Record<string,string>={abi:'AB InBev',ambev:'Ambev',asahi:'Asahi',boston_beer:'Boston Beer',bud_apac:'Budweiser APAC',carlsberg:'Carlsberg',constellation:'Constellation Brands',cr_beer:'China Resources Beer',heineken:'Heineken',kirin:'Kirin',molson_coors:'Molson Coors',royal_unibrew:'Royal Unibrew',tsingtao:'Tsingtao'}
 
 // Most recent first: interim 2026 periods, then full years.
-const rank=(p:string)=>Number(p.match(/\d{4}/)?.[0]??0)*10+(p.startsWith('FY')?0:p.startsWith('Q')?1:2)
+export const rankPeriod=(p:string)=>Number(p.match(/\d{4}/)?.[0]??0)*10+(p.startsWith('FY')?0:p.startsWith('Q')?1:2)
 
 export function BrewerData({companies,library}:{companies:Companies;library:Library}) {
   const [id,setId]=useState('heineken')
   const rows=companies.entities[id]??[]
-  const periods=[...new Set(rows.filter(r=>METRICS.some(m=>m[0]===r.metric)).map(r=>r.period))].sort((a,b)=>rank(b)-rank(a))
+  const periods=[...new Set(rows.filter(r=>METRICS.some(m=>m[0]===r.metric)).map(r=>r.period))].sort((a,b)=>rankPeriod(b)-rankPeriod(a))
   const cell=(metric:string,period:string)=>rows.filter(r=>r.metric===metric&&r.period===period)
   const facts=rows.filter(r=>['ticker','exchange','listing_currency','headquarters','controlling_shareholders','fiscal_year_end'].includes(r.metric))
   const segments=Object.keys(companies.entities).filter(k=>k.startsWith(`${id}:`))
   const used=[...new Set([id,...segments].flatMap(k=>companies.entities[k]??[]).map(r=>r.source_id))]
   const table=(list:Row[],first:string)=><div className="lib-scroll"><table className="lib-table"><thead><tr><th>{first}</th><th>Period</th><th>Value</th><th>Unit</th><th>Basis</th><th>Status</th></tr></thead><tbody>{list.map((r,i)=><tr key={i}><td>{r.entity_id.split(':')[1]?.replace(/_/g,' ')??''} {r.metric.replace(/_/g,' ')}</td><td>{r.period}</td><td className="num">{r.status==='N/A'||r.value===''?'Not available':fmt(r.value)}</td><td>{r.unit}</td><td>{r.basis}</td><td>{r.status}</td></tr>)}</tbody></table></div>
   return <>
-    <section className="content-card lib-block"><div className="card-heading"><div><div className="card-label">13 listed brewers · published results</div></div><select aria-label="Brewer" value={id} onChange={e=>setId(e.target.value)}>{Object.entries(NAMES).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></div>
+    <section className="content-card lib-block"><div className="card-heading"><div><div className="card-label">13 listed brewers · published results</div></div><select aria-label="Brewer" value={id} onChange={e=>setId(e.target.value)}>{Object.entries(BREWER_NAMES).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></div>
       <dl className="lib-dl">{facts.map((r,i)=><div key={i}><dt>{r.metric.replace(/_/g,' ')}</dt><dd>{r.value}</dd></div>)}</dl>
       <div className="lib-scroll"><table className="lib-table"><thead><tr><th>Metric</th>{periods.map(p=><th key={p}>{p}</th>)}</tr></thead><tbody>{METRICS.filter(([m])=>periods.some(p=>cell(m,p).length)).map(([m,text])=><tr key={m}><td>{text}</td>{periods.map(p=><td key={p} className="num">{cell(m,p).map((r,i)=><span key={i} className="lib-value">{r.status==='N/A'||r.value===''?'n/a':fmt(r.value)}{r.status!=='N/A'&&r.value!==''&&<small>{r.unit.replace(/_/g,' ')}{r.basis?` · ${r.basis}`:''}{r.status!=='Reported'?` · ${r.status}`:''}</small>}</span>)}</td>)}</tr>)}</tbody></table></div>
       <p className="lib-note">Currencies and fiscal years differ between brewers. Do not add AB InBev, Ambev and Budweiser APAC: AB InBev already consolidates both.</p>

@@ -3,7 +3,8 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianG
 import { Command, Moon, Sun, Search, ArrowUpRight, ChevronRight } from 'lucide-react'
 import { geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
 import './App.css'
-import { BrewerData, CompareTable, CountryData, NewsPage, RANGE_LABELS, formatPoint, latest, libraryIndicators, type Companies, type Library } from './Library'
+import { CompanyEvolution, CountryLayers, TRENDS, brandLayer, brandNames, companyLayer, trendLayer, type LayerMode, type MapLayer } from './Layers'
+import { BREWER_NAMES, BrewerData, CompareTable, CountryData, NewsPage, RANGE_LABELS, formatPoint, latest, libraryIndicators, type Companies, type Library } from './Library'
 
 type Slice = {
   countries: Array<{ id:string; name:string; region:string; asOf:string; attractiveness:number|null; t02Intensity:number|null; leader:string|null; leaderPart:number|null; perAdultLiters:number|null; status:string }>
@@ -110,7 +111,7 @@ function decodeTopology(topology:Topology):CountryShape[] {
   }).filter(country=>country.name&&country.geometry.coordinates.length).sort((a,b)=>a.name.localeCompare(b.name))
 }
 
-function Globe({mode,onCountry,selectedCountry,selectedBrand,zoomed=false,indicator,values,indicatorDefinition,year,countryIds}:{mode:'trend'|'brand'|'indicator';onCountry:(country:{id:string;name:string})=>void;selectedCountry:string;selectedBrand:Brand|null;zoomed?:boolean;indicator:string;values:Map<string,number>;indicatorDefinition:IndicatorDefinition|null;year:number;countryIds:Map<string,string>}) {
+function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,values,indicatorDefinition,year,countryIds}:{mode:'trend'|'brand'|'company'|'indicator';layer:MapLayer|null;onCountry:(country:{id:string;name:string})=>void;selectedCountry:string;zoomed?:boolean;indicator:string;values:Map<string,number>;indicatorDefinition:IndicatorDefinition|null;year:number;countryIds:Map<string,string>}) {
   const [countries,setCountries]=useState<CountryShape[]>(decodedCountries??[])
   const [loadError,setLoadError]=useState(false)
   const [zoom,setZoom]=useState(zoomed?2.45:1)
@@ -193,9 +194,10 @@ function Globe({mode,onCountry,selectedCountry,selectedBrand,zoomed=false,indica
       <path d={graticulePath} fill="none" stroke="#8ba1a5" strokeOpacity=".16" strokeWidth=".65" pointerEvents="none"/>
       {countryPaths.map(({country,path,value})=>{
         const isSelected=country.id===selectedCountry||country.name===selectedCountry
-        const hasMetric=mode==='trend'&&country.name==='Belgium'
-        return <path key={country.id} d={path} className={`country-shape ${isSelected?'country-selected':''} ${hasMetric?'country-data':''}`}
-          style={mode==='indicator'&&value!==null&&!isSelected?{fill:colorForValue(value)}:undefined}
+        const key=countryIds.get(country.name)??country.id
+        const fill=mode==='indicator'?(value!==null?colorForValue(value):undefined):layer?.fills.get(key)
+        return <path key={country.id} d={path} className={`country-shape ${isSelected?'country-selected':''}`}
+          style={fill&&!isSelected?{fill}:undefined}
           onPointerEnter={()=>setHovered(country)} onPointerLeave={()=>setHovered(null)}
           onClick={()=>choose(country)} aria-label={country.name} aria-pressed={isSelected} role="button" tabIndex={0}
           onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();choose(country)}}}/>
@@ -207,7 +209,11 @@ function Globe({mode,onCountry,selectedCountry,selectedBrand,zoomed=false,indica
       <span>{indicatorDefinition.label} · {year}</span><div><small>{numericValues.length?show(minimum,indicator,3):'No data'}</small><i/><small>{numericValues.length?show(maximum,indicator,3):'Unavailable'}</small></div>
       <small>{values.size} countries · missing values shown in grey</small>
     </div>}
-    {hovered&&<div className="country-tooltip"><strong>{hovered.name}</strong><span>{mode==='indicator'?`${indicatorDefinition?.label??indicator}: ${values.has(countryIds.get(hovered.name)??hovered.id)?`${show(values.get(countryIds.get(hovered.name)??hovered.id)!,indicator,4)} ${indicatorDefinition?.unit??''} (${year})`:'Not available'}`:mode==='brand'?`${selectedBrand?.name??'Selected brand'} · market footprint not available`:hovered.name==='Belgium'?'T02 intensity: 3.5 / 5 · Estimate':'T02 intensity: Not available'}</span><small>Click for country detail</small></div>}
+    {mode!=='indicator'&&layer&&<div className="map-legend" aria-label={`${layer.title} legend`}>
+      <span>{layer.title}</span>{layer.legend.map(([colour,text])=><small key={text} className="legend-row"><b style={{background:colour}}/>{text}</small>)}
+      <small>{layer.note}</small>
+    </div>}
+    {hovered&&<div className="country-tooltip"><strong>{hovered.name}</strong><span>{mode==='indicator'?`${indicatorDefinition?.label??indicator}: ${values.has(countryIds.get(hovered.name)??hovered.id)?`${show(values.get(countryIds.get(hovered.name)??hovered.id)!,indicator,4)} ${indicatorDefinition?.unit??''} (${year})`:'Not available'}`:`${layer?.title??''}: ${layer?.tips.get(countryIds.get(hovered.name)??hovered.id)??'Not available'}`}</span></div>}
   </div>
 }
 
@@ -227,8 +233,10 @@ function App() {
   const [indicatorDefinitions,setIndicatorDefinitions]=useState<IndicatorDefinition[]>([])
   const [globalIndicatorDataset,setGlobalIndicatorDataset]=useState<GlobalIndicatorDataset|null>(null)
   const [view,setView]=useState<'world'|'countries'|'country'|'company'|'trend'|'compare'|'news'>('world')
-  const [mapMode,setMapMode]=useState<'trend'|'brand'|'indicator'>('trend')
-  const [selectedBrandId,setSelectedBrandId]=useState('budweiser')
+  const [mapMode,setMapMode]=useState<LayerMode|'indicator'>('trend')
+  const [trendId,setTrendId]=useState('production')
+  const [companyId,setCompanyId]=useState('abi')
+  const [selectedBrandId,setSelectedBrandId]=useState('Budweiser')
   const [selectedIndicatorId,setSelectedIndicatorId]=useState('beer_production_hl_barthhaas')
   const [selectedIndicatorCategory,setSelectedIndicatorCategory]=useState('All categories')
   const [selectedYear,setSelectedYear]=useState(2024)
@@ -241,8 +249,7 @@ function App() {
   const [library,setLibrary]=useState<Library|null>(null)
   const [companies,setCompanies]=useState<Companies|null>(null)
   const [breweries,setBreweries]=useState<Record<string,Array<Array<string|null>>>|null>(null)
-  const selectedBrand=brands.find(brand=>brand.id===selectedBrandId)??null
-  useEffect(()=>{
+    useEffect(()=>{
     Promise.all([
       fetch(dataPath('vertical-slice.json')).then(r=>r.json()),
       fetch(dataPath('sources.json')).then(r=>r.json()),
@@ -282,7 +289,7 @@ function App() {
     const destinations=[
       {label:'World',detail:'Global overview',action:()=>setView('world')},
       {label:'AB InBev',detail:'EBR: ABI',action:()=>setView('company')},
-      {label:'T02 Alcohol-free',detail:'Trend exposure',action:()=>setView('trend')},
+      {label:'Trends',detail:'Alcohol-free, production, consumption',action:()=>setView('trend')},
       {label:'Compare countries',detail:'Country comparison',action:()=>setView('compare')}
     ]
     const countries=countryRecords.map(country=>({label:country.name,detail:`Country · ${country.priority}`,action:()=>{setSelectedCountry(country.name);setView('country')}}))
@@ -333,6 +340,9 @@ function App() {
     if(!indicatorYears.includes(selectedYear)&&indicatorYears.length)setSelectedYear(indicatorYears.at(-1)!)
   },[indicatorYears,selectedYear])
   if(!slice||!library||!companies)return <main className="loading"><div className="loading-mark">BT</div><p>Loading terminal data…</p></main>
+  const layer=mapMode==='trend'?trendLayer(library,trendId):mapMode==='brand'?brandLayer(library,selectedBrandId):mapMode==='company'?companyLayer(library,companyId):null
+  const trend=TRENDS.find(t=>t.id===trendId)??TRENDS[0]
+  const trendSelect=<label className="map-select-label">Trend<select aria-label="Select trend" value={trendId} onChange={event=>setTrendId(event.target.value)}>{TRENDS.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
 
   return (
     <div className={`app theme-${theme}`}>
@@ -355,9 +365,10 @@ function App() {
             <div className="segmented-control" role="group" aria-label="Map layer">
               <button className={mapMode==='trend'?'selected':''} onClick={()=>setMapMode('trend')}>Trend</button>
               <button className={mapMode==='brand'?'selected':''} onClick={()=>setMapMode('brand')}>Brand</button>
+              <button className={mapMode==='company'?'selected':''} onClick={()=>setMapMode('company')}>Company</button>
               <button className={mapMode==='indicator'?'selected':''} onClick={()=>setMapMode('indicator')}>Indicator</button>
             </div>
-            {mapMode==='trend'?<label className="map-select-label">Trend<select aria-label="Select trend" defaultValue="T02"><option value="T02">T02 · Alcohol-free beer</option></select></label>:
+            {mapMode==='trend'?trendSelect:mapMode==='company'?<label className="map-select-label">Company<select aria-label="Select company" value={companyId} onChange={event=>setCompanyId(event.target.value)}>{Object.entries(BREWER_NAMES).map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>:
               mapMode==='indicator'?<>
                 <label className="map-select-label">Category<select aria-label="Filter indicator category" value={selectedIndicatorCategory} onChange={event=>{
                   const category=event.target.value;setSelectedIndicatorCategory(category)
@@ -367,11 +378,11 @@ function App() {
                 <label className="map-select-label">Indicator<select aria-label="Select indicator" value={selectedIndicatorId} onChange={event=>setSelectedIndicatorId(event.target.value)}>{indicatorOptions.map(indicator=><option key={indicator.id} value={indicator.id}>{indicator.label}</option>)}</select></label>
                 <label className="map-select-label">Year<select aria-label="Select data year" value={activeYear} onChange={event=>setSelectedYear(Number(event.target.value))}>{indicatorYears.length?indicatorYears.map(year=><option key={year} value={year}>{year}</option>):<option value={activeYear}>No observations</option>}</select></label>
               </>:
-              <label className="map-select-label">AB InBev brand<select aria-label="Select brand" value={selectedBrandId} onChange={event=>setSelectedBrandId(event.target.value)}>{brands.map(brand=><option key={brand.id} value={brand.id}>{brand.name}</option>)}</select></label>}
-            {mapMode==='brand'&&<span className="map-data-note">26-label working list · portfolio and markets need verification</span>}
+              <label className="map-select-label">Brand<select aria-label="Select brand" value={selectedBrandId} onChange={event=>setSelectedBrandId(event.target.value)}>{brandNames(library,brands.map(b=>b.name)).map(name=><option key={name} value={name}>{name}</option>)}</select></label>}
           </div>
-          <Globe mode={mapMode} selectedBrand={selectedBrand} selectedCountry={selectedCountry} onCountry={country=>{setSelectedCountry(country.name);setView('country')}} indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/>
-          <div className="map-caption"><span>{mapMode==='trend'?'Trend layer · T02':mapMode==='brand'?'Brand layer':`${selectedIndicator?.category??'Indicator'} · ${indicatorValues.size} countries`}</span><strong>{mapMode==='trend'?'Alcohol-free beer':mapMode==='brand'?selectedBrand?.name??'Select a brand':selectedIndicator?.label??'Select an indicator'}</strong><button onClick={()=>setView('country')}>Open {selectedCountry} <ChevronRight size={14}/></button></div>
+          <Globe mode={mapMode} layer={layer} selectedCountry={selectedCountry} onCountry={country=>{setSelectedCountry(country.name);setView('country')}} indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/>
+          <div className="map-caption"><span>{mapMode==='indicator'?`${selectedIndicator?.category??'Indicator'} · ${indicatorValues.size} countries`:`${mapMode} layer`}</span><strong>{mapMode==='indicator'?selectedIndicator?.label??'Select an indicator':layer?.title}</strong><button onClick={()=>setView('country')}>Open {selectedCountry} <ChevronRight size={14}/></button></div>
+          {mapMode==='company'&&<CompanyEvolution companies={companies} id={companyId}/>}
           {mapMode==='indicator'&&<div className="indicator-summary" role="status">
             <p>{selectedIndicator?.description}</p>
             <span>{selectedIndicatorId==='beer_share_of_alcohol_range'?`${indicatorValues.size} countries · ${activeYear} · ranges only, no average is calculated`:indicatorValues.size?`Source world estimate (${activeYear}): ${officialWorldBenchmark?.toLocaleString(undefined,{maximumSignificantDigits:4})??'Not published'} ${selectedIndicator?.unit} · country mean: ${worldAverage?.toLocaleString(undefined,{maximumSignificantDigits:4})} ${selectedIndicator?.unit}`:'No observations downloaded for this indicator yet.'}</span>
@@ -382,7 +393,7 @@ function App() {
           <ol className="briefing">
             <li><span>01</span><div><strong>Every mapped country can be selected</strong><p>Beer data shows its source and year; gaps stay “Not available”.</p></div></li>
             <li><span>02</span><div><strong>Alcohol-free growth is a hypothesis to test</strong><p>Category growth does not automatically mean better brewer margins.</p></div></li>
-            <li><span>03</span><div><strong>Brand locations are not yet mapped</strong><p>Choose a brand, but do not assume distribution from the map.</p></div></li>
+            <li><span>03</span><div><strong>Brand coverage is partial</strong><p>Only AB InBev brands are sourced by country. A grey country does not mean the brand is absent.</p></div></li>
             <li><span>04</span><div><strong>Country comparison is available</strong><p>Compare the structure and clearly identify the data gaps.</p></div></li>
             <li><span>05</span><div><strong>The globe keeps turning</strong><p>Drag it to rotate, or click a country to open its profile.</p></div></li>
           </ol><button className="text-card" onClick={()=>setView('countries')}><span>Browse countries <small>{countryRecords.length} profiles</small></span><ArrowUpRight size={18}/></button>
@@ -397,7 +408,7 @@ function App() {
       {view==='country'&&<main className="report">
         <div className="breadcrumb"><button className="breadcrumb-link" onClick={()=>setView('world')}>World</button><ChevronRight size={12}/> <strong>{selectedCountry}</strong></div>
         <section className="report-header"><div><div className="eyebrow">Country report · {countryProfile?.priority??'Map profile'}</div><h1>{selectedCountry}</h1><p>{countryProfile?.coverage??'Geographic profile'} · Source date: {countryProfile?.dataAsOf??'Not available'}</p></div><div className="header-actions"><button onClick={()=>setView('world')}>Back to globe <ChevronRight size={14}/></button></div></section>
-        <section className="country-map-card"><Globe mode={mapMode} selectedBrand={selectedBrand} selectedCountry={selectedCountry} onCountry={country=>setSelectedCountry(country.name)} zoomed indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/><div><span className="card-label">Map detail</span><strong>{selectedCountry}</strong><p>Country boundary from Natural Earth. Subnational market data and brewery locations are shown only when verified.</p><StatusBadge status={countryProfile?.status??'N/A'}/></div></section>
+        <section className="country-map-card"><Globe mode={mapMode} layer={layer} selectedCountry={selectedCountry} onCountry={country=>setSelectedCountry(country.name)} zoomed indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/><div><span className="card-label">Map detail</span><strong>{selectedCountry}</strong><p>Country boundary from Natural Earth. Subnational market data and brewery locations are shown only when verified.</p><StatusBadge status={countryProfile?.status??'N/A'}/></div></section>
         <div className="metrics-grid">{([['Beer production','beer_production_hl_barthhaas','hl'],['Consumption per capita','beer_volume_per_capita_liters','L'],['Consumption volume','beer_volume_hl','hl'],['Beer share of alcohol','beer_share_of_alcohol_range','']] as const).map(([title,id,unit])=>{
           const point=latest(Object.values(library.countries).find(c=>c.name===selectedCountry),id)
           return <Metric key={id} label={point?`${title} · ${point.y}`:title} value={point?`${formatPoint(point)} ${unit}`:'Not available'} status={point?'Third-party':'N/A'}/>
@@ -413,6 +424,7 @@ function App() {
           {selectedIndicatorId==='beer_share_of_alcohol_range'?null:countryIndicatorHistory.length?<div className="country-indicator-chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={countryIndicatorHistory} margin={{top:8,right:18,bottom:0,left:8}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="year" stroke="var(--muted)" tickLine={false}/><YAxis stroke="var(--muted)" tickLine={false} width={64}/><Tooltip contentStyle={{background:'var(--panel)',border:'1px solid var(--border)',borderRadius:8}}/><Line type="monotone" dataKey="country" name={selectedCountry} stroke="#dfa654" strokeWidth={2.5} connectNulls={false} dot={false}/><Line type="monotone" dataKey="world" name="Country mean" stroke="#76a899" strokeWidth={1.5} connectNulls dot={false}/></LineChart></ResponsiveContainer></div>:<div className="indicator-empty">Historical values for this country are not available in the downloaded source series.</div>}
           <p className="indicator-provenance">{selectedIndicator?.description} {selectedIndicator?.sourceUrl&&<>Source: <a href={selectedIndicator.sourceUrl} target="_blank" rel="noreferrer">{selectedIndicator.publisher}{selectedIndicator.worldBankCode&&` · indicator ${selectedIndicator.worldBankCode}`}<ArrowUpRight size={12}/></a></>} Collection date: {selectedIndicatorSeries?.retrievedAt??'Not downloaded'}</p>
         </section>
+        <CountryLayers library={library} name={selectedCountry}/>
         <CountryData key={selectedCountry} library={library} name={selectedCountry} breweryFile={breweries}/>
         <SourceSection sources={sources}/>
       </main>}
@@ -424,7 +436,7 @@ function App() {
         <section className="company-grid"><article className="content-card chart-card"><div className="card-heading"><div><div className="card-label">Published revenue</div><h2>USD billions</h2></div><StatusBadge status="Reported"/></div><div className="chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={slice.company.financials} margin={{top:8,right:12,bottom:0,left:-18}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="year" stroke="var(--muted)" tickLine={false}/><YAxis stroke="var(--muted)" tickLine={false} domain={[40,65]}/><Tooltip contentStyle={{background:'var(--panel)',border:'1px solid var(--border)',borderRadius:8}}/><Line type="monotone" dataKey="revenue" stroke="#dfa654" strokeWidth={2.5} dot={{r:3,fill:'#dfa654'}}/></LineChart></ResponsiveContainer></div><p className="so-what"><strong>So what?</strong> Revenue recovered after 2020, but 2024 alone cannot separate organic mix, FX and perimeter effects.</p></article><article className="content-card thesis-card"><div className="card-label">In one minute</div><p>{slice.company.summary}</p><div className="cases"><div><span>Bull case</span><p>{slice.company.bullCase}</p></div><div><span>Bear case</span><p>{slice.company.bearCase}</p></div></div><div className="question"><span>Central question</span><strong>{slice.company.centralQuestion}</strong></div></article></section>
         <SourceSection sources={sources}/>
       </main>}
-      {view==='trend'&&<main className="trend-layout"><section className="trend-main"><div className="breadcrumb">Trends <ChevronRight size={12}/> <strong>T02</strong></div><div className="eyebrow">Heat map · 2024–2031</div><h1>{slice.trend.name}</h1><p className="trend-definition">{slice.trend.definition}</p><Globe mode="trend" selectedBrand={selectedBrand} selectedCountry={selectedCountry} onCountry={country=>{setSelectedCountry(country.name);setView('country')}} indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/><div className="timeline"><span>2024</span><input type="range" min="2024" max="2031" defaultValue="2024" aria-label="Trend year"/><span>2031E</span></div></section><aside className="trend-aside"><div className="panel-heading"><div><span>Exposure</span><h2>Winning and losing questions</h2></div><StatusBadge status="Estimate"/></div>{slice.trend.evidenceFor.map(item=><div className="evidence" key={item}><span className="evidence-positive">For</span><p>{item}</p></div>)}{slice.trend.evidenceAgainst.map(item=><div className="evidence" key={item}><span className="evidence-negative">Against</span><p>{item}</p></div>)}<div className="exposure-row"><span>AB InBev</span><strong>+1.2</strong><StatusBadge status="Estimate"/></div><button className="text-card" onClick={()=>setView('company')}><span>Open ABI report <small>Trend exposure</small></span><ArrowUpRight size={18}/></button></aside></main>}
+      {view==='trend'&&<main className="trend-layout"><section className="trend-main"><div className="breadcrumb">Trends <ChevronRight size={12}/> <strong>{trend.name}</strong></div><div className="eyebrow">Trend map</div><h1>{trend.name}</h1><p className="trend-definition">{trend.definition}</p><div className="map-toolbar">{trendSelect}</div><Globe mode="trend" layer={trendLayer(library,trendId)} selectedCountry={selectedCountry} onCountry={country=>setSelectedCountry(country.name)} indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/></section><aside className="trend-aside"><div className="panel-heading"><div><span>Click a country on the map</span><h2>Country detail</h2></div></div><CountryLayers library={library} name={selectedCountry} onOpen={()=>setView('country')}/>{trendId==='alcohol-free'&&<>{slice.trend.evidenceFor.map(item=><div className="evidence" key={item}><span className="evidence-positive">For</span><p>{item}</p></div>)}{slice.trend.evidenceAgainst.map(item=><div className="evidence" key={item}><span className="evidence-negative">Against</span><p>{item}</p></div>)}</>}</aside></main>}
       {view==='compare'&&<main className="report">
         <div className="breadcrumb"><button className="breadcrumb-link" onClick={()=>setView('world')}>World</button><ChevronRight size={12}/><strong>Compare countries</strong></div>
         <section className="report-header"><div><div className="eyebrow">Country comparison · up to four</div><h1>Compare markets</h1><p>Compare available, sourced indicators side by side. Missing data stays explicit.</p></div></section>
