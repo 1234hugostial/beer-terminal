@@ -1,7 +1,9 @@
+import continents from './continents.json'
+import { rankColours, type Continent, type Zones } from './revenueZones'
 import { latest, series, fmt, formatPoint, rankPeriod, BREWER_NAMES, type Companies, type LibCountry, type Library } from './Library'
 
 export type MapLayer = { title:string; fills:Map<string,string>; tips:Map<string,string>; legend:Array<[string,string]>; note:string }
-export type LayerMode = 'trend'|'brand'|'company'
+export type LayerMode = 'trend'|'brand'|'company'|'revenue'
 
 const entries=(library:Library)=>Object.entries(library.countries).map(([code,c])=>[c.mapId??code,c] as const)
 const signed=(v:number)=>`${v>0?'+':''}${fmt(Math.round(v*10)/10)}%`
@@ -86,6 +88,20 @@ export function companyLayer(library:Library,company:string):MapLayer {
     tips.set(key,list.map(b=>b.brand).join(', '))
   })
   return {title:BREWER_NAMES[company],fills,tips,legend:fills.size?[['#7d6037','1 brand listed'],['#b9833f','2 or 3 brands'],['#e8a84a','4 brands or more']]:[],note:fills.size?`${fills.size} countries · partial, sourced list`:'No brands by country found for this company'}
+}
+
+// Every country takes the colour of its continent's rank.
+export function revenueLayer(zones:Zones|null,library:Library,who:string):MapLayer {
+  const fills=new Map<string,string>(), tips=new Map<string,string>()
+  const title=`Revenue by continent · ${who} (estimate)`
+  if(!zones)return {title,fills,tips,legend:[],note:'No regional revenue in the data'}
+  const colours=rankColours(zones.shares)
+  Object.entries(continents as Record<string,string>).forEach(([code,name])=>{
+    const key=library.countries[code]?.mapId??code, share=zones.shares[name as Continent]
+    fills.set(key,colours[name as Continent]);tips.set(key,`${name}: ${Math.round(share*100)}% of revenue (estimate)`)
+  })
+  const legend=Object.entries(zones.shares).filter(([,v])=>v>0.0005).sort((a,b)=>b[1]-a[1]).map(([name,v])=>[colours[name as Continent],`${name} ${Math.round(v*100)}%`] as [string,string])
+  return {title,fills,tips,legend,note:'Colour of the continent, not of each country'}
 }
 
 const GROWTH:Array<[string,string]>=[['organic_revenue_growth','Organic revenue growth'],['organic_volume_growth','Organic volume growth'],['ebitda_organic_growth','Organic EBITDA growth']]

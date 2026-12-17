@@ -38,3 +38,16 @@ test('funnel and company identifiers',()=>{
   assert.equal(data.longShort.pairs.filter(p=>p.eligible).length,5)
   for(const id of Object.keys(data.companies))assert.ok(companies.entities[id],id)
 })
+
+test('revenue by continent adds up to 100% for every group and for the sector',async()=>{
+  const { revenueZones, SECTOR, RULES }=await import('../src/revenueZones.ts')
+  const library=read('library.json')
+  const continents=JSON.parse(readFileSync(new URL('../src/continents.json',import.meta.url),'utf8'))
+  for(const id of ['all',...Object.keys(RULES)]){
+    const z=revenueZones(companies.entities,library.countries,continents,id)
+    assert.ok(z,id)
+    near(Object.values(z.shares).reduce((a,b)=>a+b,0),1,1e-9,id)
+    assert.equal(z.shares.Antarctica,0)
+  }
+  assert.ok(!SECTOR.includes('ambev')&&!SECTOR.includes('bud_apac'))
+})

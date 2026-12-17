@@ -2,7 +2,8 @@ import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis
 import { TRENDS } from './Layers'
 import { BREWER_NAMES, fmt, latest, type Companies, type Library } from './Library'
 import brandList from '../public/data/brands.json'
-import { axis, tooltipStyle } from './valuationData'
+import { CONTINENTS, rankColours, type Zones } from './revenueZones'
+import { Table, axis, tooltipStyle } from './valuationData'
 
 type Item = { name:string; value:number; detail:string }
 const round=(v:number)=>Math.round(v*10)/10
@@ -104,6 +105,24 @@ function BrandProfile({library,companies,brand,onValuation}:{library:Library; co
         :<p>Not available: the data has no volume, revenue or market share for this brand on its own.</p>}
     </div>
   </>
+}
+
+export function ZoneInsights({zones,who}:{zones:Zones|null; who:string}) {
+  if(!zones)return <section className="map-insights"><p>Not available: the data has no regional revenue for {who}.</p></section>
+  const colours=rankColours(zones.shares)
+  const order=[...CONTINENTS].sort((a,b)=>zones.shares[b]-zones.shares[a])
+  const percent=(v:number)=>`${Math.round(v*100)}%`
+  return <section className="map-insights">
+    <div className="group-card"><div className="card-label">Best zone · largest share of revenue</div><h3 style={{color:colours[order[0]]}}>{order[0]} · {percent(zones.shares[order[0]])}</h3>
+      <div className="share-rows">{order.map(c=><div key={c}><span>{c}</span><i><b style={{width:percent(zones.shares[c]),background:colours[c]}}/></i><strong>{percent(zones.shares[c])}</strong></div>)}</div>
+      <p><strong>This is an estimate.</strong> {percent(zones.estimated)} of the revenue shown comes from mixed regions split between continents, or placed approximately.
+        {zones.unplaced>0.0005&&` ${percent(zones.unplaced)} of total revenue cannot be placed and is left out.`} Antarctica has no beer sales in these reports.</p></div>
+    <details><summary>How each reported region was placed</summary>
+      <Table head={['Reported region','Share of revenue','Placed in']} rows={zones.regions.map(r=>[`${BREWER_NAMES[r.company]} · ${regionName(r.region)}`,percent(r.share),
+        r.split?Object.entries(r.split).map(([c,w])=>w===1?c:`${c} ${percent(w!)}`).join(', ')+(r.approximate?' (approximation)':''):'Not placed'])}/>
+      <small>Method: a region inside one continent goes there entirely. A mixed region is split by the 2024 beer production (BarthHaas) of the main countries listed for it. This is a proxy, not reported revenue.
+        Sector total: ten groups, Ambev and Budweiser APAC not counted twice, Kirin beer businesses only, converted to euros at the rates of 16 December 2026.</small></details>
+  </section>
 }
 
 // Countries where a brand, or the brands of one company, are listed.

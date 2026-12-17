@@ -3,10 +3,12 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianG
 import { Command, Moon, Sun, Search, ArrowUpRight, ChevronRight } from 'lucide-react'
 import { geoArea, geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
 import './App.css'
-import { IndicatorInsights, PresenceInsights, TrendInsights } from './MapInsights'
+import { IndicatorInsights, PresenceInsights, TrendInsights, ZoneInsights } from './MapInsights'
+import continents from './continents.json'
+import { SECTOR, revenueZones } from './revenueZones'
 import LongShortPage from './LongShort'
 import ValuationPage, { ValuationCard } from './Valuation'
-import { CompanyEvolution, CountryLayers, TRENDS, brandLayer, brandNames, companyLayer, trendLayer, type LayerMode, type MapLayer } from './Layers'
+import { CompanyEvolution, CountryLayers, TRENDS, brandLayer, brandNames, companyLayer, revenueLayer, trendLayer, type LayerMode, type MapLayer } from './Layers'
 import { BREWER_NAMES, BrewerData, CompareTable, CountryData, NewsPage, RANGE_LABELS, formatPoint, latest, libraryIndicators, type Companies, type Library } from './Library'
 
 type Slice = {
@@ -125,7 +127,7 @@ function focusOf(country:CountryShape) {
   return {centre,zoom:Math.max(1,Math.min(14,mapHeight*.38/Math.sin(radius)/baseScale))}
 }
 
-function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,values,indicatorDefinition,year,countryIds}:{mode:'trend'|'brand'|'company'|'indicator';layer:MapLayer|null;onCountry:(country:{id:string;name:string})=>void;selectedCountry:string;zoomed?:boolean;indicator:string;values:Map<string,number>;indicatorDefinition:IndicatorDefinition|null;year:number;countryIds:Map<string,string>}) {
+function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,values,indicatorDefinition,year,countryIds}:{mode:'trend'|'brand'|'company'|'revenue'|'indicator';layer:MapLayer|null;onCountry:(country:{id:string;name:string})=>void;selectedCountry:string;zoomed?:boolean;indicator:string;values:Map<string,number>;indicatorDefinition:IndicatorDefinition|null;year:number;countryIds:Map<string,string>}) {
   const [countries,setCountries]=useState<CountryShape[]>(decodedCountries??[])
   const [loadError,setLoadError]=useState(false)
   const [zoom,setZoom]=useState(1)
@@ -299,6 +301,7 @@ function App() {
   const [trendId,setTrendId]=useState('production')
   const [companyId,setCompanyId]=useState('abi')
   const [selectedBrandId,setSelectedBrandId]=useState('Budweiser')
+  const [zoneCompany,setZoneCompany]=useState('all')
   const [selectedIndicatorId,setSelectedIndicatorId]=useState('beer_production_hl_barthhaas')
   const [selectedIndicatorCategory,setSelectedIndicatorCategory]=useState('All categories')
   const [selectedYear,setSelectedYear]=useState(2024)
@@ -407,7 +410,9 @@ function App() {
   useEffect(()=>{window.scrollTo(0,0)},[view,selectedCountry])
   const openValuation=(id:string|null)=>{setValuationId(id);setView('valuation');window.scrollTo(0,0)}
   if(!slice||!library||!companies)return <main className="loading"><div className="loading-mark">BT</div><p>Loading terminal data…</p></main>
-  const layer=mapMode==='trend'?trendLayer(library,trendId):mapMode==='brand'?brandLayer(library,selectedBrandId):mapMode==='company'?companyLayer(library,companyId):null
+  const zoneName=zoneCompany==='all'?'all listed brewers':BREWER_NAMES[zoneCompany]
+  const zones=mapMode==='revenue'?revenueZones(companies.entities,library.countries,continents,zoneCompany):null
+  const layer=mapMode==='revenue'?revenueLayer(zones,library,zoneName):mapMode==='trend'?trendLayer(library,trendId):mapMode==='brand'?brandLayer(library,selectedBrandId):mapMode==='company'?companyLayer(library,companyId):null
   const trend=TRENDS.find(t=>t.id===trendId)??TRENDS[0]
   const trendSelect=<label className="map-select-label">Trend<select aria-label="Select trend" value={trendId} onChange={event=>setTrendId(event.target.value)}>{TRENDS.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
 
@@ -435,9 +440,11 @@ function App() {
               <button className={mapMode==='trend'?'selected':''} onClick={()=>setMapMode('trend')}>Trend</button>
               <button className={mapMode==='brand'?'selected':''} onClick={()=>setMapMode('brand')}>Brand</button>
               <button className={mapMode==='company'?'selected':''} onClick={()=>setMapMode('company')}>Company</button>
+              <button className={mapMode==='revenue'?'selected':''} onClick={()=>setMapMode('revenue')}>Revenue</button>
               <button className={mapMode==='indicator'?'selected':''} onClick={()=>setMapMode('indicator')}>Indicator</button>
             </div>
-            {mapMode==='trend'?trendSelect:mapMode==='company'?<label className="map-select-label">Company<select aria-label="Select company" value={companyId} onChange={event=>setCompanyId(event.target.value)}>{Object.entries(BREWER_NAMES).map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>:
+            {mapMode==='revenue'?<label className="map-select-label">Group<select aria-label="Select revenue group" value={zoneCompany} onChange={event=>setZoneCompany(event.target.value)}><option value="all">All listed brewers</option>{[...SECTOR,'ambev','bud_apac'].map(id=><option key={id} value={id}>{BREWER_NAMES[id]}</option>)}</select></label>:
+              mapMode==='trend'?trendSelect:mapMode==='company'?<label className="map-select-label">Company<select aria-label="Select company" value={companyId} onChange={event=>setCompanyId(event.target.value)}>{Object.entries(BREWER_NAMES).map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>:
               mapMode==='indicator'?<>
                 <label className="map-select-label">Category<select aria-label="Filter indicator category" value={selectedIndicatorCategory} onChange={event=>{
                   const category=event.target.value;setSelectedIndicatorCategory(category)
@@ -452,6 +459,7 @@ function App() {
           <Globe mode={mapMode} layer={layer} selectedCountry={selectedCountry} onCountry={country=>{setSelectedCountry(country.name);setView('country')}} indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/>
           <div className="map-caption"><span>{mapMode==='indicator'?`${selectedIndicator?.category??'Indicator'} · ${indicatorValues.size} countries`:`${mapMode} layer`}</span><strong>{mapMode==='indicator'?selectedIndicator?.label??'Select an indicator':layer?.title}</strong><button onClick={()=>setView('country')}>Open {selectedCountry} <ChevronRight size={14}/></button></div>
           {mapMode==='trend'&&<TrendInsights library={library} id={trendId}/>}
+          {mapMode==='revenue'&&<ZoneInsights zones={zones} who={zoneName}/>}
           {mapMode==='brand'&&<PresenceInsights library={library} companies={companies} brand={selectedBrandId} onValuation={openValuation}/>}
           {mapMode==='company'&&<CompanyEvolution companies={companies} id={companyId}/>}
           {mapMode==='company'&&<PresenceInsights library={library} company={companyId}/>}
