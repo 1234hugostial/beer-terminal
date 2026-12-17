@@ -16,7 +16,7 @@ function Bars({title,items,unit}:{title:string; items:Item[]; unit:string}) {
   return <div className="insight-chart"><div className="card-label">{title}</div>
     <div style={{height:items.length*24+30}}><ResponsiveContainer width="100%" height="100%"><BarChart data={items} layout="vertical" margin={{left:0,right:12,top:0,bottom:0}}>
       <CartesianGrid stroke="var(--line)" horizontal={false}/><XAxis type="number" {...axis} tickFormatter={v=>Intl.NumberFormat('en',{notation:'compact'}).format(v)}/>
-      <YAxis type="category" dataKey="name" {...axis} width={112} interval={0} tick={{fontSize:10,fill:'var(--muted)'}}/>
+      <YAxis type="category" dataKey="name" {...axis} width={120} interval={0} tickFormatter={(n:string)=>n.length>18?`${n.slice(0,17)}…`:n} tick={{fontSize:10,fill:'var(--muted)',width:200}}/>
       <Tooltip contentStyle={tooltipStyle} formatter={(_v,_n,p)=>[p.payload.detail,unit]}/>
       <Bar dataKey="value" isAnimationActive={false}>{items.map(i=><Cell key={i.name} fill={i.value<0?'#c77f72':unit==='Change'?'#73a88b':'#dfa654'}/>)}</Bar></BarChart></ResponsiveContainer></div></div>
 }
