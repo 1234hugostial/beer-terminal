@@ -3,6 +3,7 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianG
 import { Command, Moon, Sun, Search, ArrowUpRight, ChevronRight } from 'lucide-react'
 import { geoArea, geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
 import './App.css'
+import { IndicatorInsights, PresenceInsights, TrendInsights } from './MapInsights'
 import LongShortPage from './LongShort'
 import ValuationPage, { ValuationCard } from './Valuation'
 import { CompanyEvolution, CountryLayers, TRENDS, brandLayer, brandNames, companyLayer, trendLayer, type LayerMode, type MapLayer } from './Layers'
@@ -450,7 +451,12 @@ function App() {
           </div>
           <Globe mode={mapMode} layer={layer} selectedCountry={selectedCountry} onCountry={country=>{setSelectedCountry(country.name);setView('country')}} indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/>
           <div className="map-caption"><span>{mapMode==='indicator'?`${selectedIndicator?.category??'Indicator'} · ${indicatorValues.size} countries`:`${mapMode} layer`}</span><strong>{mapMode==='indicator'?selectedIndicator?.label??'Select an indicator':layer?.title}</strong><button onClick={()=>setView('country')}>Open {selectedCountry} <ChevronRight size={14}/></button></div>
+          {mapMode==='trend'&&<TrendInsights library={library} id={trendId}/>}
+          {mapMode==='brand'&&<PresenceInsights library={library} brand={selectedBrandId}/>}
           {mapMode==='company'&&<CompanyEvolution companies={companies} id={companyId}/>}
+          {mapMode==='company'&&<PresenceInsights library={library} company={companyId}/>}
+          {mapMode==='indicator'&&selectedIndicatorId!=='beer_share_of_alcohol_range'&&<IndicatorInsights year={activeYear} label={selectedIndicator?.label??''} unit={selectedIndicator?.unit??''}
+            items={countryRecords.filter(c=>indicatorValues.has(c.id)).map(c=>({name:c.name,value:indicatorValues.get(c.id)!}))}/>}
           {mapMode==='indicator'&&<div className="indicator-summary" role="status">
             <p>{selectedIndicator?.description}</p>
             <span>{selectedIndicatorId==='beer_share_of_alcohol_range'?`${indicatorValues.size} countries · ${activeYear} · ranges only, no average is calculated`:indicatorValues.size?`Source world estimate (${activeYear}): ${officialWorldBenchmark?.toLocaleString(undefined,{maximumSignificantDigits:4})??'Not published'} ${selectedIndicator?.unit} · country mean: ${worldAverage?.toLocaleString(undefined,{maximumSignificantDigits:4})} ${selectedIndicator?.unit}`:'No observations downloaded for this indicator yet.'}</span>
