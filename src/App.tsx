@@ -3,6 +3,8 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianG
 import { Command, Moon, Sun, Search, ArrowUpRight, ChevronRight } from 'lucide-react'
 import { geoArea, geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
 import './App.css'
+import NewsAnalysisPage from './NewsAnalysis'
+import type { NewsItem } from './Library'
 import { IndicatorInsights, PresenceInsights, TrendInsights, ZoneInsights } from './MapInsights'
 import continents from './continents.json'
 import { SECTOR, revenueZones } from './revenueZones'
@@ -295,7 +297,8 @@ function App() {
   const [countryRecords,setCountryRecords]=useState<CountryRecord[]>([])
   const [indicatorDefinitions,setIndicatorDefinitions]=useState<IndicatorDefinition[]>([])
   const [globalIndicatorDataset,setGlobalIndicatorDataset]=useState<GlobalIndicatorDataset|null>(null)
-  const [view,setView]=useState<'world'|'countries'|'country'|'company'|'trend'|'compare'|'news'|'valuation'|'longshort'>('world')
+  const [view,setView]=useState<'world'|'countries'|'country'|'company'|'trend'|'compare'|'news'|'valuation'|'longshort'|'analysis'>('world')
+  const [newsItem,setNewsItem]=useState<NewsItem|null>(null)
   const [valuationId,setValuationId]=useState<string|null>(null)
   const [mapMode,setMapMode]=useState<LayerMode|'indicator'>('trend')
   const [trendId,setTrendId]=useState('production')
@@ -426,7 +429,7 @@ function App() {
           <button className={view==='company'?'active':''} onClick={()=>setView('company')}>Companies</button>
           <button className={view==='trend'?'active':''} onClick={()=>setView('trend')}>Trends</button>
           <button className={view==='compare'?'active':''} onClick={()=>setView('compare')}>Compare</button>
-          <button className={view==='news'?'active':''} onClick={()=>setView('news')}>News</button>
+          <button className={view==='news'||view==='analysis'?'active':''} onClick={()=>setView('news')}>News</button>
           <button className={view==='valuation'?'active':''} onClick={()=>openValuation(null)}>Valuation</button>
           <button className={view==='longshort'?'active':''} onClick={()=>setView('longshort')}>Long/Short</button>
         </nav>
@@ -530,7 +533,8 @@ function App() {
         <p className="compare-caveat">Selected indicator: {selectedIndicator?.label??'Not selected'} ({activeYear}) · source world estimate: {officialWorldBenchmark?.toLocaleString(undefined,{maximumSignificantDigits:5})??'Not available'} {selectedIndicator?.unit??''} · unweighted country mean: {worldAverage?.toLocaleString(undefined,{maximumSignificantDigits:5})??'Not available'}. Missing values are excluded; no estimates are substituted.</p>
         <p className="compare-caveat">Comparisons are descriptive only. No country ranking is calculated from missing data.</p>
       </main>}
-      {view==='news'&&<NewsPage library={library}/>}
+      {view==='news'&&<NewsPage library={library} onAnalyse={item=>{setNewsItem(item);setView('analysis')}}/>}
+      {view==='analysis'&&newsItem&&<NewsAnalysisPage key={newsItem.url} item={newsItem} onBack={()=>setView('news')} onValuation={openValuation}/>}
       {view==='valuation'&&<ValuationPage company={valuationId} onOpen={openValuation}/>}
       {view==='longshort'&&<LongShortPage/>}
       {commandOpen&&<div className="command-overlay" role="dialog" aria-modal="true" aria-label="Command palette" onMouseDown={event=>event.target===event.currentTarget&&setCommandOpen(false)}><div className="command-dialog"><div className="command-input"><Command size={17}/><input autoFocus value={command} onChange={event=>setCommand(event.target.value)} placeholder="Try Belgium, ABI or T02"/><button onClick={()=>setCommandOpen(false)}>Esc</button></div><div className="command-results">{searchResults.map(item=><button key={item.label} onClick={()=>{item.action();setCommandOpen(false);setCommand('')}}><div><strong>{item.label}</strong><small>{item.detail}</small></div><ChevronRight size={15}/></button>)}</div></div></div>}

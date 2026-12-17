@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
 import { ArrowUpRight } from 'lucide-react'
 import bundledNews from '../data/news.json'
+import { analyse } from './newsAnalysis'
 
 export type Point = { i:string; y:string; v:string; u?:string; s?:string; st?:string; n?:string }
 type Hops = { acreage2023:number; production2023:number; alpha2023:number; acreage2024:number; production2024:number; alpha2024:number }
@@ -181,8 +182,8 @@ export function BrewerData({companies,library,extra}:{companies:Companies;librar
   </>
 }
 
-type NewsItem = { title:string; url:string; source?:string; publisher?:string; published?:string; date?:string }
-export function NewsPage({library}:{library:Library}) {
+export type NewsItem = { title:string; url:string; source?:string; publisher?:string; published?:string; date?:string }
+export function NewsPage({library,onAnalyse}:{library:Library;onAnalyse:(item:NewsItem)=>void}) {
   const [items,setItems]=useState<NewsItem[]>(bundledNews.items as NewsItem[])
   // The news workflow commits without redeploying the site, so read the newest file from the repository.
   useEffect(()=>{
@@ -193,6 +194,6 @@ export function NewsPage({library}:{library:Library}) {
   return <main className="report">
     <section className="report-header"><div><div className="eyebrow">Sector news</div><h1>News</h1><p>Headlines collected automatically every six hours. They are not fact-checked.</p></div></section>
     <section className="content-card lib-block"><div className="card-label">Key reports</div><ul className="lib-list">{library.news.map((n,i)=><li key={i}><a href={n.article_url} target="_blank" rel="noreferrer">{n.title}</a><span>{n.publisher} · {n.publication_date} · {n.claim_verification_status}</span><span>{n.summary}</span></li>)}</ul></section>
-    <section className="content-card lib-block"><div className="card-label">Latest headlines · {shown.length}</div><input className="lib-input" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Filter headlines"/><ul className="lib-list">{shown.slice(0,100).map(i=><li key={i.url}><a href={i.url} target="_blank" rel="noreferrer">{i.title}</a><span>{i.source??i.publisher} · {(i.published??i.date??'').slice(0,10)}</span></li>)}</ul></section>
+    <section className="content-card lib-block"><div className="card-label">Latest headlines · {shown.length}</div><p className="lib-note">Click a headline for its analysis.</p><input className="lib-input" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Filter headlines"/><ul className="lib-list">{shown.slice(0,100).map(i=><li key={i.url}><button className="val-link news-title" onClick={()=>onAnalyse(i)}>{i.title}</button>{analyse(i.title).exposed.some(e=>e.direct)&&<em className="news-tag">{analyse(i.title).exposed.map(e=>BREWER_NAMES[e.id]).join(', ')}</em>}<span>{i.source??i.publisher} · {(i.published??i.date??'').slice(0,10)}</span></li>)}</ul></section>
   </main>
 }

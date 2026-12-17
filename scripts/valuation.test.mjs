@@ -51,3 +51,13 @@ test('revenue by continent adds up to 100% for every group and for the sector',a
   }
   assert.ok(!SECTOR.includes('ambev')&&!SECTOR.includes('bud_apac'))
 })
+
+test('headline reading finds the right brewers and stays silent otherwise',async()=>{
+  const { analyse }=await import('../src/newsAnalysis.ts')
+  const ids=t=>analyse(t).exposed.map(e=>e.id)
+  assert.deepEqual(ids('Carlsberg hops tied to US-sanctioned Xinjiang entity'),['carlsberg'])
+  assert.equal(analyse('Carlsberg hops tied to US-sanctioned Xinjiang entity').tone,'negative')
+  assert.deepEqual(ids('Sapporo Most Improved While Constellation Turns Red'),['constellation'])
+  assert.ok(analyse('Beer Kicks Off December in the Green, per Circana Weekly Scans').exposed.every(e=>!e.direct))
+  assert.deepEqual(ids('Oat dairy overcapacity triggers write-down at Raisio'),[])
+})
