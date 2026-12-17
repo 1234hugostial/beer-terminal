@@ -1,6 +1,7 @@
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { TRENDS } from './Layers'
-import { BREWER_NAMES, fmt, latest, type Library } from './Library'
+import { BREWER_NAMES, fmt, latest, type Companies, type Library } from './Library'
+import brandList from '../public/data/brands.json'
 import { axis, tooltipStyle } from './valuationData'
 
 type Item = { name:string; value:number; detail:string }
@@ -47,19 +48,82 @@ export function TrendInsights({library,id}:{library:Library; id:string}) {
   </section>
 }
 
+// Regional volume of a brand, only where the group itself publishes it.
+const BRAND_VOLUME:Record<string,{regions:[string,number,number][]; source:string; url:string}>={
+  Heineken:{regions:[['Asia Pacific',14.1,16.8],['Americas',25.3,24.3],['Europe',16.0,15.7],['Africa & Middle East',5.6,5.9]],
+    source:'HEINEKEN N.V. full year 2025 results',url:'https://www.theheinekencompany.com/sites/heineken-corp/files/2026-02/heineken-nv-2025-full-year-results.pdf'}
+}
+const PARENT:Record<string,string>={ambev:'abi',bud_apac:'abi'}
+const WITH_DCF=['abi','heineken','carlsberg','asahi','kirin','constellation','molson_coors','royal_unibrew','cr_beer']
+// Segments that repeat another segment, or are reported in another currency, are left out.
+const OVERLAP=['ambev:brazil_beer','ambev:brazil_nab','asahi:oceania','kirin:kirin_brewery','kirin:lion','kirin:new_belgium_us_craft']
+const REGION_NAMES:Record<string,string>={africa_middle_east:'Africa & Middle East',asia_pacific:'Asia Pacific',north_america:'North America',middle_americas:'Middle Americas',south_america:'South America',wine_spirits:'Wine & spirits',japan_east_asia:'Japan & East Asia',emea:'EMEA',cac:'Central America & Caribbean',las:'Latin America South',ceei:'Central & Eastern Europe, India',emea_apac:'EMEA & APAC',hk_macau_overseas:'Hong Kong, Macau, overseas'}
+const regionName=(key:string)=>REGION_NAMES[key]??(key.charAt(0).toUpperCase()+key.slice(1)).replace(/_/g,' ')
+
+function Shares({rows,unit}:{rows:{name:string; value:number; extra?:string}[]; unit:string}) {
+  const total=rows.reduce((sum,r)=>sum+r.value,0)
+  return <div className="share-rows">{[...rows].sort((a,b)=>b.value-a.value).map(r=><div key={r.name}><span>{r.name}</span><i><b style={{width:`${r.value/total*100}%`}}/></i>
+    <strong>{Math.round(r.value/total*100)}%</strong><small>{fmt(r.value)} {unit}{r.extra?` · ${r.extra}`:''}</small></div>)}</div>
+}
+
+function Group({id,library,companies,brand,onValuation}:{id:string; library:Library; companies:Companies; brand:string; onValuation:(id:string)=>void}) {
+  const segments=Object.entries(companies.entities).flatMap(([key,rows])=>{
+    const [company,region]=key.split(':')
+    if(company!==id||!region||OVERLAP.includes(key))return []
+    const r=rows.find(x=>x.metric==='revenue'&&x.period==='FY2025'&&x.value!=='')
+    return r?[{name:regionName(region),value:Number(r.value),unit:(r.unit??'').replace('_bn',' billion').replace('_m',' million')}]:[]
+  })
+  const family=[id,...Object.keys(PARENT).filter(k=>PARENT[k]===id)]
+  const others=[...new Set(library.brands.filter(b=>family.includes(b.company)&&b.brand!==brand).map(b=>b.brand))].sort()
+  const where=[...new Set(library.brands.filter(b=>family.includes(b.company)&&b.brand===brand).map(b=>library.countries[b.iso].name))].sort()
+  return <div className="group-card">
+    <div className="card-label">{brand} belongs to</div><h3>{BREWER_NAMES[id]??id}</h3>
+    {where.length>0&&<p>Sells {brand} (per this list) in: {where.join(', ')}.</p>}
+    {others.length>0&&<p>Other brands of the group in this list: {others.slice(0,14).join(', ')}{others.length>14?` and ${others.length-14} more`:''}.</p>}
+    {WITH_DCF.includes(id)&&<button className="val-link" onClick={()=>onValuation(id)}>See the valuation of {BREWER_NAMES[id]} →</button>}
+    <div className="card-label">Where the group’s revenue comes from · FY2025</div>
+    {segments.length?<><Shares rows={segments} unit={segments[0].unit}/><small>All brands of the group together, not {brand} alone. Shares of the reported segments.</small></>:<p>No regional revenue in the data.</p>}
+  </div>
+}
+
+function BrandProfile({library,companies,brand,onValuation}:{library:Library; companies:Companies; brand:string; onValuation:(id:string)=>void}) {
+  const owners=[...new Set(library.brands.filter(b=>b.brand===brand).map(b=>PARENT[b.company]??b.company))]
+  // The group with the most countries comes first.
+  const countries=(id:string)=>library.brands.filter(b=>b.brand===brand&&(PARENT[b.company]??b.company)===id).length
+  owners.sort((a,b)=>countries(b)-countries(a))
+  // Brands without any country row come from the AB InBev portfolio page.
+  if(!owners.length&&brandList.some(b=>b.name===brand&&b.sourceId==='source_abi_brand_portfolio'))owners.push('abi')
+  const volume=BRAND_VOLUME[brand]
+  const total=volume?volume.regions.reduce((sum,r)=>sum+r[2],0):0
+  return <>
+    {owners.map(id=><Group key={id} id={id} library={library} companies={companies} brand={brand} onValuation={onValuation}/>)}
+    {owners.length>1&&<small>More than one group is listed because the rights differ by country.</small>}
+    <div className="group-card"><div className="card-label">Where {brand} itself is drunk · volume 2025</div>
+      {volume?<><Shares rows={volume.regions.map(([name,before,now])=>({name,value:now,extra:`${now>before?'+':''}${Math.round((now/before-1)*100)}% vs 2024`}))} unit="million hl"/>
+        <small>{fmt(Math.round(total*10)/10)} million hl in total. Source: <a href={volume.url} target="_blank" rel="noreferrer">{volume.source}</a>. Volume, not revenue.</small></>
+        :<p>Not available: the data has no volume, revenue or market share for this brand on its own.</p>}
+    </div>
+  </>
+}
+
 // Countries where a brand, or the brands of one company, are listed.
-export function PresenceInsights({library,brand,company}:{library:Library; brand?:string; company?:string}) {
+export function PresenceInsights({library,companies,brand,company,onValuation}:{library:Library; companies?:Companies; brand?:string; company?:string; onValuation?:(id:string)=>void}) {
   const rows=library.brands.filter(b=>brand?b.brand===brand:b.company===company)
   const codes=[...new Set(rows.map(b=>b.iso))]
-  if(!codes.length)return null
+  const profile=brand&&companies&&onValuation?<BrandProfile library={library} companies={companies} brand={brand} onValuation={onValuation}/>:null
+  if(!codes.length)return profile&&<section className="map-insights">{profile}</section>
   const production=codes.flatMap(code=>{
     const point=latest(library.countries[code],'beer_production_hl_barthhaas')
     return point?[{name:library.countries[code].name,value:Number(point.v),detail:`${fmt(Number(point.v))} hl (${point.y})`}]:[]
   }).sort((a,b)=>b.value-a.value)
   const perCountry=codes.map(code=>{const list=[...new Set(rows.filter(b=>b.iso===code).map(b=>b.brand))];return {name:library.countries[code].name,value:list.length,detail:list.join(', ')}}).sort((a,b)=>b.value-a.value)
-  const owners=[...new Set(rows.map(b=>BREWER_NAMES[b.company]??b.company))]
+  if(brand)return <section className="map-insights">{profile}
+    <div className="card-label">Listed in {codes.length} {codes.length===1?'country':'countries'}</div>
+    <p>{codes.map(code=>library.countries[code].name).sort().join(' · ')}</p>
+    <small>Partial list: a missing country does not mean the brand is not sold there.</small>
+  </section>
   return <section className="map-insights">
-    <Stats items={[['Countries listed',String(codes.length)],brand?['Owner in this list',owners.join(', ')]:['Brands listed',String(new Set(rows.map(b=>b.brand)).size)]]}/>
+    <Stats items={[['Countries listed',String(codes.length)],['Brands listed',String(new Set(rows.map(b=>b.brand)).size)]]}/>
     <div className="insight-grid">
       {company&&<Bars title="Brands listed per country" items={perCountry.slice(0,8)} unit="Brands"/>}
       <Bars title="Beer production of these markets (all brewers)" items={production.slice(0,8)} unit="Production"/>

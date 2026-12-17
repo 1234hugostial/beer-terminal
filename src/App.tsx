@@ -452,7 +452,7 @@ function App() {
           <Globe mode={mapMode} layer={layer} selectedCountry={selectedCountry} onCountry={country=>{setSelectedCountry(country.name);setView('country')}} indicator={selectedIndicatorId} values={indicatorValues} indicatorDefinition={selectedIndicator} year={activeYear} countryIds={nameToCountryId}/>
           <div className="map-caption"><span>{mapMode==='indicator'?`${selectedIndicator?.category??'Indicator'} · ${indicatorValues.size} countries`:`${mapMode} layer`}</span><strong>{mapMode==='indicator'?selectedIndicator?.label??'Select an indicator':layer?.title}</strong><button onClick={()=>setView('country')}>Open {selectedCountry} <ChevronRight size={14}/></button></div>
           {mapMode==='trend'&&<TrendInsights library={library} id={trendId}/>}
-          {mapMode==='brand'&&<PresenceInsights library={library} brand={selectedBrandId}/>}
+          {mapMode==='brand'&&<PresenceInsights library={library} companies={companies} brand={selectedBrandId} onValuation={openValuation}/>}
           {mapMode==='company'&&<CompanyEvolution companies={companies} id={companyId}/>}
           {mapMode==='company'&&<PresenceInsights library={library} company={companyId}/>}
           {mapMode==='indicator'&&selectedIndicatorId!=='beer_share_of_alcohol_range'&&<IndicatorInsights year={activeYear} label={selectedIndicator?.label??''} unit={selectedIndicator?.unit??''}
