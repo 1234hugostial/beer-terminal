@@ -1,0 +1,236 @@
+import { useState } from 'react'
+import { Bar, BarChart, CartesianGrid, Cell, ComposedChart, Legend, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { BREWER_NAMES } from './Library'
+import { Badge, BASE, Card, DASH, Header, Table, Tabs, axis, num, pct, signed, tone, tooltipStyle, useValuation, type Company, type Valuation } from './valuationData'
+import { lowestTerminalWacc, whatIfValue, type Unit } from './valuationMath'
+
+const money=(c:Company,v:number)=>`${num(v,2)} ${c.valuation.valuationCurrency}`
+const sorted=(data:Valuation)=>Object.values(data.companies).sort((a,b)=>b.valuation.upsideMedian-a.valuation.upsideMedian)
+
+export default function ValuationPage({company,onOpen}:{company:string|null; onOpen:(id:string|null)=>void}) {
+  const {data,failed}=useValuation()
+  const [tab,setTab]=useState<'Overview'|'Market assumptions'|'Method & sources'>('Overview')
+  if(!data)return <main className="report"><p>{failed?'The valuation data could not load.':'Loading valuation…'}</p></main>
+  const selected=company?data.companies[company]:undefined
+  if(selected)return <CompanySheet key={selected.id} data={data} company={selected} onBack={()=>onOpen(null)}/>
+  return <main className="report">
+    <Header data={data} eyebrow="Nine brewers · discounted cash flow" title="Valuation"><div className="val-downloads">
+      <a href={`${BASE}downloads/BeerTerminal_Valuation_Report.pdf`} download>Report (PDF)</a>
+      <a href={`${BASE}downloads/BeerTerminal_Valuation_Data.xlsx`} download>Data (Excel)</a></div></Header>
+    <Tabs value={tab} items={['Overview','Market assumptions','Method & sources'] as const} onChange={setTab}/>
+    {tab==='Overview'&&<Overview data={data} onOpen={onOpen}/>}
+    {tab==='Market assumptions'&&<Market data={data}/>}
+    {tab==='Method & sources'&&<Method data={data}/>}
+  </main>
+}
+
+function Overview({data,onOpen}:{data:Valuation; onOpen:(id:string)=>void}) {
+  const list=sorted(data)
+  return <>
+    <Card title="DCF summary · sorted by median upside" note="Click a company for the year by year detail. Upsides above about 50% are not taken at face value: they are capped in the long/short expected returns.">
+      <Table head={['Company','Price','DCF value','Upside (base)','Median of 12','Min','Max','Variants > 0','WACC','g','Verdict']} rows={list.map(c=>{const v=c.valuation;return [
+        <button className="val-link" onClick={()=>onOpen(c.id)}>{c.name}</button>, money(c,v.price), money(c,v.value),
+        <span className={tone(v.upsideBase)}>{signed(v.upsideBase)}</span>, <span className={tone(v.upsideMedian)}>{signed(v.upsideMedian)}</span>,
+        signed(v.upsideMin,0), signed(v.upsideMax,0), `${v.variantsUndervalued}/${v.variantsTotal}`, pct(v.wacc), pct(v.terminalGrowth), v.verdict]})}/>
+      <p className="lib-note">No DCF: {data.withoutDcf.map(id=>BREWER_NAMES[id]).join(', ')}. No estimate is shown for them.</p>
+    </Card>
+    <Football companies={list} onOpen={onOpen}/>
+  </>
+}
+
+// Range of the 12 variants. The axis stops at +150% so that one outlier does not flatten the rest.
+function Football({companies,onOpen}:{companies:Company[]; onOpen:(id:string)=>void}) {
+  const low=-.6, high=1.5
+  const at=(v:number)=>`${(Math.min(high,Math.max(low,v))-low)/(high-low)*100}%`
+  return <Card title="Football field · upside against the share price used" note="Bar: lowest to highest of the 12 variants. Dot: median. Diamond: base case. Vertical line: 0%. The axis stops at +150%; an arrow marks values beyond it.">
+    <div className="val-field">{companies.map(c=>{const v=c.valuation;return <div className="val-field-row" key={c.id}>
+      <button className="val-link" onClick={()=>onOpen(c.id)}>{c.name}</button>
+      <div className="val-track">
+        {[-.5,.5,1].map(t=><i key={t} className="val-grid" style={{left:at(t)}}/>)}<i className="val-zero" style={{left:at(0)}}/>
+        {v.upsideMin<0&&<b className="val-range neg" style={{left:at(v.upsideMin),right:`calc(100% - ${at(Math.min(0,v.upsideMax))})`}}/>}
+        {v.upsideMax>0&&<b className="val-range pos" style={{left:at(Math.max(0,v.upsideMin)),right:`calc(100% - ${at(v.upsideMax)})`}}/>}
+        <span className={`val-dot ${tone(v.upsideMedian)}`} style={{left:at(v.upsideMedian)}} title={`Median ${signed(v.upsideMedian)}`}/>
+        <span className={`val-diamond ${tone(v.upsideBase)}`} style={{left:at(v.upsideBase)}} title={`Base ${signed(v.upsideBase)}`}/>
+      </div>
+      <small>{signed(v.upsideMin,0)} to {signed(v.upsideMax,0)}{Math.max(v.upsideMax,v.upsideBase)>high&&' →'}</small>
+    </div>})}
+      <div className="val-field-row val-scale"><span/><div className="val-track">{[-.5,0,.5,1,1.5].map(t=><em key={t} style={{left:at(t)}}>{signed(t,0)}</em>)}</div><span/></div>
+    </div>
+  </Card>
+}
+
+function Market({data}:{data:Valuation}) {
+  const m=data.market, names=m.scenarios.map(s=>s.name)
+  return <>
+    <Card title="Drivers by region"><Table head={['Region','Population p.a.','Alcohol-free share 2025','AF growth to 2030','AF growth after',...names.map(n=>`Drift: ${n}`)]}
+      rows={m.drivers.map(d=>[d.region,signed(d.populationGrowth),pct(d.alcoholFreeShare2025),pct(d.alcoholFreeGrowthTo2030,0),pct(d.alcoholFreeGrowthAfter2030,0),...names.map(n=>signed(d.perCapitaDrift[n]))])}/></Card>
+    <Card title="Volumes, base scenario (million hectolitres)"><Table head={['Region','Total 2025','Total 2030','Total 2035','Alcoholic 2025','Alcoholic 2035','Alcohol-free 2025','Alcohol-free 2035']}
+      rows={m.volumesMhlBase.map(r=>[r.region,...r.total.map(v=>num(v)),num(r.alcoholic[0]),num(r.alcoholic[2]),num(r.alcoholFree[0],1),num(r.alcoholFree[2],1)])}/></Card>
+    <Card title="Scenarios · total volume in 2030 (million hectolitres)"><Table head={['Region','2025',...m.scenarios.map(s=>`${s.name} (${pct(s.weight,0)})`)]}
+      rows={m.volumes2030ByScenario.map(r=>[r.region,num(r.volume2025),...names.map(n=>num(r.volume2030[n]))])}/></Card>
+    <Card title="Sub-market volume index (2025 = 1)"><Table head={['Sub-market','2025','2030','2035','CAGR 2025–35']}
+      rows={m.subMarketIndex.map(s=>[s.name,num(s['2025'],2),num(s['2030'],2),num(s['2035'],2),signed(s.cagr)])}/></Card>
+  </>
+}
+
+const METHOD:[string,string][]=[
+  ['Market','Volume = population × per-capita consumption by region, with a yearly moderation drift and an alcohol-free segment. Four scenarios change the drift.'],
+  ['Company','Revenue = volume × market share × price/mix. EBITDA = revenue × margin. AB InBev and Heineken are built region by region, the others segment by segment, plus head office.'],
+  ['Free cash flow','EBITDA − tax on EBIT − capex − new leases − working capital and other cash items.'],
+  ['Discounting','Each region or segment has its own WACC path. Terminal value = 2035 cash flow × (1 + g) / (terminal WACC − g).'],
+  ['Bridge','Enterprise value − net debt − pensions − minorities + associates, rolled forward to the valuation date at the cost of equity, less dividends, divided by the number of shares.'],
+  ['Robustness','12 variants = 3 terminal growth conventions × 2 terminal value methods × 2 capex rules, each weighted over the 4 scenarios.'],
+]
+
+function Method({data}:{data:Valuation}) {
+  return <>
+    <Card title="Method"><dl className="lib-dl">{METHOD.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></Card>
+    <Card title="Assumptions" note="F = fact or reported figure · E = estimate or model output · O = judgement or assumption">
+      <Table head={['Assumption','Value','Status','Note']} rows={data.assumptions.map(a=>[a.label,
+        /EUR/.test(a.label)?num(a.value):/Sharpe|correlation|variants|Years/.test(a.label)?String(a.value):pct(a.value),<Badge status={a.status}/>,a.note])}/></Card>
+    <Card title="Sources and their limits"><Table head={['Topic','Source','Limit']} rows={data.sources.map(s=>[s.topic,s.source,s.limit])}/></Card>
+  </>
+}
+
+const SHEET=['Forecast','DCF','Sensitivity','Scenarios','Segments','Inputs'] as const
+
+function CompanySheet({data,company:c,onBack}:{data:Valuation; company:Company; onBack:()=>void}) {
+  const [tab,setTab]=useState<typeof SHEET[number]>('Forecast')
+  const v=c.valuation
+  const cards:[string,string,string?][]=[['Price',money(c,v.price)],['DCF value per share',money(c,v.value)],['Upside (base)',signed(v.upsideBase),tone(v.upsideBase)],['Median of 12 variants',signed(v.upsideMedian),tone(v.upsideMedian)],
+    ['WACC',pct(v.wacc)],['Terminal growth g',pct(v.terminalGrowth)],['Terminal value share of EV',pct(v.multiples.terminalValueShare,0)],['EV/EBITDA: DCF vs market',`${num(v.multiples.evEbitdaDcf,1)}x vs ${num(v.multiples.evEbitdaMarket,1)}x`]]
+  return <main className="report">
+    <div className="breadcrumb"><button className="breadcrumb-link" onClick={onBack}>Valuation</button> / <strong>{c.name}</strong></div>
+    <Header data={data} eyebrow={`${c.code} · ${v.verdict}`} title={c.name}/>
+    <div className="metrics-grid val-metrics">{cards.map(([label,value,cls])=><div className="metric" key={label}><div className="metric-label">{label}</div><div className={`metric-value ${cls??''}`}>{value}</div></div>)}</div>
+    <Tabs value={tab} items={SHEET} onChange={setTab}/>
+    {tab==='Forecast'&&<Forecast c={c}/>}
+    {tab==='DCF'&&<DcfTab c={c}/>}
+    {tab==='Sensitivity'&&<Sensitivity c={c}/>}
+    {tab==='Scenarios'&&<Scenarios c={c}/>}
+    {tab==='Segments'&&<Segments c={c}/>}
+    {tab==='Inputs'&&<Inputs c={c}/>}
+  </main>
+}
+
+const compact=(v:number)=>Intl.NumberFormat('en',{notation:'compact'}).format(v)
+
+function Forecast({c}:{c:Company}) {
+  const chart=c.history.map(h=>({year:h.year,revenue:h.revenue,ebitda:h.ebitda,type:h.type}))
+  const first=c.history.find(h=>h.type==='projected')?.year
+  const rows:[string,(h:Company['history'][number])=>string][]=[['Revenue',h=>num(h.revenue)],['Growth',h=>signed(h.revenueGrowth)],['EBITDA',h=>num(h.ebitda)],['EBITDA margin',h=>pct(h.ebitdaMargin)],['FCFF',h=>num(h.fcff)],
+    ['FCFF / EBITDA',h=>pct(h.fcffToEbitda)],['Capex % revenue',h=>pct(h.capexPctRevenue)],['Net debt',h=>num(h.netDebt)],['Net debt / EBITDA',h=>h.netDebtToEbitda===null?DASH:`${num(h.netDebtToEbitda,1)}x`]]
+  return <>
+    <Card title={`Revenue and EBITDA 2021–2035 · ${c.dcf.unit}`} note="Full colour: reported. Faded: projected.">
+      <div className="chart"><ResponsiveContainer width="100%" height="100%"><ComposedChart data={chart}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="year" {...axis}/><YAxis {...axis} width={56} tickFormatter={compact}/>
+        <Tooltip contentStyle={tooltipStyle} formatter={x=>num(Number(x))}/><Legend wrapperStyle={{fontSize:12}}/>{first&&<ReferenceLine x={first} stroke="var(--muted)" strokeDasharray="4 4"/>}
+        <Bar isAnimationActive={false} dataKey="revenue" name="Revenue" fill="#dfa654">{chart.map(r=><Cell key={r.year} fillOpacity={r.type==='reported'?1:.45}/>)}</Bar>
+        <Bar isAnimationActive={false} dataKey="ebitda" name="EBITDA" fill="#76a899">{chart.map(r=><Cell key={r.year} fillOpacity={r.type==='reported'?1:.45}/>)}</Bar>
+      </ComposedChart></ResponsiveContainer></div></Card>
+    <Card title={`Full table · ${c.dcf.unit}`} note="P = projected. A dash means the figure was not collected; it is not estimated.">
+      <Table head={['',...c.history.map(h=>`${h.year}${h.type==='projected'?'P':''}`)]} rows={rows.map(([label,get])=>[label,...c.history.map(get)])}/></Card>
+  </>
+}
+
+function DcfTab({c}:{c:Company}) {
+  const d=c.dcf, [index,setIndex]=useState(0)
+  const u:Unit|undefined=d.units[index]
+  const years=d.units[0].years
+  const line=(label:string,values:number[]|undefined,format:(x:number)=>string=x=>num(x))=>values?[[label,...values.map(format)]]:[]
+  const rows=u?[...line('Revenue',u.revenue),...line('EBITDA',u.ebitda),...line('D&A',u.da),...line('Tax on EBIT',u.tax),...line('Capex',u.capex),...line('New leases',u.leases),...line('Working capital & other',u.workingCapital),
+    ...line('Capex + leases + working capital',u.capexLeasesWc),...line('FCFF',u.fcff),...line('WACC',u.wacc,x=>pct(x,2)),...line('Discount factor',u.discountFactor,x=>num(x,3)),...line('Present value',u.pv)]:[]
+  const h=d.headOffice
+  const head=[...line('FCFF',h.fcff),...line('WACC',h.wacc,x=>pct(x,2)),...line('Discount factor',h.discountFactor,x=>num(x,3)),...line('Present value',h.pv)]
+  const terminal=(t:{terminalValue:number; terminalWacc:number; pvTerminal:number; pv:number[]})=>`Explicit present value ${num(t.pv.reduce((a,b)=>a+b,0))} · terminal value ${num(t.terminalValue)} (WACC ${pct(t.terminalWacc,2)}, g ${pct(d.terminalGrowth)}) · present value of terminal value ${num(t.pvTerminal)}`
+  return <>
+    {u&&<Card title={`Year by year · ${d.unit}`} note={terminal(u)}>
+      <label className="map-select-label">Region or segment<select aria-label="Region or segment" value={index} onChange={e=>setIndex(Number(e.target.value))}>{d.units.map((x,i)=><option key={x.name} value={i}>{x.name}</option>)}</select></label>
+      <Table head={['',...years]} rows={rows}/></Card>}
+    <Card title={`Head office and unallocated costs · ${d.unit}`} note={terminal(h)}>{h.fcff.some(x=>x)?<Table head={['',...years]} rows={head}/>:<p>No separate head-office or unallocated cost in this model.</p>}</Card>
+    <Bridge c={c}/>
+  </>
+}
+
+function Bridge({c}:{c:Company}) {
+  const d=c.dcf
+  const isTotal=(label:string)=>/^(Enterprise|Equity) value/.test(label)
+  // The roll-forward to the valuation date is not a line of the file: it is the gap between the two equity values.
+  const items=d.bridge.map(b=>({...b}))
+  const end=items[items.length-1], dividends=items[items.length-2], before=items[items.length-3]
+  items.splice(items.length-2,0,{label:`Roll-forward to ${d.valuationDate}`,value:end.value-before.value-dividends.value})
+  let running=0
+  const bars=items.map(b=>{
+    const total=isTotal(b.label), from=total?0:running
+    running=total?b.value:running+b.value
+    return {label:b.label,value:b.value,range:[Math.min(from,running),Math.max(from,running)],fill:total?'#dfa654':b.value<0?'#c77f72':'#73a88b'}
+  })
+  return <Card title="From enterprise value to value per share" note={`Value per share = equity at ${d.valuationDate} / ${num(d.sharesMillion,1)} million shares / ${num(d.fxPerValueUnit,4)} = ${money(c,c.valuation.value)}.`}>
+    <div className="val-waterfall"><ResponsiveContainer width="100%" height="100%"><BarChart data={bars} layout="vertical" margin={{left:8,right:12}}><CartesianGrid stroke="var(--line)" horizontal={false}/><XAxis type="number" {...axis} tickFormatter={compact}/>
+      <YAxis type="category" dataKey="label" {...axis} width={170} interval={0} tick={{fontSize:10,fill:'var(--muted)'}}/><Tooltip contentStyle={tooltipStyle} formatter={(_x,_n,p)=>[num(p.payload.value),d.unit]}/>
+      <Bar dataKey="range" isAnimationActive={false}>{bars.map(b=><Cell key={b.label} fill={b.fill}/>)}</Bar></BarChart></ResponsiveContainer></div>
+    <Table head={['Step',d.unit]} rows={[...items.map(b=>[b.label,num(b.value)]),['Shares (million)',num(d.sharesMillion,1)],[`Value per share (${c.valuation.valuationCurrency})`,num(c.valuation.value,2)]]}/>
+  </Card>
+}
+
+function Sensitivity({c}:{c:Company}) {
+  const d=c.dcf, s=d.sensitivity, v=c.valuation
+  const [shift,setShift]=useState(0), [g,setG]=useState(d.terminalGrowth)
+  // Keep terminal WACC at least one point above terminal growth.
+  const lowest=lowestTerminalWacc(d)
+  const minShift=Math.max(-.015,Math.ceil((g+.01-lowest)*400+.0001)/400)
+  const maxG=Math.min(d.terminalGrowth+.01,Math.floor((lowest+shift-.01-d.terminalGrowth)*400-.0001)/400+d.terminalGrowth)
+  const value=whatIfValue(d,v.value,shift,g)
+  const colour=(x:number)=>{const u=x/v.price-1;return `color-mix(in srgb, ${u>=0?'var(--positive)':'var(--negative)'} ${Math.min(70,12+Math.abs(u)*80)}%, transparent)`}
+  return <>
+    <Card title={`Value per share (${v.valuationCurrency}) · WACC shift × terminal growth`} note={`Price: ${money(c,v.price)}. Green: above the price. Red: below. Normalised terminal cash flow held fixed.`}>
+      <div className="lib-scroll"><table className="lib-table val-table val-heat"><thead><tr><th>WACC shift / g</th>{s.terminalGrowth.map(x=><th key={x}>{pct(x,2)}</th>)}</tr></thead>
+        <tbody>{s.waccShift.map((w,i)=><tr key={w}><td>{w>0?'+':''}{(w*100).toFixed(1)} pt</td>{s.valuePerShare[i].map((x,j)=><td key={j} className="num" style={{background:colour(x)}}>{num(x,x<200?1:0)}</td>)}</tr>)}</tbody></table></div></Card>
+    <Card title="What if?" note="Recalculated in the browser from the year by year cash flows. Terminal WACC is kept at least 1 point above g.">
+      <label className="val-slider"><span>Change to every WACC: <strong>{shift>0?'+':''}{(shift*100).toFixed(2)} pt</strong></span><input type="range" aria-label="WACC change" min={minShift} max={.015} step={.0025} value={shift} onChange={e=>setShift(Number(e.target.value))}/></label>
+      <label className="val-slider"><span>Terminal growth g: <strong>{pct(g,2)}</strong></span><input type="range" aria-label="Terminal growth" min={d.terminalGrowth-.01} max={maxG} step={.0025} value={g} onChange={e=>setG(Number(e.target.value))}/></label>
+      <div className="val-result"><strong>{money(c,value)}</strong><span className={tone(value/v.price-1)}>{signed(value/v.price-1)} against the price</span><button className="val-link" onClick={()=>{setShift(0);setG(d.terminalGrowth)}}>Reset</button></div></Card>
+  </>
+}
+
+function Scenarios({c}:{c:Company}) {
+  const v=c.valuation
+  const bars=v.variants.map(x=>({label:x.label,upside:x.upside*100}))
+  return <>
+    <Card title="Four market scenarios"><Table head={['Scenario','Weight',`Value (${v.valuationCurrency})`,`Upside vs ${num(v.price,2)}`]} rows={v.scenarios.map(s=>[s.name,pct(s.weight,0),num(s.valuePerShare,2),<span className={tone(s.upside)}>{signed(s.upside)}</span>])}/></Card>
+    <Card title="Twelve DCF variants · upside against the price (%)">
+      <div className="val-waterfall"><ResponsiveContainer width="100%" height="100%"><BarChart data={bars} layout="vertical"><CartesianGrid stroke="var(--line)" horizontal={false}/><XAxis type="number" {...axis}/><YAxis type="category" dataKey="label" {...axis} width={190} interval={0} tick={{fontSize:10,fill:'var(--muted)'}}/>
+        <Tooltip contentStyle={tooltipStyle} formatter={x=>`${Number(x).toFixed(1)}%`}/><ReferenceLine x={0} stroke="var(--text)"/><Bar dataKey="upside" isAnimationActive={false}>{bars.map(b=><Cell key={b.label} fill={b.upside>=0?'#73a88b':'#c77f72'}/>)}</Bar></BarChart></ResponsiveContainer></div>
+      <Table head={['Variant','Upside']} rows={v.variants.map(x=>[x.label,<span className={tone(x.upside)}>{signed(x.upside)}</span>])}/></Card>
+  </>
+}
+
+function Segments({c}:{c:Company}) {
+  const years=c.segments[0]?.years??[]
+  return <Card title={`Regions and segments · revenue (${c.dcf.unit})`}>
+    <Table head={['Region / segment','Beer share','Market share 2025',...years.map(y=>`Alcoholic ${y}`),...years.map(y=>`Alcohol-free ${y}`)]}
+      rows={c.segments.map(s=>[s.name,pct(s.beerShare,0),pct(s.marketShare2025),...s.revenueAlcoholicBeer.map(x=>num(x)),...s.revenueAlcoholFree.map(x=>num(x))])}/></Card>
+}
+
+// The file stores ratios as fractions; show those as percentages and leave the rest as they are.
+function inputValue(label:string,value:number|string|null) {
+  if(value===null)return DASH
+  if(typeof value==='string')return value
+  if(/year/i.test(label))return String(value)
+  if(Math.abs(value)<1&&value!==0&&/%|growth|rate|spread|yield|wacc|cost|weight|share of|ronic|calibration value/i.test(label)&&!/per unit|factor|conversion/i.test(label))return pct(value,2)
+  return value.toLocaleString('en-US',{maximumFractionDigits:2})
+}
+
+function Inputs({c}:{c:Company}) {
+  return <Card title="Inputs used by the model" note="F = fact or reported figure · E = estimate or model output · O = judgement or assumption. A dash means the file gives no status.">
+    <Table head={['Input','Value','Status','Note']} rows={c.dcf.inputs.map(i=>[i.label,inputValue(i.label,i.value),<Badge status={i.status}/>,<span className="val-note">{i.note??''}</span>])}/></Card>
+}
+
+// Card shown on the brewer sheet of the Companies page.
+export function ValuationCard({id,onOpen}:{id:string; onOpen:(id:string)=>void}) {
+  const {data}=useValuation()
+  if(!data)return null
+  const c=data.companies[id]
+  return <Card title={`Valuation · ${BREWER_NAMES[id]}`} note={`Data as of ${data.meta.dataAsOf}. Student case study. Not investment advice. Static data, no live prices. Model figures can differ from the library above because definitions differ (for example FY2025 EBITDA).`}>
+    {c?<div className="val-result"><strong>{money(c,c.valuation.value)}</strong><span className={tone(c.valuation.upsideBase)}>{signed(c.valuation.upsideBase)} base case · median {signed(c.valuation.upsideMedian)}</span><button className="val-link" onClick={()=>onOpen(id)}>Open valuation</button></div>:<p>No DCF.</p>}
+  </Card>
+}

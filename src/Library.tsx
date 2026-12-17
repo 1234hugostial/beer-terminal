@@ -159,7 +159,7 @@ export const BREWER_NAMES:Record<string,string>={abi:'AB InBev',ambev:'Ambev',as
 // Most recent first: interim 2026 periods, then full years.
 export const rankPeriod=(p:string)=>Number(p.match(/\d{4}/)?.[0]??0)*10+(p.startsWith('FY')?0:p.startsWith('Q')?1:2)
 
-export function BrewerData({companies,library}:{companies:Companies;library:Library}) {
+export function BrewerData({companies,library,extra}:{companies:Companies;library:Library;extra?:(id:string)=>React.ReactNode}) {
   const [id,setId]=useState('heineken')
   const rows=companies.entities[id]??[]
   const periods=[...new Set(rows.filter(r=>METRICS.some(m=>m[0]===r.metric)).map(r=>r.period))].sort((a,b)=>rankPeriod(b)-rankPeriod(a))
@@ -176,6 +176,7 @@ export function BrewerData({companies,library}:{companies:Companies;library:Libr
       {segments.length>0&&<details><summary>Segments and regions</summary>{table(segments.flatMap(k=>companies.entities[k]),'Segment')}</details>}
       <details><summary>Sources</summary><ul className="lib-list">{used.map(s=>{const src=companies.sources[s];return <li key={s}>{src?<><a href={src.url} target="_blank" rel="noreferrer">{src.title}</a><span>{src.publisher} · {src.published}</span></>:s}</li>})}</ul></details>
     </section>
+    {extra?.(id)}
     <section className="content-card lib-block"><div className="card-label">Top 40 brewing groups by beer output, 2024 (BarthHaas)</div><div className="lib-scroll"><table className="lib-table"><thead><tr><th>Rank</th><th>Group</th><th>Country</th><th>Output (million hl)</th><th>World share</th></tr></thead><tbody>{library.brewers.map(b=><tr key={b.name}><td>{b.rank}</td><td>{b.name}</td><td>{b.country}</td><td className="num">{fmt(b.volumeMhl)}</td><td className="num">{b.sharePct}%</td></tr>)}</tbody></table></div></section>
   </>
 }

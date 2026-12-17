@@ -46,3 +46,6 @@ dist/
 .vscode/
 .idea/
 .claude/
+
+# Fichiers de travail transmis pour la valorisation
+handoff/

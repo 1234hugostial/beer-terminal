@@ -1,0 +1,40 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { enterpriseValue, pairStats, whatIfValue } from '../src/valuationMath.ts'
+
+const read=name=>JSON.parse(readFileSync(new URL(`../public/data/${name}`,import.meta.url),'utf8'))
+const data=read('valuation.json'), companies=read('companies.json')
+const near=(a,b,tolerance,message)=>assert.ok(Math.abs(a-b)<=tolerance,`${message}: ${a} vs ${b}`)
+
+test('recalculated enterprise value is within 0.01% of the model',()=>{
+  for(const [id,c] of Object.entries(data.companies)){
+    near(enterpriseValue(c.dcf)/c.dcf.enterpriseValueModel,1,1e-4,id)
+    assert.equal(whatIfValue(c.dcf,c.valuation.value,0,c.dcf.terminalGrowth),c.valuation.value)
+  }
+})
+
+test('control values of the nine DCFs',()=>{
+  const expected={abi:[70.76,0.2,3.7],heineken:[75.06,-11.2,-2.6],carlsberg:[1341.89,30.5,17.9],asahi:[2709.89,51.0,20.6],kirin:[1708.42,-43.6,-23.8],constellation:[114.28,-17.1,-7.4],molson_coors:[76.72,110.0,84.0],royal_unibrew:[966.53,94.7,60.6],cr_beer:[73.34,266.2,135.0]}
+  assert.deepEqual(Object.keys(data.companies).sort(),Object.keys(expected).sort())
+  for(const [id,[value,base,median]] of Object.entries(expected)){
+    const v=data.companies[id].valuation
+    near(v.value,value,0.005,id); near(v.upsideBase*100,base,0.051,id); near(v.upsideMedian*100,median,0.051,id)
+  }
+})
+
+test('pair formulas reproduce the 50/50 figures',()=>{
+  const get=id=>data.assumptions.find(a=>a.id===id).value
+  const rates={cash:get('cashRate'),borrowFee:get('borrowFee'),financingSpread:get('financingSpread')}
+  assert.equal(data.longShort.pairs.length,36)
+  for(const p of data.longShort.pairs){
+    const s=pairStats(p,0.5,1,rates)
+    near(s.expectedReturn,p.return5050,5e-5,p.label); near(s.volatility,p.vol5050,5e-5,p.label); near(s.sharpe,p.sharpe5050,5e-4,p.label)
+  }
+})
+
+test('funnel and company identifiers',()=>{
+  assert.deepEqual(data.longShort.funnel.map(f=>f.pairs),[36,18,17,6,6,5])
+  assert.equal(data.longShort.pairs.filter(p=>p.eligible).length,5)
+  for(const id of Object.keys(data.companies))assert.ok(companies.entities[id],id)
+})

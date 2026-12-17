@@ -3,6 +3,8 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianG
 import { Command, Moon, Sun, Search, ArrowUpRight, ChevronRight } from 'lucide-react'
 import { geoArea, geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
 import './App.css'
+import LongShortPage from './LongShort'
+import ValuationPage, { ValuationCard } from './Valuation'
 import { CompanyEvolution, CountryLayers, TRENDS, brandLayer, brandNames, companyLayer, trendLayer, type LayerMode, type MapLayer } from './Layers'
 import { BREWER_NAMES, BrewerData, CompareTable, CountryData, NewsPage, RANGE_LABELS, formatPoint, latest, libraryIndicators, type Companies, type Library } from './Library'
 
@@ -288,7 +290,8 @@ function App() {
   const [countryRecords,setCountryRecords]=useState<CountryRecord[]>([])
   const [indicatorDefinitions,setIndicatorDefinitions]=useState<IndicatorDefinition[]>([])
   const [globalIndicatorDataset,setGlobalIndicatorDataset]=useState<GlobalIndicatorDataset|null>(null)
-  const [view,setView]=useState<'world'|'countries'|'country'|'company'|'trend'|'compare'|'news'>('world')
+  const [view,setView]=useState<'world'|'countries'|'country'|'company'|'trend'|'compare'|'news'|'valuation'|'longshort'>('world')
+  const [valuationId,setValuationId]=useState<string|null>(null)
   const [mapMode,setMapMode]=useState<LayerMode|'indicator'>('trend')
   const [trendId,setTrendId]=useState('production')
   const [companyId,setCompanyId]=useState('abi')
@@ -346,7 +349,10 @@ function App() {
       {label:'World',detail:'Global overview',action:()=>setView('world')},
       {label:'AB InBev',detail:'EBR: ABI',action:()=>setView('company')},
       {label:'Trends',detail:'Alcohol-free, production, consumption',action:()=>setView('trend')},
-      {label:'Compare countries',detail:'Country comparison',action:()=>setView('compare')}
+      {label:'Compare countries',detail:'Country comparison',action:()=>setView('compare')},
+      {label:'Valuation',detail:'DCF of nine brewers',action:()=>{setValuationId(null);setView('valuation')}},
+      {label:'Long/Short',detail:'Pair trade',action:()=>setView('longshort')},
+      ...['abi','heineken','carlsberg','asahi','kirin','constellation','molson_coors','royal_unibrew','cr_beer'].map(id=>({label:`Valuation · ${BREWER_NAMES[id]}`,detail:'DCF sheet',action:()=>{setValuationId(id);setView('valuation')}}))
     ]
     const countries=countryRecords.map(country=>({label:country.name,detail:`Country · ${country.priority}`,action:()=>{setSelectedCountry(country.name);setView('country')}}))
     const items=[...destinations,...countries]
@@ -396,6 +402,7 @@ function App() {
     if(!indicatorYears.includes(selectedYear)&&indicatorYears.length)setSelectedYear(indicatorYears.at(-1)!)
   },[indicatorYears,selectedYear])
   useEffect(()=>{window.scrollTo(0,0)},[view,selectedCountry])
+  const openValuation=(id:string|null)=>{setValuationId(id);setView('valuation');window.scrollTo(0,0)}
   if(!slice||!library||!companies)return <main className="loading"><div className="loading-mark">BT</div><p>Loading terminal data…</p></main>
   const layer=mapMode==='trend'?trendLayer(library,trendId):mapMode==='brand'?brandLayer(library,selectedBrandId):mapMode==='company'?companyLayer(library,companyId):null
   const trend=TRENDS.find(t=>t.id===trendId)??TRENDS[0]
@@ -412,6 +419,8 @@ function App() {
           <button className={view==='trend'?'active':''} onClick={()=>setView('trend')}>Trends</button>
           <button className={view==='compare'?'active':''} onClick={()=>setView('compare')}>Compare</button>
           <button className={view==='news'?'active':''} onClick={()=>setView('news')}>News</button>
+          <button className={view==='valuation'?'active':''} onClick={()=>openValuation(null)}>Valuation</button>
+          <button className={view==='longshort'?'active':''} onClick={()=>setView('longshort')}>Long/Short</button>
         </nav>
         <div className="top-actions"><button className="command-button" onClick={()=>setCommandOpen(true)}><Search size={14}/> Search <kbd>Ctrl K</kbd></button><button className="icon-button" aria-label="Toggle theme" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?<Sun size={17}/>:<Moon size={17}/>}</button></div>
       </header>
@@ -489,7 +498,7 @@ function App() {
       </main>}
       {view==='company'&&<main className="report">
         <div className="breadcrumb">Companies</div>
-        <BrewerData companies={companies} library={library}/>
+        <BrewerData companies={companies} library={library} extra={id=><ValuationCard id={id} onOpen={openValuation}/>}/>
         <section className="report-header company-header"><div><div className="eyebrow">Company report · ABI</div><h1>Anheuser-Busch InBev</h1><p>{slice.company.ticker} · {slice.company.listing} · {slice.company.currency}</p></div><div className="header-actions"><button onClick={()=>setView('trend')}>Trend exposure <ChevronRight size={14}/></button></div></section>
         <div className="metrics-grid"><Metric label="Revenue" value={`${slice.company.revenueUsdBn?.toFixed(3)}bn`} status={slice.company.revenueStatus} source={slice.company.revenueSource}/><Metric label="Organic revenue growth" value={`${slice.company.organicRevenueGrowthPct}%`} status={slice.company.growthStatus} source={slice.company.growthSource}/><Metric label="Normalized EBITDA" value="Not available" status="N/A"/><Metric label="Data as of" value="FY2024" status="Reported" source={slice.company.revenueSource}/></div>
         <section className="company-grid"><article className="content-card chart-card"><div className="card-heading"><div><div className="card-label">Published revenue</div><h2>USD billions</h2></div><StatusBadge status="Reported"/></div><div className="chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={slice.company.financials} margin={{top:8,right:12,bottom:0,left:-18}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="year" stroke="var(--muted)" tickLine={false}/><YAxis stroke="var(--muted)" tickLine={false} domain={[40,65]}/><Tooltip contentStyle={{background:'var(--panel)',border:'1px solid var(--border)',borderRadius:8}}/><Line type="monotone" dataKey="revenue" stroke="#dfa654" strokeWidth={2.5} dot={{r:3,fill:'#dfa654'}}/></LineChart></ResponsiveContainer></div><p className="so-what"><strong>So what?</strong> Revenue recovered after 2020, but 2024 alone cannot separate organic mix, FX and perimeter effects.</p></article><article className="content-card thesis-card"><div className="card-label">In one minute</div><p>{slice.company.summary}</p><div className="cases"><div><span>Bull case</span><p>{slice.company.bullCase}</p></div><div><span>Bear case</span><p>{slice.company.bearCase}</p></div></div><div className="question"><span>Central question</span><strong>{slice.company.centralQuestion}</strong></div></article></section>
@@ -506,6 +515,8 @@ function App() {
         <p className="compare-caveat">Comparisons are descriptive only. No country ranking is calculated from missing data.</p>
       </main>}
       {view==='news'&&<NewsPage library={library}/>}
+      {view==='valuation'&&<ValuationPage company={valuationId} onOpen={openValuation}/>}
+      {view==='longshort'&&<LongShortPage/>}
       {commandOpen&&<div className="command-overlay" role="dialog" aria-modal="true" aria-label="Command palette" onMouseDown={event=>event.target===event.currentTarget&&setCommandOpen(false)}><div className="command-dialog"><div className="command-input"><Command size={17}/><input autoFocus value={command} onChange={event=>setCommand(event.target.value)} placeholder="Try Belgium, ABI or T02"/><button onClick={()=>setCommandOpen(false)}>Esc</button></div><div className="command-results">{searchResults.map(item=><button key={item.label} onClick={()=>{item.action();setCommandOpen(false);setCommand('')}}><div><strong>{item.label}</strong><small>{item.detail}</small></div><ChevronRight size={15}/></button>)}</div></div></div>}
     </div>
   )
