@@ -116,7 +116,7 @@ export function ZoneInsights({zones,who}:{zones:Zones|null; who:string}) {
     <div className="group-card"><div className="card-label">Best zone · largest share of revenue</div><h3 style={{color:colours[order[0]]}}>{order[0]} · {percent(zones.shares[order[0]])}</h3>
       <div className="share-rows">{order.map(c=><div key={c}><span>{c}</span><i><b style={{width:percent(zones.shares[c]),background:colours[c]}}/></i><strong>{percent(zones.shares[c])}</strong></div>)}</div>
       <p><strong>This is an estimate.</strong> {percent(zones.estimated)} of the revenue shown comes from mixed regions split between continents, or placed approximately.
-        {zones.unplaced>0.0005&&` ${percent(zones.unplaced)} of total revenue cannot be placed and is left out.`} Antarctica has no beer sales in these reports.</p></div>
+        {zones.unplaced>=0.005&&` ${percent(zones.unplaced)} of total revenue cannot be placed and is left out.`} Antarctica has no beer sales in these reports.</p></div>
     <details><summary>How each reported region was placed</summary>
       <Table head={['Reported region','Share of revenue','Placed in']} rows={zones.regions.map(r=>[`${BREWER_NAMES[r.company]} · ${regionName(r.region)}`,percent(r.share),
         r.split?Object.entries(r.split).map(([c,w])=>w===1?c:`${c} ${percent(w!)}`).join(', ')+(r.approximate?' (approximation)':''):'Not placed'])}/>
