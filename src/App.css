@@ -86,3 +86,6 @@ nav{display:flex;align-self:stretch;gap:28px}nav button{border:0;background:none
 .val-history{height:320px}
 @media(max-width:700px){.val-verdict,.val-minis{grid-template-columns:1fr}.val-field-row{grid-template-columns:92px minmax(0,1fr)}.val-field-row small{display:none}.val-header{flex-direction:column;align-items:flex-start;gap:12px}}
 .val-wrap th,.val-wrap td{white-space:normal;min-width:150px}
+.val-picker{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.globe-speed{position:absolute;right:4%;bottom:2%;display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--muted);width:130px}.globe-speed input{width:100%;accent-color:var(--amber)}
+@media(max-width:700px){.globe-panel .globe-tag{right:170px}}

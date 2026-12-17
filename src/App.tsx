@@ -136,6 +136,7 @@ function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,valu
   const [rotation,setRotation]=useState(0)
   const [latitudeRotation,setLatitudeRotation]=useState(0)
   const [isRotating,setIsRotating]=useState(!zoomed)
+  const [speed,setSpeed]=useState(1)
   const [hovered,setHovered]=useState<CountryShape|null>(null)
   const dragging=useRef(false)
   const pointerInside=useRef(false)
@@ -191,14 +192,14 @@ function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,valu
     let last=0
     const animate=(time:number)=>{
       if(!dragging.current&&!pointerInside.current&&time-last>25){
-        setRotation(value=>(value+.2)%360)
+        setRotation(value=>(value+.2*speed)%360)
         last=time
       }
       frame=requestAnimationFrame(animate)
     }
     frame=requestAnimationFrame(animate)
     return()=>cancelAnimationFrame(frame)
-  },[isRotating])
+  },[isRotating,speed])
   const numericValues=[...values.values()].filter(Number.isFinite)
   const minimum=numericValues.length?Math.min(...numericValues):0
   const maximum=numericValues.length?Math.max(...numericValues):0
@@ -262,6 +263,7 @@ function Globe({mode,layer,onCountry,selectedCountry,zoomed=false,indicator,valu
       })}
     </svg>
     <div className="globe-controls"><button aria-label="Zoom out" onClick={()=>setZoom(value=>Math.max(zoomed?.2:.85,value-.25))}>−</button><button aria-label="Zoom in" onClick={()=>setZoom(value=>Math.min(4,value+.25))}>+</button><button aria-label={isRotating?'Pause globe rotation':'Resume globe rotation'} onClick={()=>setIsRotating(value=>!value)}>{isRotating?'Ⅱ':'▶'}</button></div>
+    {!zoomed&&<label className="globe-speed"><span>Rotation speed <strong>{speed}×</strong></span><input type="range" aria-label="Globe rotation speed" min={0} max={8} step={.5} value={speed} onChange={event=>{setSpeed(Number(event.target.value));setIsRotating(true)}}/></label>}
     <div className="globe-tag"><span className="tag-dot"/>{loadError?'Map data could not load':countries.length?(zoomed&&!selected?'This territory is too small to appear on the map':`${countries.length} countries & territories · drag to rotate · scroll to zoom`):'Loading country boundaries…'}</div>
     {mode==='indicator'&&indicatorDefinition&&<div className="map-legend" aria-label={`${indicatorDefinition.label} color scale for ${year}`}>
       <span>{indicatorDefinition.label} · {year}</span><div><small>{numericValues.length?show(minimum,indicator,3):'No data'}</small><i/><small>{numericValues.length?show(maximum,indicator,3):'Unavailable'}</small></div>

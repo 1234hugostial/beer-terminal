@@ -4,11 +4,12 @@ import { BREWER_NAMES } from './Library'
 import { Card, DASH, Header, Table, Tabs, axis, num, pct, signed, tone, tooltipStyle, useValuation, type Pair, type Valuation } from './valuationData'
 import { pairStats, versusMarket, type Rates } from './valuationMath'
 
-const TABS=['Chosen pair','All 36 pairs','Risk','How it works'] as const
+const TABS=['Pair','All 36 pairs','Risk','How it works'] as const
 
 export default function LongShortPage() {
   const {data,failed}=useValuation()
-  const [tab,setTab]=useState<typeof TABS[number]>('Chosen pair')
+  const [tab,setTab]=useState<typeof TABS[number]>('Pair')
+  const [selection,setSelection]=useState<{long:string; short:string}|null>(null)
   const [picked,setPicked]=useState<string|null>(null)
   if(!data)return <main className="report"><p>{failed?'The long/short data could not load.':'Loading long/short…'}</p></main>
   const get=(id:string)=>data.assumptions.find(a=>a.id===id)!.value
@@ -18,16 +19,59 @@ export default function LongShortPage() {
   const pairs=data.longShort.pairs
   const main=pairs.find(p=>p.long===chosen.long&&p.short===chosen.short)!
   const detail=pairs.find(p=>p.label===picked)
+  const {long,short}=selection??chosen
+  const stored=pairs.find(p=>p.long===long&&p.short===short)
+  const opposite=stored?undefined:pairs.find(p=>p.long===short&&p.short===long)!
+  // The file studies each couple once; the other direction uses the same inputs and formulas with the legs swapped.
+  const current:Pair=stored??{...opposite!,long,short,label:`${BREWER_NAMES[long]} / ${BREWER_NAMES[short]}`,
+    returnLong:opposite!.returnShort,returnShort:opposite!.returnLong,volLong:opposite!.volShort,volShort:opposite!.volLong,upsideLong:opposite!.upsideShort,upsideShort:opposite!.upsideLong}
   return <main className="report">
     <Header data={data} eyebrow="Pair trade · brewers" title="Long/Short"/>
     <Tabs value={tab} items={TABS} onChange={setTab}/>
-    {tab==='Chosen pair'&&<Chosen data={data} pair={main} rates={rates} market={market}/>}
+    {tab==='Pair'&&<>
+      <Picker data={data} long={long} short={short} onChange={setSelection}/>
+      {current===main?<Chosen data={data} pair={main} rates={rates} market={market}/>:<Other data={data} pair={current} reversed={!stored} rates={rates} market={market}/>}
+    </>}
     {tab==='All 36 pairs'&&<>
       {detail&&<PairDetail key={detail.label} pair={detail} rates={rates} market={market} onClose={()=>setPicked(null)}/>}
       <AllPairs pairs={pairs} funnel={data.longShort.funnel} picked={picked} onPick={label=>{setPicked(label);window.scrollTo({top:0,behavior:'smooth'})}}/></>}
     {tab==='Risk'&&<Risk data={data}/>}
     {tab==='How it works'&&<><Card title="The basics"><dl className="lib-dl">{data.longShort.theory.map(t=><div key={t.title}><dt>{t.title}</dt><dd>{t.text}</dd></div>)}</dl></Card><Funnel funnel={data.longShort.funnel}/></>}
   </main>
+}
+
+function Picker({data,long,short,onChange}:{data:Valuation; long:string; short:string; onChange:(v:{long:string; short:string})=>void}) {
+  const select=(label:string,value:string,set:(id:string)=>void)=><label className="map-select-label">{label}<select aria-label={label} value={value} onChange={e=>set(e.target.value)}>
+    {Object.keys(data.companies).map(id=><option key={id} value={id}>{BREWER_NAMES[id]}</option>)}
+    {data.withoutDcf.map(id=><option key={id} value={id} disabled>{BREWER_NAMES[id]} (no DCF)</option>)}</select></label>
+  return <Card title="Choose your pair" note="Picking the same company twice swaps the two legs. Brewers without a DCF cannot be paired.">
+    <div className="val-picker">
+      {select('Long (buy)',long,id=>onChange({long:id,short:id===short?long:short}))}
+      {select('Short (sell)',short,id=>onChange({short:id,long:id===long?short:long}))}
+      <button className="val-link" onClick={()=>onChange({long:short,short:long})}>Swap</button>
+      <button className="val-link" onClick={()=>onChange(data.longShort.chosen)}>Back to the recommended pair</button>
+    </div></Card>
+}
+
+// Any pair other than the recommended one: the selection tests of the funnel, then the live figures.
+function Other({data,pair:p,reversed,rates,market}:{data:Valuation; pair:Pair; reversed:boolean; rates:Rates; market:{ret:number; vol:number}}) {
+  const limit=(id:string)=>data.assumptions.find(a=>a.id===id)!.value
+  const tests:[string,boolean,string][]=[
+    ['Long is undervalued and short is overvalued',p.underOver,`${signed(p.upsideLong)} / ${signed(p.upsideShort)}`],
+    [`Sign holds in at least ${limit('minVariants')} of 12 DCF variants`,p.variantsAgreeing>=limit('minVariants'),`${p.variantsAgreeing} of 12`],
+    [`Correlation of at least ${limit('minCorrelation')}`,p.correlation>=limit('minCorrelation'),num(p.correlation,2)],
+    ['Positive Sharpe ratio',p.sharpe5050>0,num(p.sharpe5050,2)],
+  ]
+  return <>
+    <section className={`content-card lib-block ${reversed||!p.eligible?'val-weak':''}`}>
+      <div className="card-label">{reversed?'Against the model':p.eligible?'Eligible pair':'Not eligible'}</div>
+      {reversed?<p>This is the opposite of the direction the model studies: you buy the company with the lower upside and sell the one with the higher upside. The figures below only swap the two legs. The selection tests and the ten-year record are not available for this direction.</p>
+        :<><Table head={['Selection test','Result','Value']} rows={tests.map(([name,ok,value])=>[name,<span className={ok?'val-pos':'val-neg'}>{ok?'Passed':'Failed'}</span>,value])}/>
+          {!p.eligible&&tests.every(t=>t[1])&&<p>It passes these four tests but the two businesses are not comparable enough.</p>}
+          <p className="lib-note">Past ten years: {signed(p.pastAnnualReturn)} a year. This is not the recommended pair.</p></>}
+    </section>
+    <PairDetail key={p.label} pair={p} rates={rates} market={market}/>
+  </>
 }
 
 function Funnel({funnel}:{funnel:{step:string; pairs:number}[]}) {
