@@ -34,8 +34,8 @@ test('pair formulas reproduce the 50/50 figures',()=>{
 })
 
 test('funnel and company identifiers',()=>{
-  assert.deepEqual(data.longShort.funnel.map(f=>f.pairs),[36,20,18,14,6,0])
-  assert.equal(data.longShort.pairs.filter(p=>p.eligible).length,0)
+  assert.deepEqual(data.longShort.funnel.map(f=>f.pairs),[36,18,17,14,7,7])
+  assert.equal(data.longShort.pairs.filter(p=>p.eligible).length,7)
   for(const id of Object.keys(data.companies))assert.ok(companies.entities[id],id)
 })
 
@@ -65,7 +65,7 @@ test('headline reading finds the right brewers and stays silent otherwise',async
 const { study, retainedValue, scenarioPnl, outlook }=await import('../src/investMath.ts')
 const rule=id=>data.assumptions.find(a=>a.id===id).value
 const rates={cash:rule('cashRate'),borrowFee:rule('borrowFee'),financingSpread:rule('financingSpread')}
-const rules={...rates,upsideCap:rule('upsideCap'),years:rule('convergenceYears'),minCorrelation:rule('minCorrelation'),minVariants:rule('minVariants'),maxRevenueRatio:3}
+const rules={...rates,upsideCap:rule('upsideCap'),years:rule('convergenceYears'),minVariants:rule('minVariants'),maxRevenueRatio:3}
 const run=(weighting,scenario)=>{
   const list=Object.values(data.companies).map(c=>({id:c.id,price:c.valuation.price,costOfEquity:c.valuation.costOfEquity,volatility:c.valuation.volatility,comparable:c.valuation.final.comparable,revenueEur:c.valuation.final.revenueEur,
     values:c.valuation.final.scenarioValues[scenario],variantUpsides:c.valuation.final.variantUpsides[scenario]}))
@@ -73,13 +73,13 @@ const run=(weighting,scenario)=>{
   return study(list,(a,b)=>matrix[ids.indexOf(a)][ids.indexOf(b)],weighting,rules)
 }
 
-test('retained values come from the four families',()=>{
-  for(const [id,c] of Object.entries(data.companies))near(retainedValue(c.valuation.final.scenarioValues.moderate,'families')/c.valuation.final.value,1,1e-5,id)
+test('retained values are the average of the market and historical DCF',()=>{
+  for(const [id,c] of Object.entries(data.companies))near(retainedValue(c.valuation.final.scenarioValues.moderate,'dcf')/c.valuation.final.value,1,1e-5,id)
 })
 
 test('the choice test returns the stored recommended pair and respects the size rule',()=>{
-  const s=run('families','moderate'), top=s.admissible[0], {long,short}=data.longShort.chosen
-  assert.equal(`${top.long}/${top.short}`,`${long}/${short}`); assert.equal(s.strictRule,false)
+  const s=run('dcf','moderate'), top=s.admissible[0], {long,short}=data.longShort.chosen
+  assert.equal(`${top.long}/${top.short}`,`${long}/${short}`); assert.equal(s.strictRule,true)
   assert.ok(top.revenueRatio<=3)
   assert.ok(s.pairs.filter(p=>p.revenueRatio>3).every(p=>!p.strict))
   for(const p of data.longShort.pairs)near(s.pairs.find(q=>(q.long===p.long&&q.short===p.short))?.revenueRatio??p.revenueRatio,p.revenueRatio,p.revenueRatio*1e-3,p.label)

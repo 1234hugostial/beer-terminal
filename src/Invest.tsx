@@ -60,25 +60,25 @@ export function Simulator({data,pair,rates,market}:{data:Valuation; pair:Pair; r
 
 export function ChoiceTest({data,rates,onSimulate}:{data:Valuation; rates:Rates; onSimulate:(v:{long:string; short:string})=>void}) {
   const get=(id:string)=>data.assumptions.find(a=>a.id===id)!.value
-  const [weighting,setWeighting]=useState<Weighting>('families'), [scenario,setScenario]=useState<Scenario>('moderate')
+  const [weighting,setWeighting]=useState<Weighting>('dcf'), [scenario,setScenario]=useState<Scenario>('moderate')
   const companyList=(sc:Scenario)=>Object.values(data.companies).map(c=>({id:c.id,price:c.valuation.price,costOfEquity:c.valuation.costOfEquity,volatility:c.valuation.volatility,comparable:c.valuation.final.comparable,revenueEur:c.valuation.final.revenueEur,
     values:c.valuation.final.scenarioValues[sc],variantUpsides:c.valuation.final.variantUpsides[sc]}))
   const {ids,matrix}=data.statistics.correlation
-  const rules={...rates,upsideCap:get('upsideCap'),years:get('convergenceYears'),minCorrelation:get('minCorrelation'),minVariants:get('minVariants'),maxRevenueRatio:3}
+  const rules={...rates,upsideCap:get('upsideCap'),years:get('convergenceYears'),minVariants:get('minVariants'),maxRevenueRatio:3}
   const s=study(companyList(scenario),(a,b)=>matrix[ids.indexOf(a)][ids.indexOf(b)],weighting,rules)
   const top=s.admissible[0]
   const select=<T extends string>(label:string,value:T,items:Record<T,string>,set:(v:T)=>void)=><label className="map-select-label">{label}<select aria-label={label} value={value} onChange={e=>set(e.target.value as T)}>{(Object.keys(items) as T[]).map(k=><option key={k} value={k}>{items[k]}</option>)}</select></label>
   return <>
     <Card title="Change the assumptions, see if the choice holds" note="Pairs are rebuilt with the rules of the selection funnel. The retained setting is the one used everywhere else in the app.">
       <div className="val-picker">{select('Weight of the methods',weighting,WEIGHTINGS,setWeighting)}{select('Scenario for 2026 results',scenario,SCENARIOS,setScenario)}
-        <button className="val-link" onClick={()=>{setWeighting('families');setScenario('moderate')}}>Back to the retained setting</button></div>
+        <button className="val-link" onClick={()=>{setWeighting('dcf');setScenario('moderate')}}>Back to the retained setting</button></div>
       {top?<div className="val-result" aria-live="polite"><strong>Long {BREWER_NAMES[top.long]}, short {BREWER_NAMES[top.short]}</strong><span>Sharpe {num(top.sharpe,2)} · return {pct(top.expectedReturn)} · volatility {pct(top.volatility)} · correlation {num(top.correlation,2)}</span><button className="val-link" onClick={()=>onSimulate({long:top.long,short:top.short})}>Simulate this pair</button></div>
         :<p>No pair passes the rules under these assumptions.</p>}
-      {top&&!s.strictRule&&<p className="val-neg">No pair passes every test under these assumptions. This is the closest one: it fails only the correlation test.</p>}
+      {top&&!s.strictRule&&<p className="val-neg">No pair passes every test under these assumptions. This is the closest one: it fails only the test on the number of agreeing variants.</p>}
     </Card>
     <Card title="Upside by company under these assumptions">
       <Table head={['Company','Price','Value','Upside']} rows={[...s.rows].sort((a,b)=>b.upside-a.upside).map(c=>[data.companies[c.id].name,`${num(c.price,2)} ${data.companies[c.id].valuation.valuationCurrency}`,num(c.value,2),<span className={tone(c.upside)}>{signed(c.upside)}</span>])}/></Card>
-    <Card title="Does the choice hold? Every combination of weighting and scenario" note="Pair rebuilt live for each setting. 'Closest' means no pair passes every test and the pair shown fails only the correlation test.">
+    <Card title="Does the choice hold? Every combination of weighting and scenario" note="Pair rebuilt live for each setting. 'Closest' means no pair passes every test and the pair shown fails only the test on the number of agreeing variants.">
       <Table head={['Weighting','Scenario','Pair (long / short)','Sharpe','Correlation','Passes every test']} rows={(Object.keys(WEIGHTINGS) as Weighting[]).flatMap(w=>(Object.keys(SCENARIOS) as Scenario[]).map(sc=>{
         const r=study(companyList(sc),(a,b)=>matrix[ids.indexOf(a)][ids.indexOf(b)],w,rules), t=r.admissible[0]
         return [WEIGHTINGS[w],SCENARIOS[sc],t?`${BREWER_NAMES[t.long]} / ${BREWER_NAMES[t.short]}`:'none',t?num(t.sharpe,2):DASH,t?num(t.correlation,2):DASH,r.strictRule?'yes':'closest']}))}/></Card>

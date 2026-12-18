@@ -28,8 +28,9 @@ function Overview({data,onOpen}:{data:Valuation; onOpen:(id:string)=>void}) {
   const list=sorted(data)
   return <>
     <Card title="Retained value per share · sorted by upside" note={data.valueRule}>
-      <Table head={['Company','Price','Retained value','Upside',...data.families.map(f=>f.label),'Verdict']} rows={list.map(c=>{const v=c.valuation, f=v.final;return [
+      <Table head={['Company','Price','Retained value (average of 2 DCFs)','Upside','Market DCF vs price','Historical DCF vs price',...data.families.map(f=>f.label),'Verdict']} rows={list.map(c=>{const v=c.valuation, f=v.final;return [
         <button className="val-link" onClick={()=>onOpen(c.id)}>{c.name}</button>, money(c,v.price), money(c,f.value), <span className={tone(f.upside)}>{signed(f.upside)}</span>,
+        <span className={tone(f.dcfCompare.upsideMarket)}>{signed(f.dcfCompare.upsideMarket)}</span>, <span className={tone(f.dcfCompare.upsideHistorical)}>{signed(f.dcfCompare.upsideHistorical)}</span>,
         ...data.families.map(x=>num(f.families[x.id as keyof typeof f.families],2)), f.verdict]})}/>
       <p className="lib-note">No DCF: {data.withoutDcf.map(id=>BREWER_NAMES[id]).join(', ')}. No estimate is shown for them.</p>
     </Card>
@@ -72,7 +73,7 @@ function Market({data}:{data:Valuation}) {
 }
 
 const METHOD:[string,string][]=[
-  ['Retained value','Average of four families with equal weight: our DCF models, history and dividends, peer multiples, analysts. Values below 0.5x or above 1.5x the median of the 14 methods are brought back to that limit. The steps below describe the earlier DCF shown in the detail tabs.'],
+  ['Retained value','The average of two DCFs, both with perpetual growth. Market DCF (median of six variants): market volume by country, brand shares, price and mix, margins, investment and WACC by country, built for the nine brewers with the same rules and without using the share prices. Historical DCF: the trend of the last five years. The other 12 methods are references. The steps below describe the earlier DCF shown in the detail tabs.'],
   ['Market','Volume = population × per-capita consumption by region, with a yearly moderation drift and an alcohol-free segment. Four scenarios change the drift.'],
   ['Company','Revenue = volume × market share × price/mix. EBITDA = revenue × margin. AB InBev and Heineken are built region by region, the others segment by segment, plus head office.'],
   ['Free cash flow','EBITDA − tax on EBIT − capex − new leases − working capital and other cash items.'],
@@ -104,7 +105,7 @@ function CompanySheet({data,company:c,onBack}:{data:Valuation; company:Company; 
     <Header data={data} eyebrow={`${c.code} · ${f.verdict}`} title={c.name}/>
     <div className="metrics-grid val-metrics">{cards.map(([label,value,cls])=><div className="metric" key={label}><div className="metric-label">{label}</div><div className={`metric-value ${cls??''}`}>{value}</div></div>)}</div>
     <Tabs value={tab} items={SHEET} onChange={setTab}/>
-    {tab!=='All methods'&&<p className="lib-note">Detail of the earlier DCF (v13): value {money(c,v.value)}, upside {signed(v.upsideBase)}. It was built before the December update and feeds only part of the retained value.</p>}
+    {tab!=='All methods'&&<p className="lib-note">Detail of the earlier DCF (v13): value {money(c,v.value)}, upside {signed(v.upsideBase)}. It was built before the December update and is not the retained value.</p>}
     {tab==='All methods'&&<Methods data={data} c={c}/>}
     {tab==='Forecast'&&<Forecast c={c}/>}
     {tab==='DCF'&&<DcfTab c={c}/>}
@@ -118,9 +119,14 @@ function CompanySheet({data,company:c,onBack}:{data:Valuation; company:Company; 
 function Methods({data,c}:{data:Valuation; c:Company}) {
   const v=c.valuation, f=v.final
   const rows=f.methods.map((m,i)=>[m.label,data.families.find(x=>x.id===m.family)!.label,num(m.value,2),<span className={tone(m.value/v.price-1)}>{signed(m.value/v.price-1)}</span>,
-    num(f.scenarioValues.none[i],2),num(f.scenarioValues.severe[i],2),m.capped?'yes':'no'])
-  return <Card title={`Fourteen methods · value per share (${v.valuationCurrency})`} note={data.valueRule}>
-    <Table head={['Method','Family','Value (retained scenario)','Upside','Without scenario','Severe scenario','Limited']} rows={rows}/></Card>
+    num(f.scenarioValues.none[i],2),num(f.scenarioValues.severe[i],2),i===2||i===4?'retained (averaged)':'reference'])
+  const d=f.dcfCompare, line=(label:string,val:number,up:number)=>[label,num(val,2),<span className={tone(up)}>{signed(up)}</span>]
+  return <>
+    <Card title={`Our two DCFs against the share price · ${v.valuationCurrency}`} note="Retained value = average of the two DCFs, after the moderate scenario. A positive upside means undervalued, a negative one overvalued. When the two DCFs disagree, the average hides it.">
+      <Table head={['','Value per share','Against the price']} rows={[['Share price (16 Dec 2026)',num(d.price,2),'–'],line('Market DCF (bottom-up)',d.market,d.upsideMarket),line('Historical DCF (last five years)',d.historical,d.upsideHistorical),line('Retained value (average)',d.average,d.upsideAverage)]}/></Card>
+  <Card title={`Fourteen methods · value per share (${v.valuationCurrency})`} note={data.valueRule}>
+    <Table head={['Method','Family','Value (retained scenario)','Upside','Without scenario','Severe scenario','Role']} rows={rows}/></Card>
+  </>
 }
 
 const compact=(v:number)=>Intl.NumberFormat('en',{notation:'compact'}).format(v)

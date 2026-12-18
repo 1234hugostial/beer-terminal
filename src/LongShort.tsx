@@ -75,7 +75,6 @@ function Other({data,pair:p,reversed,rates,market}:{data:Valuation; pair:Pair; r
   const tests:[string,boolean,string][]=[
     ['Long is undervalued and short is overvalued',p.underOver,`${signed(p.upsideLong)} / ${signed(p.upsideShort)}`],
     [`Sign holds in at least ${limit('minVariants')} of 12 DCF variants`,p.variantsAgreeing>=limit('minVariants'),`${p.variantsAgreeing} of 12`],
-    [`Correlation of at least ${limit('minCorrelation')}`,p.correlation>=limit('minCorrelation'),num(p.correlation,2)],
     ['Positive Sharpe ratio',p.sharpe5050>0,num(p.sharpe5050,2)],
   ]
   return <>
@@ -83,7 +82,7 @@ function Other({data,pair:p,reversed,rates,market}:{data:Valuation; pair:Pair; r
       <div className="card-label">{reversed?'Against the model':p.eligible?'Eligible pair':'Not eligible'}</div>
       {reversed?<p>This is the opposite of the direction the model studies: you buy the company with the lower upside and sell the one with the higher upside. The figures below only swap the two legs. The selection tests and the ten-year record are not available for this direction.</p>
         :<><Table head={['Selection test','Result','Value']} rows={tests.map(([name,ok,value])=>[name,<span className={ok?'val-pos':'val-neg'}>{ok?'Passed':'Failed'}</span>,value])}/>
-          {!p.eligible&&tests.every(t=>t[1])&&<p>It passes these four tests but the two businesses are not comparable enough.</p>}
+          {!p.eligible&&tests.every(t=>t[1])&&<p>It passes these three tests but the two businesses are not comparable enough.</p>}
           <p className="lib-note">Past ten years: {signed(p.pastAnnualReturn)} a year. This is not the recommended pair.</p></>}
     </section>
     <PairDetail key={p.label} pair={p} rates={rates} market={market}/>

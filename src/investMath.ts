@@ -1,12 +1,12 @@
 // Pure calculations for the investment simulator and the choice test. No React, so tests can import this file.
 import { pairStats, type PairInput, type Rates } from './valuationMath.ts'
 
-export const WEIGHTINGS={families:'Four families, equal weight (retained)',equal:'All 14 methods, equal weight',analysts50:'Analysts at 50%',analystsOnly:'Analysts only'} as const
+export const WEIGHTINGS={dcf:'Average of market DCF and historical DCF (retained)',families:'Four families, equal weight (previous rule)',equal:'All 14 methods, equal weight',analysts50:'Analysts at 50%',analystsOnly:'Analysts only'} as const
 export const SCENARIOS={moderate:'Moderate (retained)',none:'No scenario (before 2026 results)',severe:'Severe (China +2 pts, gap persists)'} as const
 export type Weighting=keyof typeof WEIGHTINGS
 export type Scenario=keyof typeof SCENARIOS
 
-// Order of the 14 methods: 0-3 our DCFs, 4-5 historical DCF, 6 consensus DCF, 7-11 peer multiples, 12 dividends, 13 analyst target.
+// Order of the 14 methods: 0-1 team DCF, 2-3 market DCF, 4-5 historical DCF (2 and 4 = retained, averaged), 6 consensus DCF, 7-11 peer multiples, 12 dividends, 13 analyst target. Before: 0-3 our DCFs, 4-5 historical DCF, 6 consensus DCF, 7-11 peer multiples, 12 dividends, 13 analyst target.
 const ANALYSTS=[6,13]
 const median=(v:number[])=>{const s=[...v].sort((a,b)=>a-b), m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2}
 const average=(v:number[])=>v.reduce((a,b)=>a+b,0)/v.length
@@ -15,6 +15,7 @@ export function retainedValue(values:number[],weighting:Weighting) {
   const med=median(values)
   const capped=values.map(v=>Math.min(Math.max(v,.5*med),1.5*med))
   const of=(ix:number[])=>average(ix.map(i=>capped[i]))
+  if(weighting==='dcf')return (values[2]+values[4])/2
   if(weighting==='equal')return average(capped)
   if(weighting==='analystsOnly')return of(ANALYSTS)
   if(weighting==='analysts50')return (of(ANALYSTS)+of([0,1,2,3,4,5,7,8,9,10,11,12]))/2
@@ -22,7 +23,7 @@ export function retainedValue(values:number[],weighting:Weighting) {
 }
 
 export type StudyCompany={id:string; price:number; costOfEquity:number; volatility:number; comparable:boolean; revenueEur:number; values:number[]; variantUpsides:number[]}
-export type StudyRules={cash:number; borrowFee:number; financingSpread:number; upsideCap:number; years:number; minCorrelation:number; minVariants:number; maxRevenueRatio:number}
+export type StudyRules={cash:number; borrowFee:number; financingSpread:number; upsideCap:number; years:number; minVariants:number; maxRevenueRatio:number}
 export type StudyPair=PairInput&{long:string; short:string; upsideLong:number; upsideShort:number; variantsAgreeing:number; comparable:boolean; underOver:boolean; revenueRatio:number; strict:boolean; sharpe:number; expectedReturn:number; volatility:number}
 
 // Rebuilds every upside and pair for one weighting and one scenario, with the same rules as the workbook.
@@ -40,13 +41,13 @@ export function study(companies:StudyCompany[],correlation:(a:string,b:string)=>
     const agreeing=long.variantUpsides.filter((v,k)=>v>short.variantUpsides[k]).length
     const comparable=long.comparable&&short.comparable, underOver=long.upside>0&&short.upside<0
     const revenueRatio=Math.max(long.revenueEur,short.revenueEur)/Math.min(long.revenueEur,short.revenueEur)
-    const basic=input.correlation>=rules.minCorrelation&&s.expectedReturn>rules.cash&&comparable&&revenueRatio<=rules.maxRevenueRatio
+    const basic=s.expectedReturn>rules.cash&&comparable&&revenueRatio<=rules.maxRevenueRatio
     pairs.push({...input,long:long.id,short:short.id,upsideLong:long.upside,upsideShort:short.upside,variantsAgreeing:agreeing,comparable,underOver,revenueRatio,
       strict:basic&&underOver&&agreeing>=rules.minVariants,sharpe:s.sharpe,expectedReturn:s.expectedReturn,volatility:s.volatility})
   }))
   const strict=pairs.filter(p=>p.strict)
-  // Without a strict pair, the closest ones fail only the correlation test: the highest correlation comes first.
-  const near=pairs.filter(p=>!p.strict&&p.underOver&&p.variantsAgreeing>=rules.minVariants&&p.expectedReturn>rules.cash&&p.comparable&&p.revenueRatio<=rules.maxRevenueRatio).sort((a,b)=>b.correlation-a.correlation)
+  // Without a strict pair, the closest ones fail only the test on the number of agreeing variants: the best Sharpe comes first.
+  const near=pairs.filter(p=>!p.strict&&p.underOver&&p.expectedReturn>rules.cash&&p.comparable&&p.revenueRatio<=rules.maxRevenueRatio).sort((a,b)=>b.sharpe-a.sharpe)
   const admissible=strict.length?strict.sort((a,b)=>b.sharpe-a.sharpe):near
   return {rows,pairs,admissible,strictRule:strict.length>0}
 }

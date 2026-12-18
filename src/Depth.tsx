@@ -9,11 +9,11 @@ const mark=(ok:boolean)=><span className={ok?'val-pos':'val-neg'}>{ok?'Pass':'Fa
 // Every pair against every selection rule, so one can see which rule keeps a pair out.
 export function Candidates({data,pairs,rates,picked,onPick}:{data:Valuation; pairs:Pair[]; rates:Rates; picked:string; onPick:(p:Pair)=>void}) {
   const get=(id:string)=>data.assumptions.find(a=>a.id===id)!.value
-  const minCorr=get('minCorrelation'), minVar=get('minVariants')
+  const minVar=get('minVariants')
   const rows=[...pairs].filter(p=>p.underOver).sort((a,b)=>b.sharpe5050-a.sharpe5050)
-  return <Card title="Candidates · pairs with an undervalued long and an overvalued short" note={`Sorted by Sharpe at 50/50. A pair is eligible only if every test passes. Several pairs have a good Sharpe but fail one test: the Sharpe alone is not the criterion. Size test: the larger group has at most 3 times the revenue of the smaller one.`}>
-    <Table head={['Pair (long / short)','Sharpe','Return','Variants ≥ '+minVar+'/12',`Correlation ≥ ${minCorr}`,'Revenue ratio ≤ 3','Return above cash','Comparable','Eligible','Best long share']}
-      rows={rows.map(p=>[<button className="val-link" onClick={()=>onPick(p)}>{p.label}</button>,<b>{num(p.sharpe5050,2)}</b>,pct(p.return5050),<>{mark(p.variantsAgreeing>=minVar)} {p.variantsAgreeing}</>,<>{mark(p.correlation>=minCorr)} {num(p.correlation,2)}</>,
+  return <Card title="Candidates · pairs with an undervalued long and an overvalued short" note={`Sorted by Sharpe at 50/50. A pair is eligible only if every test passes. Correlation is shown but is not a test: it only sets the volatility of the pair. Several pairs have a good Sharpe but fail one test: the Sharpe alone is not the criterion. Size test: the larger group has at most 3 times the revenue of the smaller one.`}>
+    <Table head={['Pair (long / short)','Sharpe','Return','Variants ≥ '+minVar+'/12','Correlation (risk only)','Revenue ratio ≤ 3','Return above cash','Comparable','Eligible','Best long share']}
+      rows={rows.map(p=>[<button className="val-link" onClick={()=>onPick(p)}>{p.label}</button>,<b>{num(p.sharpe5050,2)}</b>,pct(p.return5050),<>{mark(p.variantsAgreeing>=minVar)} {p.variantsAgreeing}</>,num(p.correlation,2),
         <>{mark(p.revenueRatio<=3)} {num(p.revenueRatio,1)}x</>,mark(p.return5050>rates.cash),mark(p.comparable),<b className={p.eligible?'val-pos':'val-neg'}>{p.eligible?'Yes':'No'}</b>,pct(p.bestLongWeight,0)])}/>
     <p className="lib-note">Selected: {picked}. Click a pair to study it below.</p>
   </Card>
@@ -45,7 +45,7 @@ export function Depth({data,pair,rates,market}:{data:Valuation; pair:Pair; rates
   const worst=[...pairMonth].sort((a,b)=>a.value-b.value).slice(0,6)
   const lossMonths=pairMonth.filter(m=>m.value<0).length
   const realisedVol=sd(pairMonth.map(m=>m.value))*Math.sqrt(12)
-  const minCorr=data.assumptions.find(a=>a.id==='minCorrelation')!.value
+  const minCorr=.3
   const below=roll.filter(r=>r.correlation<minCorr).length
   return <>
     <Card title={`Where is the best ratio? · ${pair.label}`} note={`The Sharpe ratio peaks at ${pct(best,0)} long within the 30 to 80% range studied. A smaller short leg hedges less of the market risk of the long.`}>
@@ -60,7 +60,7 @@ export function Depth({data,pair,rates,market}:{data:Valuation; pair:Pair; rates
         <Scatter name="STOXX Europe 600" data={[{vol:market.vol*100,ret:market.ret*100}]} fill="#c77f72" shape="diamond" isAnimationActive={false}/></ScatterChart></ResponsiveContainer></div>
       <p className="lib-note"><span style={{color:'#8fa9c9'}}>●</span> 50/50 · <span style={{color:'#dfa654'}}>●</span> best Sharpe · <span style={{color:'#c77f72'}}>◆</span> market. Above 1x, financing costs reduce the return.</p>
     </Card>
-    <Card title="Does the hedge hold over time? Rolling 36-month correlation" note={`Below ${minCorr} the short leg no longer protects the long leg. This pair was below that line in ${below} of ${roll.length} rolling windows (${pct(roll.length?below/roll.length:0,0)}).`}>
+    <Card title="Does the hedge hold over time? Rolling 36-month correlation" note={`Correlation is not a selection test, but below ${minCorr} the short leg protects the long leg much less. This pair was below that line in ${below} of ${roll.length} rolling windows (${pct(roll.length?below/roll.length:0,0)}).`}>
       <div className="chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={roll} margin={{left:-14}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="month" {...axis} minTickGap={40}/><YAxis {...axis} domain={[-.2,1]}/><Tooltip contentStyle={tooltipStyle} formatter={v=>Number(v).toFixed(2)}/><ReferenceLine y={minCorr} stroke="var(--negative)" strokeDasharray="4 4"/>
         <Line dataKey="correlation" name="Correlation" stroke="#73a88b" dot={false} strokeWidth={2} isAnimationActive={false}/></LineChart></ResponsiveContainer></div>
     </Card>
