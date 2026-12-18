@@ -21,9 +21,9 @@ export function retainedValue(values:number[],weighting:Weighting) {
   return (of([0,1,2,3])+of([4,5,12])+of([7,8,9,10,11])+of(ANALYSTS))/4
 }
 
-export type StudyCompany={id:string; price:number; costOfEquity:number; volatility:number; comparable:boolean; values:number[]; variantUpsides:number[]}
-export type StudyRules={cash:number; borrowFee:number; financingSpread:number; upsideCap:number; years:number; minCorrelation:number; minVariants:number}
-export type StudyPair=PairInput&{long:string; short:string; upsideLong:number; upsideShort:number; variantsAgreeing:number; comparable:boolean; underOver:boolean; strict:boolean; sharpe:number; expectedReturn:number; volatility:number}
+export type StudyCompany={id:string; price:number; costOfEquity:number; volatility:number; comparable:boolean; revenueEur:number; values:number[]; variantUpsides:number[]}
+export type StudyRules={cash:number; borrowFee:number; financingSpread:number; upsideCap:number; years:number; minCorrelation:number; minVariants:number; maxRevenueRatio:number}
+export type StudyPair=PairInput&{long:string; short:string; upsideLong:number; upsideShort:number; variantsAgreeing:number; comparable:boolean; underOver:boolean; revenueRatio:number; strict:boolean; sharpe:number; expectedReturn:number; volatility:number}
 
 // Rebuilds every upside and pair for one weighting and one scenario, with the same rules as the workbook.
 export function study(companies:StudyCompany[],correlation:(a:string,b:string)=>number,weighting:Weighting,rules:StudyRules) {
@@ -39,13 +39,15 @@ export function study(companies:StudyCompany[],correlation:(a:string,b:string)=>
     const s=pairStats(input,.5,1,rules)
     const agreeing=long.variantUpsides.filter((v,k)=>v>short.variantUpsides[k]).length
     const comparable=long.comparable&&short.comparable, underOver=long.upside>0&&short.upside<0
-    const basic=input.correlation>=rules.minCorrelation&&s.expectedReturn>rules.cash&&comparable
-    pairs.push({...input,long:long.id,short:short.id,upsideLong:long.upside,upsideShort:short.upside,variantsAgreeing:agreeing,comparable,underOver,
+    const revenueRatio=Math.max(long.revenueEur,short.revenueEur)/Math.min(long.revenueEur,short.revenueEur)
+    const basic=input.correlation>=rules.minCorrelation&&s.expectedReturn>rules.cash&&comparable&&revenueRatio<=rules.maxRevenueRatio
+    pairs.push({...input,long:long.id,short:short.id,upsideLong:long.upside,upsideShort:short.upside,variantsAgreeing:agreeing,comparable,underOver,revenueRatio,
       strict:basic&&underOver&&agreeing>=rules.minVariants,sharpe:s.sharpe,expectedReturn:s.expectedReturn,volatility:s.volatility})
   }))
   const strict=pairs.filter(p=>p.strict)
-  // Without a strict pair, fall back to long the higher upside and short the lower one.
-  const admissible=(strict.length?strict:pairs.filter(p=>p.upsideLong>p.upsideShort&&p.correlation>=rules.minCorrelation&&p.expectedReturn>rules.cash&&p.comparable)).sort((a,b)=>b.sharpe-a.sharpe)
+  // Without a strict pair, the closest ones fail only the correlation test: the highest correlation comes first.
+  const near=pairs.filter(p=>!p.strict&&p.underOver&&p.variantsAgreeing>=rules.minVariants&&p.expectedReturn>rules.cash&&p.comparable&&p.revenueRatio<=rules.maxRevenueRatio).sort((a,b)=>b.correlation-a.correlation)
+  const admissible=strict.length?strict.sort((a,b)=>b.sharpe-a.sharpe):near
   return {rows,pairs,admissible,strictRule:strict.length>0}
 }
 
@@ -78,8 +80,7 @@ export function scenarioPnl(p:Position,moveLong:number,moveShort:number,r:Rates)
 
 export const marginCallRise=(p:Position,maintenance:number)=>p.longShare<1?(1-maintenance*p.size)/(p.size*(1-p.longShare)*(1+maintenance)):null
 
-// Long at most 3 times the short.
-export const MAX_LONG_SHARE=.75
+export const MAX_LONG_SHARE=.8
 
 export function bestLongShare(pair:PairInput,r:Rates) {
   let best=.3

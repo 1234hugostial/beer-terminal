@@ -2,7 +2,7 @@ import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Sca
 import { BREWER_NAMES } from './Library'
 import { Card, Table, axis, num, pct, signed, tone, tooltipStyle, type Pair, type Valuation } from './valuationData'
 import { pairStats, type Rates } from './valuationMath'
-import { MAX_LONG_SHARE, bestLongShare } from './investMath'
+import { bestLongShare } from './investMath'
 
 const mark=(ok:boolean)=><span className={ok?'val-pos':'val-neg'}>{ok?'Pass':'Fail'}</span>
 
@@ -11,10 +11,10 @@ export function Candidates({data,pairs,rates,picked,onPick}:{data:Valuation; pai
   const get=(id:string)=>data.assumptions.find(a=>a.id===id)!.value
   const minCorr=get('minCorrelation'), minVar=get('minVariants')
   const rows=[...pairs].filter(p=>p.underOver).sort((a,b)=>b.sharpe5050-a.sharpe5050)
-  return <Card title="Candidates · pairs with an undervalued long and an overvalued short" note={`Sorted by Sharpe at 50/50. A pair is eligible only if every test passes. Several pairs have a good Sharpe but fail one test: the Sharpe alone is not the criterion. Ratio limit: long at most 3x the short.`}>
-    <Table head={['Pair (long / short)','Sharpe','Return','Variants ≥ '+minVar+'/12',`Correlation ≥ ${minCorr}`,'Return above cash','Comparable','Eligible','Best long share']}
+  return <Card title="Candidates · pairs with an undervalued long and an overvalued short" note={`Sorted by Sharpe at 50/50. A pair is eligible only if every test passes. Several pairs have a good Sharpe but fail one test: the Sharpe alone is not the criterion. Size test: the larger group has at most 3 times the revenue of the smaller one.`}>
+    <Table head={['Pair (long / short)','Sharpe','Return','Variants ≥ '+minVar+'/12',`Correlation ≥ ${minCorr}`,'Revenue ratio ≤ 3','Return above cash','Comparable','Eligible','Best long share']}
       rows={rows.map(p=>[<button className="val-link" onClick={()=>onPick(p)}>{p.label}</button>,<b>{num(p.sharpe5050,2)}</b>,pct(p.return5050),<>{mark(p.variantsAgreeing>=minVar)} {p.variantsAgreeing}</>,<>{mark(p.correlation>=minCorr)} {num(p.correlation,2)}</>,
-        mark(p.return5050>rates.cash),mark(p.comparable),<b className={p.eligible?'val-pos':'val-neg'}>{p.eligible?'Yes':'No'}</b>,<span title={p.bestLongWeight>=MAX_LONG_SHARE?'Held back by the 3 to 1 limit':''}>{pct(Math.min(p.bestLongWeight,MAX_LONG_SHARE),0)}{p.bestLongWeight>=MAX_LONG_SHARE?' (limit)':''}</span>])}/>
+        <>{mark(p.revenueRatio<=3)} {num(p.revenueRatio,1)}x</>,mark(p.return5050>rates.cash),mark(p.comparable),<b className={p.eligible?'val-pos':'val-neg'}>{p.eligible?'Yes':'No'}</b>,pct(p.bestLongWeight,0)])}/>
     <p className="lib-note">Selected: {picked}. Click a pair to study it below.</p>
   </Card>
 }
@@ -48,9 +48,9 @@ export function Depth({data,pair,rates,market}:{data:Valuation; pair:Pair; rates
   const minCorr=data.assumptions.find(a=>a.id==='minCorrelation')!.value
   const below=roll.filter(r=>r.correlation<minCorr).length
   return <>
-    <Card title={`Where is the best ratio? · ${pair.label}`} note={`The Sharpe ratio peaks at ${pct(best,0)} long within the limit of 3 to 1 (75% long). Beyond that the short leg is too small to hedge the long. Dashed line: the limit.`}>
+    <Card title={`Where is the best ratio? · ${pair.label}`} note={`The Sharpe ratio peaks at ${pct(best,0)} long within the 30 to 80% range studied. A smaller short leg hedges less of the market risk of the long.`}>
       <div className="chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={sharpeCurve} margin={{left:-8,right:12}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="long" {...axis} tickFormatter={v=>`${v}%`}/><YAxis {...axis} domain={['auto','auto']}/>
-        <Tooltip contentStyle={tooltipStyle} labelFormatter={v=>`${v}% long`} formatter={v=>Number(v).toFixed(2)}/><ReferenceLine x={Math.round(best*100)} stroke="var(--amber)"/><ReferenceLine x={75} stroke="var(--negative)" strokeDasharray="4 4"/>
+        <Tooltip contentStyle={tooltipStyle} labelFormatter={v=>`${v}% long`} formatter={v=>Number(v).toFixed(2)}/><ReferenceLine x={Math.round(best*100)} stroke="var(--amber)"/>
         <Line dataKey="sharpe" name="Sharpe" stroke="#dfa654" dot={false} strokeWidth={2} isAnimationActive={false}/></LineChart></ResponsiveContainer></div>
     </Card>
     <Card title="Return against risk as the position grows" note="Each dot is a total size from 0.25x to 3x capital (long plus short). The market dot is the benchmark. A pair line above and to the left of the market is more efficient.">
@@ -73,7 +73,7 @@ export function Depth({data,pair,rates,market}:{data:Valuation; pair:Pair; rates
     </Card>
     <Card title="How the position would be run" note="Rules written before the trade, so they are not decided in a panic.">
       <dl className="lib-dl">{[
-        ['Entry','Open both legs the same day at the chosen ratio. Long at most 3 times the short, because beyond that the short leg no longer offsets the market risk of the long.'],
+        ['Entry','Open both legs the same day at the chosen ratio. Check first that the two groups are of comparable size: revenue ratio of 3 or less.'],
         ['Rebalance','Every quarter, bring the ratio back to its target. A winning short grows and silently raises the risk.'],
         ['Update the values','When a company reports, re-run its methods. Close the pair if the long is no longer undervalued or the short no longer overvalued.'],
         ['Hedge check','Every quarter, check the rolling correlation. Under the minimum, cut the position by half.'],

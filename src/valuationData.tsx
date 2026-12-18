@@ -3,7 +3,7 @@ import type { Dcf, PairInput } from './valuationMath'
 
 export type Status='F'|'E'|'O'
 export type RiskStats = { name:string; meanAnnualReturn:number; compoundAnnualReturn:number; volatility:number; maxDrawdown:number; returnOverDrawdown:number; returnOverVolatility:number; betaVsMarket:number }
-export type Final = { value:number; upside:number; verdict:string; comparable:boolean; families:Record<'dcf'|'history'|'multiples'|'analysts',number>
+export type Final = { value:number; upside:number; verdict:string; comparable:boolean; revenueEur:number; families:Record<'dcf'|'history'|'multiples'|'analysts',number>
   methods:{label:string; family:string; value:number; capped:boolean}[]; scenarioValues:Record<'moderate'|'none'|'severe',number[]>; variantUpsides:Record<'moderate'|'none'|'severe',number[]> }
 export type Company = {
   id:string; code:string; name:string
@@ -17,7 +17,7 @@ export type Company = {
   dcf:Dcf
 }
 export type Pair = PairInput & { long:string; short:string; label:string; underOver:boolean; eligible:boolean; upsideLong:number; upsideShort:number; variantsAgreeing:number
-  return5050:number; vol5050:number; sharpe5050:number; bestLongWeight:number; pastAnnualReturn:number; netBeta5050:number; betaNeutralLongWeight:number; probabilityBeatCash:number; comparable:boolean }
+  return5050:number; vol5050:number; sharpe5050:number; bestLongWeight:number; pastAnnualReturn:number; netBeta5050:number; betaNeutralLongWeight:number; probabilityBeatCash:number; comparable:boolean; revenueRatio:number; nearMiss?:boolean }
 type Leveraged = {scenario:string; size:number|null; long:number|null; short:number|null; expectedReturn:number|null; volatility:number|null; marketReturn:number; marketVolatility:number}
 export type Valuation = {
   meta:{dataAsOf:string; priceDate:string; dcfBalanceSheetDate:string; dcfValuationDate:string; statusCodes:Record<Status,string>; disclaimer:string}
@@ -47,7 +47,6 @@ export type Valuation = {
       backtest:{months:string[]; series:Record<string,number[]>}
       marketComparison:{leveraged:Leveraged[]}
       portfolios:{name:string; longShare:number; size:number; expectedReturn:number; volatility:number; sharpe:number}[] }
-    robustness:{case:string; pair:string|null; sharpe:number|null; strict:boolean; upsideMolson:number; upsideAbi:number}[]
   }
   sources:{topic:string; source:string; limit:string}[]
 }
