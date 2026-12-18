@@ -4,7 +4,7 @@ import type { Dcf, PairInput } from './valuationMath'
 export type Status='F'|'E'|'O'
 export type RiskStats = { name:string; meanAnnualReturn:number; compoundAnnualReturn:number; volatility:number; maxDrawdown:number; returnOverDrawdown:number; returnOverVolatility:number; betaVsMarket:number }
 export type Final = { value:number; upside:number; verdict:string; comparable:boolean; revenueEur:number; families:Record<'dcf'|'history'|'multiples'|'analysts',number>
-  methods:{label:string; family:string; value:number; capped:boolean}[]; scenarioValues:Record<'moderate'|'none'|'severe',number[]>; variantUpsides:Record<'moderate'|'none'|'severe',number[]>; dcfCompare:{price:number; market:number; historical:number; average:number; upsideMarket:number; upsideHistorical:number; upsideAverage:number} }
+  methods:{label:string; family:string; value:number; capped:boolean}[]; scenarioValues:Record<'moderate'|'none'|'severe',number[]>; variantUpsides:Record<'moderate'|'none'|'severe',number[]>; dcfCompare:{team:number; upsideTeam:number; analystTarget:number; upsideTarget:number; consensus:number; upsideConsensus:number; price:number; market:number; historical:number; average:number; upsideMarket:number; upsideHistorical:number; upsideAverage:number} }
 export type Company = {
   id:string; code:string; name:string
   valuation:{ valuationCurrency:string; price:number; value:number; upsideBase:number; upsideMedian:number; upsideMin:number; upsideMax:number

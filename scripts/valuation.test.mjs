@@ -34,8 +34,8 @@ test('pair formulas reproduce the 50/50 figures',()=>{
 })
 
 test('funnel and company identifiers',()=>{
-  assert.deepEqual(data.longShort.funnel.map(f=>f.pairs),[36,20,15,10,4,4])
-  assert.equal(data.longShort.pairs.filter(p=>p.eligible).length,4)
+  assert.deepEqual(data.longShort.funnel.map(f=>f.pairs),[36,20,14,9,5,5])
+  assert.equal(data.longShort.pairs.filter(p=>p.eligible).length,5)
   for(const id of Object.keys(data.companies))assert.ok(companies.entities[id],id)
 })
 
@@ -73,7 +73,7 @@ const run=(weighting,scenario)=>{
   return study(list,(a,b)=>matrix[ids.indexOf(a)][ids.indexOf(b)],weighting,rules)
 }
 
-test('retained values come from the market DCF alone',()=>{
+test('retained values come from the team DCF alone',()=>{
   for(const [id,c] of Object.entries(data.companies))near(retainedValue(c.valuation.final.scenarioValues.moderate,'dcf')/c.valuation.final.value,1,1e-5,id)
 })
 

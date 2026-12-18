@@ -1,12 +1,12 @@
 // Pure calculations for the investment simulator and the choice test. No React, so tests can import this file.
 import { pairStats, type PairInput, type Rates } from './valuationMath.ts'
 
-export const WEIGHTINGS={dcf:'Market DCF only (retained)',families:'Four families, equal weight (previous rule)',equal:'All 14 methods, equal weight',analysts50:'Analysts at 50%',analystsOnly:'Analysts only'} as const
+export const WEIGHTINGS={dcf:'Team DCF only (retained)',families:'Four families, equal weight (previous rule)',equal:'All 14 methods, equal weight',analysts50:'Analysts at 50%',analystsOnly:'Analysts only'} as const
 export const SCENARIOS={moderate:'Moderate (retained)',none:'No scenario (before 2026 results)',severe:'Severe (China +2 pts, gap persists)'} as const
 export type Weighting=keyof typeof WEIGHTINGS
 export type Scenario=keyof typeof SCENARIOS
 
-// Order of the 14 methods: 0-1 team DCF, 2-3 market DCF (2 = retained), 4-5 historical DCF (reference), 6 consensus DCF, 7-11 peer multiples, 12 dividends, 13 analyst target. Before: 0-3 our DCFs, 4-5 historical DCF, 6 consensus DCF, 7-11 peer multiples, 12 dividends, 13 analyst target.
+// Order of the 14 methods: 0-1 team DCF (0 = retained), 2-3 market DCF (reference), 4-5 historical DCF (reference), 6 consensus DCF, 7-11 peer multiples, 12 dividends, 13 analyst target. Before: 0-3 our DCFs, 4-5 historical DCF, 6 consensus DCF, 7-11 peer multiples, 12 dividends, 13 analyst target.
 const ANALYSTS=[6,13]
 const median=(v:number[])=>{const s=[...v].sort((a,b)=>a-b), m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2}
 const average=(v:number[])=>v.reduce((a,b)=>a+b,0)/v.length
@@ -15,7 +15,7 @@ export function retainedValue(values:number[],weighting:Weighting) {
   const med=median(values)
   const capped=values.map(v=>Math.min(Math.max(v,.5*med),1.5*med))
   const of=(ix:number[])=>average(ix.map(i=>capped[i]))
-  if(weighting==='dcf')return values[2]
+  if(weighting==='dcf')return values[0]
   if(weighting==='equal')return average(capped)
   if(weighting==='analystsOnly')return of(ANALYSTS)
   if(weighting==='analysts50')return (of(ANALYSTS)+of([0,1,2,3,4,5,7,8,9,10,11,12]))/2
