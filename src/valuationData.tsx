@@ -26,6 +26,9 @@ export type Valuation = {
   families:{id:string; label:string; methods:number[]}[]
   valueRule:string
   sensitivity:{ base:{up:Record<string,number>; pair:[string,string,number][]}; tornado:{label:string; up:Record<string,number>; pair:[string,string,number][]}[]; favorable:{label:string; up:Record<string,number>}; unfavorable:{label:string; up:Record<string,number>}; reverse:Record<string,{base:number; dm:number|null; dp:number|null; bu:number|null}>; bu0:number }
+  teamDcf:{variantLabels:string[]; companies:Record<string,{inflation:number; volumeTrend:number; terminalGrowth:number; waccBefore:number; riskSupplement:number; ebitda2025Model:number; ebitda2025Yahoo:number; ebitdaFactor:number; gordonPerShare:number; exitPerShare:number; scenarioFactor:number; scenarioNetDebtPerShare:number; gordonAfterScenario:number; exitAfterScenario:number; variantsPerShare:number[]; evOverEquity:number}>}
+  marketSensitivity:{scenarios:{name:string; upside:Record<string,number>}[]}
+  zoneShares:Record<string,{shares:Record<string,number>; unplaced:number; estimated:number}>
   withoutDcf:string[]
   market:{
     drivers:{region:string; populationGrowth:number; alcoholFreeShare2025:number; alcoholFreeGrowthTo2030:number; alcoholFreeGrowthAfter2030:number; perCapitaDrift:Record<string,number>}[]

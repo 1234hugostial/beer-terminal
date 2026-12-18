@@ -9,7 +9,7 @@ const sorted=(data:Valuation)=>Object.values(data.companies).sort((a,b)=>b.valua
 
 export default function ValuationPage({company,onOpen}:{company:string|null; onOpen:(id:string|null)=>void}) {
   const {data,failed}=useValuation()
-  const [tab,setTab]=useState<'Overview'|'Market assumptions'|'Method & sources'>('Overview')
+  const [tab,setTab]=useState<'Overview'|'Our DCF'|'Market assumptions'|'Method & sources'>('Overview')
   if(!data)return <main className="report"><p>{failed?'The valuation data could not load.':'Loading valuation…'}</p></main>
   const selected=company?data.companies[company]:undefined
   if(selected)return <CompanySheet key={selected.id} data={data} company={selected} onBack={()=>onOpen(null)}/>
@@ -17,8 +17,9 @@ export default function ValuationPage({company,onOpen}:{company:string|null; onO
     <Header data={data} eyebrow="Nine brewers · fourteen methods" title="Valuation"><div className="val-downloads">
       <a href={`${BASE}downloads/BeerTerminal_Valuation_Report.pdf`} download>Earlier report, v13 (PDF)</a>
       <a href={`${BASE}downloads/BeerTerminal_Valuation_Data.xlsx`} download>Earlier data, v13 (Excel)</a></div></Header>
-    <Tabs value={tab} items={['Overview','Market assumptions','Method & sources'] as const} onChange={setTab}/>
+    <Tabs value={tab} items={['Overview','Our DCF','Market assumptions','Method & sources'] as const} onChange={setTab}/>
     {tab==='Overview'&&<Overview data={data} onOpen={onOpen}/>}
+    {tab==='Our DCF'&&<OurDcf data={data} onOpen={onOpen}/>}
     {tab==='Market assumptions'&&<Market data={data}/>}
     {tab==='Method & sources'&&<Method data={data}/>}
   </main>
@@ -35,7 +36,6 @@ function Overview({data,onOpen}:{data:Valuation; onOpen:(id:string)=>void}) {
       <p className="lib-note">No DCF: {data.withoutDcf.map(id=>BREWER_NAMES[id]).join(', ')}. No estimate is shown for them.</p>
     </Card>
     <Football companies={list} onOpen={onOpen}/>
-    <SensitivityCards data={data} list={list}/>
   </>
 }
 
@@ -269,4 +269,36 @@ export function ValuationCard({id,onOpen}:{id:string; onOpen:(id:string)=>void})
   return <Card title={`Valuation · ${BREWER_NAMES[id]}`} note={`Data as of ${data.meta.dataAsOf}. Student case study. Not investment advice. Static data, no live prices. Model figures can differ from the library above because definitions differ (for example FY2025 EBITDA).`}>
     {c?<div className="val-result"><strong>{money(c,c.valuation.final.value)}</strong><span className={tone(c.valuation.final.upside)}>{signed(c.valuation.final.upside)} against the price · {c.valuation.final.verdict}</span><button className="val-link" onClick={()=>onOpen(id)}>Open valuation</button></div>:<p>No DCF.</p>}
   </Card>
+}
+
+// One page on the retained value: how it is built, company by company, the twelve variants, the market's view and the sensitivities.
+function OurDcf({data,onOpen}:{data:Valuation; onOpen:(id:string)=>void}) {
+  const list=sorted(data), td=data.teamDcf
+  const m=(_c:Company,v:number)=>num(v,2)
+  const steps:[string,string][]=[
+    ['1. The beer market','Population × beer consumption per head by region, with a yearly moderation drift and an alcohol-free segment (Market assumptions tab). Four market scenarios change the drift.'],
+    ['2. Revenue of each group','Market volume × the group\'s market share × price and mix, region by region for AB InBev and Heineken, segment by segment for the others. Revenue is deduced from the market, not from the group\'s own past growth.'],
+    ['3. Margins, investment and tax','EBITDA margin from each group\'s own history, corrected to the 2025 EBITDA of the group (factor below); capex linked to fixed assets and growth; tax by country; lease and working-capital items.'],
+    ['4. Discounting','Team unlevered beta re-levered with each group\'s debt, risk-free rate and equity premium by currency, country risk by region. Each region has its own WACC path; the terminal WACC is the weighted one.'],
+    ['5. Terminal value','Retained: exit multiple at the end of 2035. The perpetual-growth value (long-term growth = inflation of the currency, normalised with the volume trend) is shown next to it.'],
+    ['6. Bridge to the share price','Enterprise value minus net debt, pensions and minorities, plus investments, divided by shares, rolled forward to the valuation date.'],
+    ['7. Moderate scenario','Where 2026 results are weaker than our projection, revenue and margin are lowered (full effect to 2028, none from 2030). The factor below is applied to enterprise value; net debt does not move.'],
+    ['8. Verdict','Value per share against the share price on 16 December 2026: above = undervalued, below = overvalued. Nothing starts from the price or from the other methods.']]
+  const upv=(c:Company)=>c.valuation.final.variantUpsides.moderate
+  const chart=list.map(c=>({name:BREWER_NAMES[c.id],ours:c.valuation.final.upside*100,target:c.valuation.final.dcfCompare.upsideTarget*100,consensus:c.valuation.final.dcfCompare.upsideConsensus*100}))
+  return <>
+    <Card title="Our DCF, from the beer market to the share price" note={data.valueRule}>
+      <dl className="lib-dl">{steps.map(([t,x])=><div key={t}><dt>{t}</dt><dd>{x}</dd></div>)}</dl></Card>
+    <Card title="Inputs and value per share, company by company" note="Per share, in the listing currency. EBITDA factor = 1 − w + w × Yahoo EBITDA / model EBITDA (w = 0.5), applied to the exit-multiple value so that the 2025 EBITDA matches the market data. Click a company for the year-by-year sheet of the earlier DCF.">
+      <Table head={['Company','Long-term growth','WACC (before supplement)','Risk supplement','EBITDA 2025 model','EBITDA 2025 Yahoo','EBITDA factor','Perpetual-growth value','Exit-multiple value','Scenario factor','Net debt per share','Retained (exit, after scenario)','Price','Upside']} wrap rows={list.map(c=>{const t=td.companies[c.id], f=c.valuation.final;return [
+        <button className="val-link" onClick={()=>onOpen(c.id)}>{c.name}</button>,pct(t.terminalGrowth),pct(t.waccBefore,2),pct(t.riskSupplement,2),num(t.ebitda2025Model),num(t.ebitda2025Yahoo),num(t.ebitdaFactor,3),m(c,t.gordonPerShare),m(c,t.exitPerShare),num(t.scenarioFactor,3),m(c,t.scenarioNetDebtPerShare),<strong>{m(c,f.value)}</strong>,m(c,c.valuation.price),<span className={tone(f.upside)}>{signed(f.upside)}</span>]})}/></Card>
+    <Card title="Value after the moderate scenario, by terminal value" note="Retained = exit multiple. The perpetual-growth value is higher for most groups: it is the optimistic reading of the same cash flows.">
+      <Table head={['Company','Perpetual growth','vs price','Exit multiple (retained)','vs price']} rows={list.map(c=>{const t=td.companies[c.id];return [c.name,m(c,t.gordonAfterScenario),<span className={tone(t.gordonAfterScenario/c.valuation.price-1)}>{signed(t.gordonAfterScenario/c.valuation.price-1)}</span>,<strong>{m(c,t.exitAfterScenario)}</strong>,<span className={tone(t.exitAfterScenario/c.valuation.price-1)}>{signed(t.exitAfterScenario/c.valuation.price-1)}</span>]})}/></Card>
+    <Card title="Twelve variants · upside against the price" note={`Discount rate −0.5 / 0 / +0.5 point × long-term growth −0.25 / +0.25 point × two terminal values. Order: ${td.variantLabels.map((l,i)=>`V${i+1} ${l}`).join(' · ')}. They only test the sign of the spread; they do not set the value.`}>
+      <Table head={['Company',...td.variantLabels.map((_,i)=>`V${i+1}`),'Lowest','Highest']} rows={list.map(c=>{const v=upv(c);return [c.name,...v.map(x=><span className={tone(x)}>{signed(x,0)}</span>),signed(Math.min(...v),0),signed(Math.max(...v),0)]})}/></Card>
+    <Card title="Our value against the market's view" note="Upside against the price. Analyst target = 12-month price target; consensus DCF = our DCF engine fed with the analysts' forecasts. Where the signs differ, the gap has to be explained (Sensitivity and reverse DCF below).">
+      <div style={{height:300}}><ResponsiveContainer><BarChart data={chart}><CartesianGrid stroke="#2a3a40" vertical={false}/><XAxis dataKey="name" {...axis}/><YAxis {...axis} tickFormatter={v=>`${v}%`}/><Tooltip {...tooltipStyle} formatter={(v)=>`${Number(v).toFixed(0)}%`}/><Legend/><ReferenceLine y={0} stroke="#8a8f86"/>
+        <Bar dataKey="ours" name="Our DCF" fill="#dfa654"/><Bar dataKey="target" name="Analyst target" fill="#73a88b"/><Bar dataKey="consensus" name="Consensus DCF" fill="#8fa9c9"/></BarChart></ResponsiveContainer></div></Card>
+    <SensitivityCards data={data} list={list}/>
+  </>
 }
