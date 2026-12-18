@@ -5,7 +5,7 @@ import { Badge, BASE, Card, DASH, Header, Table, Tabs, axis, num, pct, signed, t
 import { lowestTerminalWacc, whatIfValue, type Unit } from './valuationMath'
 
 const money=(c:Company,v:number)=>`${num(v,2)} ${c.valuation.valuationCurrency}`
-const sorted=(data:Valuation)=>Object.values(data.companies).sort((a,b)=>b.valuation.upsideMedian-a.valuation.upsideMedian)
+const sorted=(data:Valuation)=>Object.values(data.companies).sort((a,b)=>b.valuation.final.upside-a.valuation.final.upside)
 
 export default function ValuationPage({company,onOpen}:{company:string|null; onOpen:(id:string|null)=>void}) {
   const {data,failed}=useValuation()
@@ -14,9 +14,9 @@ export default function ValuationPage({company,onOpen}:{company:string|null; onO
   const selected=company?data.companies[company]:undefined
   if(selected)return <CompanySheet key={selected.id} data={data} company={selected} onBack={()=>onOpen(null)}/>
   return <main className="report">
-    <Header data={data} eyebrow="Nine brewers · discounted cash flow" title="Valuation"><div className="val-downloads">
-      <a href={`${BASE}downloads/BeerTerminal_Valuation_Report.pdf`} download>Report (PDF)</a>
-      <a href={`${BASE}downloads/BeerTerminal_Valuation_Data.xlsx`} download>Data (Excel)</a></div></Header>
+    <Header data={data} eyebrow="Nine brewers · fourteen methods" title="Valuation"><div className="val-downloads">
+      <a href={`${BASE}downloads/BeerTerminal_Valuation_Report.pdf`} download>Earlier report, v13 (PDF)</a>
+      <a href={`${BASE}downloads/BeerTerminal_Valuation_Data.xlsx`} download>Earlier data, v13 (Excel)</a></div></Header>
     <Tabs value={tab} items={['Overview','Market assumptions','Method & sources'] as const} onChange={setTab}/>
     {tab==='Overview'&&<Overview data={data} onOpen={onOpen}/>}
     {tab==='Market assumptions'&&<Market data={data}/>}
@@ -27,32 +27,30 @@ export default function ValuationPage({company,onOpen}:{company:string|null; onO
 function Overview({data,onOpen}:{data:Valuation; onOpen:(id:string)=>void}) {
   const list=sorted(data)
   return <>
-    <Card title="DCF summary · sorted by median upside" note="Click a company for the year by year detail. Upsides above about 50% are not taken at face value: they are capped in the long/short expected returns.">
-      <Table head={['Company','Price','DCF value','Upside (base)','Median of 12','Min','Max','Variants > 0','WACC','g','Verdict']} rows={list.map(c=>{const v=c.valuation;return [
-        <button className="val-link" onClick={()=>onOpen(c.id)}>{c.name}</button>, money(c,v.price), money(c,v.value),
-        <span className={tone(v.upsideBase)}>{signed(v.upsideBase)}</span>, <span className={tone(v.upsideMedian)}>{signed(v.upsideMedian)}</span>,
-        signed(v.upsideMin,0), signed(v.upsideMax,0), `${v.variantsUndervalued}/${v.variantsTotal}`, pct(v.wacc), pct(v.terminalGrowth), v.verdict]})}/>
+    <Card title="Retained value per share · sorted by upside" note={data.valueRule}>
+      <Table head={['Company','Price','Retained value','Upside',...data.families.map(f=>f.label),'Verdict']} rows={list.map(c=>{const v=c.valuation, f=v.final;return [
+        <button className="val-link" onClick={()=>onOpen(c.id)}>{c.name}</button>, money(c,v.price), money(c,f.value), <span className={tone(f.upside)}>{signed(f.upside)}</span>,
+        ...data.families.map(x=>num(f.families[x.id as keyof typeof f.families],2)), f.verdict]})}/>
       <p className="lib-note">No DCF: {data.withoutDcf.map(id=>BREWER_NAMES[id]).join(', ')}. No estimate is shown for them.</p>
     </Card>
     <Football companies={list} onOpen={onOpen}/>
   </>
 }
 
-// Range of the 12 variants. The axis stops at +150% so that one outlier does not flatten the rest.
+// Spread of the 14 methods around the retained value. The axis stops at +150% so that one outlier does not flatten the rest.
 function Football({companies,onOpen}:{companies:Company[]; onOpen:(id:string)=>void}) {
   const low=-.6, high=1.5
   const at=(v:number)=>`${(Math.min(high,Math.max(low,v))-low)/(high-low)*100}%`
-  return <Card title="Football field · upside against the share price used" note="Bar: lowest to highest of the 12 variants. Dot: median. Diamond: base case. Vertical line: 0%. The axis stops at +150%; an arrow marks values beyond it.">
-    <div className="val-field">{companies.map(c=>{const v=c.valuation;return <div className="val-field-row" key={c.id}>
+  return <Card title="Football field · upside against the share price used" note="Bar: lowest to highest of the 14 methods, before limits. Dot: retained value. Vertical line: 0%. The axis stops at +150%; an arrow marks values beyond it.">
+    <div className="val-field">{companies.map(c=>{const v=c.valuation, ups=v.final.methods.map(m=>m.value/v.price-1), min=Math.min(...ups), max=Math.max(...ups);return <div className="val-field-row" key={c.id}>
       <button className="val-link" onClick={()=>onOpen(c.id)}>{c.name}</button>
       <div className="val-track">
         {[-.5,.5,1].map(t=><i key={t} className="val-grid" style={{left:at(t)}}/>)}<i className="val-zero" style={{left:at(0)}}/>
-        {v.upsideMin<0&&<b className="val-range neg" style={{left:at(v.upsideMin),right:`calc(100% - ${at(Math.min(0,v.upsideMax))})`}}/>}
-        {v.upsideMax>0&&<b className="val-range pos" style={{left:at(Math.max(0,v.upsideMin)),right:`calc(100% - ${at(v.upsideMax)})`}}/>}
-        <span className={`val-dot ${tone(v.upsideMedian)}`} style={{left:at(v.upsideMedian)}} title={`Median ${signed(v.upsideMedian)}`}/>
-        <span className={`val-diamond ${tone(v.upsideBase)}`} style={{left:at(v.upsideBase)}} title={`Base ${signed(v.upsideBase)}`}/>
+        {min<0&&<b className="val-range neg" style={{left:at(min),right:`calc(100% - ${at(Math.min(0,max))})`}}/>}
+        {max>0&&<b className="val-range pos" style={{left:at(Math.max(0,min)),right:`calc(100% - ${at(max)})`}}/>}
+        <span className={`val-dot ${tone(v.final.upside)}`} style={{left:at(v.final.upside)}} title={`Retained ${signed(v.final.upside)}`}/>
       </div>
-      <small>{signed(v.upsideMin,0)} to {signed(v.upsideMax,0)}{Math.max(v.upsideMax,v.upsideBase)>high&&' →'}</small>
+      <small>{signed(min,0)} to {signed(max,0)}{max>high&&' →'}</small>
     </div>})}
       <div className="val-field-row val-scale"><span/><div className="val-track">{[-.5,0,.5,1,1.5].map(t=><em key={t} style={{left:at(t)}}>{signed(t,0)}</em>)}</div><span/></div>
     </div>
@@ -74,6 +72,7 @@ function Market({data}:{data:Valuation}) {
 }
 
 const METHOD:[string,string][]=[
+  ['Retained value','Average of four families with equal weight: our DCF models, history and dividends, peer multiples, analysts. Values below 0.5x or above 1.5x the median of the 14 methods are brought back to that limit. The steps below describe the earlier DCF shown in the detail tabs.'],
   ['Market','Volume = population × per-capita consumption by region, with a yearly moderation drift and an alcohol-free segment. Four scenarios change the drift.'],
   ['Company','Revenue = volume × market share × price/mix. EBITDA = revenue × margin. AB InBev and Heineken are built region by region, the others segment by segment, plus head office.'],
   ['Free cash flow','EBITDA − tax on EBIT − capex − new leases − working capital and other cash items.'],
@@ -92,18 +91,21 @@ function Method({data}:{data:Valuation}) {
   </>
 }
 
-const SHEET=['Forecast','DCF','Sensitivity','Scenarios','Segments','Inputs'] as const
+const SHEET=['All methods','Forecast','DCF','Sensitivity','Scenarios','Segments','Inputs'] as const
 
 function CompanySheet({data,company:c,onBack}:{data:Valuation; company:Company; onBack:()=>void}) {
-  const [tab,setTab]=useState<typeof SHEET[number]>('Forecast')
+  const [tab,setTab]=useState<typeof SHEET[number]>('All methods')
   const v=c.valuation
-  const cards:[string,string,string?][]=[['Price',money(c,v.price)],['DCF value per share',money(c,v.value)],['Upside (base)',signed(v.upsideBase),tone(v.upsideBase)],['Median of 12 variants',signed(v.upsideMedian),tone(v.upsideMedian)],
-    ['WACC',pct(v.wacc)],['Terminal growth g',pct(v.terminalGrowth)],['Terminal value share of EV',pct(v.multiples.terminalValueShare,0)],['EV/EBITDA: DCF vs market',`${num(v.multiples.evEbitdaDcf,1)}x vs ${num(v.multiples.evEbitdaMarket,1)}x`]]
+  const f=v.final
+  const cards:[string,string,string?][]=[['Price',money(c,v.price)],['Retained value',money(c,f.value)],['Upside',signed(f.upside),tone(f.upside)],['Verdict',f.verdict],
+    ...data.families.map(x=>[x.label,money(c,f.families[x.id as keyof typeof f.families])] as [string,string])]
   return <main className="report">
     <div className="breadcrumb"><button className="breadcrumb-link" onClick={onBack}>Valuation</button> / <strong>{c.name}</strong></div>
-    <Header data={data} eyebrow={`${c.code} · ${v.verdict}`} title={c.name}/>
+    <Header data={data} eyebrow={`${c.code} · ${f.verdict}`} title={c.name}/>
     <div className="metrics-grid val-metrics">{cards.map(([label,value,cls])=><div className="metric" key={label}><div className="metric-label">{label}</div><div className={`metric-value ${cls??''}`}>{value}</div></div>)}</div>
     <Tabs value={tab} items={SHEET} onChange={setTab}/>
+    {tab!=='All methods'&&<p className="lib-note">Detail of the earlier DCF (v13): value {money(c,v.value)}, upside {signed(v.upsideBase)}. It was built before the December update and feeds only part of the retained value.</p>}
+    {tab==='All methods'&&<Methods data={data} c={c}/>}
     {tab==='Forecast'&&<Forecast c={c}/>}
     {tab==='DCF'&&<DcfTab c={c}/>}
     {tab==='Sensitivity'&&<Sensitivity c={c}/>}
@@ -111,6 +113,14 @@ function CompanySheet({data,company:c,onBack}:{data:Valuation; company:Company; 
     {tab==='Segments'&&<Segments c={c}/>}
     {tab==='Inputs'&&<Inputs c={c}/>}
   </main>
+}
+
+function Methods({data,c}:{data:Valuation; c:Company}) {
+  const v=c.valuation, f=v.final
+  const rows=f.methods.map((m,i)=>[m.label,data.families.find(x=>x.id===m.family)!.label,num(m.value,2),<span className={tone(m.value/v.price-1)}>{signed(m.value/v.price-1)}</span>,
+    num(f.scenarioValues.none[i],2),num(f.scenarioValues.severe[i],2),m.capped?'yes':'no'])
+  return <Card title={`Fourteen methods · value per share (${v.valuationCurrency})`} note={data.valueRule}>
+    <Table head={['Method','Family','Value (retained scenario)','Upside','Without scenario','Severe scenario','Limited']} rows={rows}/></Card>
 }
 
 const compact=(v:number)=>Intl.NumberFormat('en',{notation:'compact'}).format(v)
@@ -231,6 +241,6 @@ export function ValuationCard({id,onOpen}:{id:string; onOpen:(id:string)=>void})
   if(!data)return null
   const c=data.companies[id]
   return <Card title={`Valuation · ${BREWER_NAMES[id]}`} note={`Data as of ${data.meta.dataAsOf}. Student case study. Not investment advice. Static data, no live prices. Model figures can differ from the library above because definitions differ (for example FY2025 EBITDA).`}>
-    {c?<div className="val-result"><strong>{money(c,c.valuation.value)}</strong><span className={tone(c.valuation.upsideBase)}>{signed(c.valuation.upsideBase)} base case · median {signed(c.valuation.upsideMedian)}</span><button className="val-link" onClick={()=>onOpen(id)}>Open valuation</button></div>:<p>No DCF.</p>}
+    {c?<div className="val-result"><strong>{money(c,c.valuation.final.value)}</strong><span className={tone(c.valuation.final.upside)}>{signed(c.valuation.final.upside)} against the price · {c.valuation.final.verdict}</span><button className="val-link" onClick={()=>onOpen(id)}>Open valuation</button></div>:<p>No DCF.</p>}
   </Card>
 }

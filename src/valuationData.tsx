@@ -3,23 +3,28 @@ import type { Dcf, PairInput } from './valuationMath'
 
 export type Status='F'|'E'|'O'
 export type RiskStats = { name:string; meanAnnualReturn:number; compoundAnnualReturn:number; volatility:number; maxDrawdown:number; returnOverDrawdown:number; returnOverVolatility:number; betaVsMarket:number }
+export type Final = { value:number; upside:number; verdict:string; comparable:boolean; families:Record<'dcf'|'history'|'multiples'|'analysts',number>
+  methods:{label:string; family:string; value:number; capped:boolean}[]; scenarioValues:Record<'moderate'|'none'|'severe',number[]>; variantUpsides:Record<'moderate'|'none'|'severe',number[]> }
 export type Company = {
   id:string; code:string; name:string
   valuation:{ valuationCurrency:string; price:number; value:number; upsideBase:number; upsideMedian:number; upsideMin:number; upsideMax:number
     variantsUndervalued:number; variantsTotal:number; verdict:string; variants:{label:string; upside:number}[]
     scenarios:{name:string; weight:number; valuePerShare:number; upside:number}[]
-    multiples:{evEbitdaDcf:number; evEbitdaMarket:number; terminalValueShare:number}; wacc:number; terminalGrowth:number }
+    multiples:{evEbitdaDcf:number; evEbitdaMarket:number; terminalValueShare:number}; wacc:number; terminalGrowth:number
+    priceEur:number; costOfEquity:number; volatility:number; final:Final }
   history:{year:number; type:'reported'|'projected'; revenue:number|null; revenueGrowth:number|null; ebitda:number|null; ebitdaMargin:number|null; fcff:number|null; fcffToEbitda:number|null; capexPctRevenue:number|null; netDebt:number|null; netDebtToEbitda:number|null}[]
   segments:{name:string; beerShare:number|null; marketShare2025:number|null; revenueAlcoholicBeer:number[]; revenueAlcoholFree:number[]; years:number[]}[]
   dcf:Dcf
 }
 export type Pair = PairInput & { long:string; short:string; label:string; underOver:boolean; eligible:boolean; upsideLong:number; upsideShort:number; variantsAgreeing:number
-  return5050:number; vol5050:number; sharpe5050:number; bestLongWeight:number; pastAnnualReturn:number; netBeta5050:number; betaNeutralLongWeight:number; probabilityBeatCash:number }
+  return5050:number; vol5050:number; sharpe5050:number; bestLongWeight:number; pastAnnualReturn:number; netBeta5050:number; betaNeutralLongWeight:number; probabilityBeatCash:number; comparable:boolean }
 type Leveraged = {scenario:string; size:number|null; long:number|null; short:number|null; expectedReturn:number|null; volatility:number|null; marketReturn:number; marketVolatility:number}
 export type Valuation = {
   meta:{dataAsOf:string; priceDate:string; dcfBalanceSheetDate:string; dcfValuationDate:string; statusCodes:Record<Status,string>; disclaimer:string}
   assumptions:{id:string; label:string; value:number; status:Status; note:string}[]
   companies:Record<string,Company>
+  families:{id:string; label:string; methods:number[]}[]
+  valueRule:string
   withoutDcf:string[]
   market:{
     drivers:{region:string; populationGrowth:number; alcoholFreeShare2025:number; alcoholFreeGrowthTo2030:number; alcoholFreeGrowthAfter2030:number; perCapitaDrift:Record<string,number>}[]
@@ -28,7 +33,7 @@ export type Valuation = {
     volumes2030ByScenario:{region:string; volume2025:number; volume2030:Record<string,number>}[]
     subMarketIndex:{name:string; '2025':number; '2030':number; '2035':number; cagr:number}[]
   }
-  statistics:{months:string[]; correlation:{ids:string[]; matrix:number[][]}; summary:Record<string,RiskStats>}
+  statistics:{months:string[]; returns:Record<string,(number|null)[]>; correlation:{ids:string[]; matrix:number[][]}; summary:Record<string,RiskStats>}
   longShort:{
     pairs:Pair[]; funnel:{step:string; pairs:number}[]; theory:{title:string; text:string}[]
     chosen:{ long:string; short:string; longWeight:number; shortWeight:number; thesis:string[]; weaknesses:string[]
@@ -40,7 +45,9 @@ export type Valuation = {
       payoffMatrixEur:{moves:number[]; values:number[][]}
       spreadPath:{months:number; expectedGainAboveCash:number; minusOneSigma:number; plusOneSigma:number; probabilityBelowCash:number}[]
       backtest:{months:string[]; series:Record<string,number[]>}
-      marketComparison:{leveraged:Leveraged[]} }
+      marketComparison:{leveraged:Leveraged[]}
+      portfolios:{name:string; longShare:number; size:number; expectedReturn:number; volatility:number; sharpe:number}[] }
+    robustness:{case:string; pair:string|null; sharpe:number|null; strict:boolean; upsideMolson:number; upsideAbi:number}[]
   }
   sources:{topic:string; source:string; limit:string}[]
 }

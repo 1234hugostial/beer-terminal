@@ -3,8 +3,10 @@ import { Area, AreaChart, CartesianGrid, Legend, Line, LineChart, ReferenceLine,
 import { BREWER_NAMES } from './Library'
 import { Card, DASH, Header, Table, Tabs, axis, num, pct, signed, tone, tooltipStyle, useValuation, type Pair, type Valuation } from './valuationData'
 import { pairStats, versusMarket, type Rates } from './valuationMath'
+import { ChoiceTest, Simulator } from './Invest'
+import { Candidates, Depth } from './Depth'
 
-const TABS=['Pair','All 36 pairs','Risk','How it works'] as const
+const TABS=['Pair','Candidates','Invest','Test the choice','All 36 pairs','Risk','How it works'] as const
 
 export default function LongShortPage() {
   const {data,failed}=useValuation()
@@ -32,6 +34,16 @@ export default function LongShortPage() {
       <Picker data={data} long={long} short={short} onChange={setSelection}/>
       {current===main?<Chosen data={data} pair={main} rates={rates} market={market}/>:<Other data={data} pair={current} reversed={!stored} rates={rates} market={market}/>}
     </>}
+    {tab==='Candidates'&&<>
+      <Candidates data={data} pairs={pairs} rates={rates} picked={current.label} onPick={p=>setSelection({long:p.long,short:p.short})}/>
+      <Depth key={current.label} data={data} pair={current} rates={rates} market={market}/>
+    </>}
+    {tab==='Invest'&&<>
+      <Picker data={data} long={long} short={short} onChange={setSelection}/>
+      {current!==main&&<p className="lib-note val-neg">This is not the recommended pair.</p>}
+      <Simulator key={current.label} data={data} pair={current} rates={rates} market={market}/>
+    </>}
+    {tab==='Test the choice'&&<ChoiceTest data={data} rates={rates} onSimulate={v=>{setSelection(v);setTab('Invest')}}/>}
     {tab==='All 36 pairs'&&<>
       {detail&&<PairDetail key={detail.label} pair={detail} rates={rates} market={market} onClose={()=>setPicked(null)}/>}
       <AllPairs pairs={pairs} funnel={data.longShort.funnel} picked={picked} onPick={label=>{setPicked(label);window.scrollTo({top:0,behavior:'smooth'})}}/></>}
@@ -109,7 +121,7 @@ function PairDetail({pair,rates,market,onClose}:{pair:Pair; rates:Rates; market:
   const curve=Array.from({length:21},(_,i)=>{const x=pairStats(pair,i/20,leverage,rates);return {share:i*5,ret:x.expectedReturn*100,vol:x.volatility*100,sharpe:x.sharpe}})
   const chart=(title:string,key:'ret'|'vol'|'sharpe',color:string)=><div className="val-mini"><span>{title}</span><ResponsiveContainer width="100%" height={160}><LineChart data={curve} margin={{left:-18,right:8}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="share" type="number" domain={[0,100]} {...axis} tickFormatter={v=>`${v}%`}/><YAxis {...axis}/>
     <Tooltip contentStyle={tooltipStyle} formatter={v=>Number(v).toFixed(2)} labelFormatter={v=>`Short share ${v}%`}/><ReferenceLine x={share*100} stroke="var(--muted)" strokeDasharray="3 3"/><Line dataKey={key} name={title} stroke={color} dot={false} strokeWidth={2} isAnimationActive={false}/></LineChart></ResponsiveContainer></div>
-  return <Card title={`${pair.label} · long ${BREWER_NAMES[pair.long]}, short ${BREWER_NAMES[pair.short]}`} note="Model outputs: they hold only if the DCF values are right.">
+  return <Card title={`${pair.label} · long ${BREWER_NAMES[pair.long]}, short ${BREWER_NAMES[pair.short]}`} note="Model outputs: they hold only if the retained values are right.">
     {onClose&&<button className="val-link val-close" onClick={onClose}>Close</button>}
     <label className="val-slider"><span>Short share: <strong>{pct(share,0)}</strong> (long {pct(1-share,0)})</span><input type="range" aria-label="Short share" min={0} max={1} step={.05} value={share} onChange={e=>setShare(Number(e.target.value))}/></label>
     <label className="val-slider"><span>Leverage: <strong>{leverage}x</strong></span><input type="range" aria-label="Leverage" min={1} max={3} step={.25} value={leverage} onChange={e=>setLeverage(Number(e.target.value))}/></label>
@@ -136,8 +148,9 @@ function Chosen({data,pair,rates,market}:{data:Valuation; pair:Pair; rates:Rates
       <article className="content-card val-weak"><div className="card-label">Weak points</div><h2>Read before trusting it</h2><ul>{c.weaknesses.map(t=><li key={t}>{t}</li>)}</ul></article>
     </section>
     <PairDetail pair={pair} rates={rates} market={market}/>
+    <Card title="Four portfolios" note="Size is long plus short as a multiple of capital. Try them in the Invest tab."><Table head={['Criterion','Long','Short','Total size','Expected return','Volatility','Sharpe']} rows={c.portfolios.map(r=>[r.name,pct(r.longShare,0),pct(1-r.longShare,0),`${num(r.size,2)}x`,pct(r.expectedReturn),pct(r.volatility),num(r.sharpe,2)])}/></Card>
     <Card title="Choice of ratio"><Table head={['Construction','Long','Short','Net exposure','Net beta','Expected return','Volatility','Sharpe','Past worst fall']} rows={c.ratios.map(r=>[r.name,pct(r.long,0),pct(r.short,0),signed(r.netExposure,0),num(r.netBeta,2),pct(r.expectedReturn),pct(r.volatility),num(r.sharpe,2),pct(r.pastWorstFall,0)])}/></Card>
-    <Card title="Where the expected return comes from" note="Most of it is the bet that the DCF is right."><div className="val-funnel">{Object.entries(c.returnDecomposition).map(([k,v])=><div key={k}><span>{PARTS[k]??k}</span><b className={v<0?'neg':''} style={{width:`${Math.max(1,Math.abs(v)*600)}%`}}/><strong>{signed(v)}</strong></div>)}</div></Card>
+    <Card title="Where the expected return comes from" note="The valuation correction is the bet that the retained values are right."><div className="val-funnel">{Object.entries(c.returnDecomposition).map(([k,v])=><div key={k}><span>{PARTS[k]??k}</span><b className={v<0?'neg':''} style={{width:`${Math.max(1,Math.abs(v)*600)}%`}}/><strong>{signed(v)}</strong></div>)}</div></Card>
     <Card title="Leverage" note="Leverage raises return and risk together and lowers the Sharpe ratio. A short position has no ceiling on losses.">
       <Table head={['Size','Gross exposure','Expected return','Volatility','Sharpe','Past worst fall','Loss if spread moves 10%','Short rise triggering a margin call']} rows={c.leverage.map(l=>[`${l.size}x`,`${num(l.grossExposure,2)}x`,pct(l.expectedReturn),pct(l.volatility),num(l.sharpe,2),pct(l.pastWorstFall,0),pct(l.lossIfSpreadMoves10),signed(l.shortRiseForMarginCall,0)])}/></Card>
     <Card title="Market comparison (stored model outputs)"><Table head={['Scenario','Size (× capital)','Long','Short','Return','Volatility','Market return','Market volatility']} rows={c.marketComparison.leveraged.map(r=>[r.scenario,r.size===null?'not reachable':`${num(r.size,2)}x`,pct(r.long,0),pct(r.short,0),pct(r.expectedReturn),pct(r.volatility),pct(r.marketReturn),pct(r.marketVolatility)])}/></Card>
@@ -148,7 +161,7 @@ function Chosen({data,pair,rates,market}:{data:Valuation; pair:Pair; rates:Rates
       <div className="chart"><ResponsiveContainer width="100%" height="100%"><AreaChart data={path} margin={{left:-14}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="months" {...axis}/><YAxis {...axis}/><Tooltip contentStyle={tooltipStyle} labelFormatter={m=>`Month ${m}`} formatter={v=>Array.isArray(v)?v.map(x=>Number(x).toFixed(1)).join(' to '):Number(v).toFixed(1)}/>
         <Area isAnimationActive={false} dataKey="band" name="±1 standard deviation" stroke="none" fill="#dfa654" fillOpacity={.18}/><Area isAnimationActive={false} dataKey="expected" name="Expected gain" stroke="#dfa654" strokeWidth={2} fill="none"/><ReferenceLine y={0} stroke="var(--muted)"/></AreaChart></ResponsiveContainer></div>
       <Table head={['Months','Expected gain above cash','−1 s.d.','+1 s.d.','Probability below cash']} rows={c.spreadPath.map(p=>[p.months,signed(p.expectedGainAboveCash),signed(p.minusOneSigma),signed(p.plusOneSigma),pct(p.probabilityBelowCash,0)])}/></Card>
-    <Card title="Ten years of history" note="Past performance is not a forecast. The pair lost money over this period.">
+    <Card title="Ten years of history" note={`Past performance is not a forecast.${pair.pastAnnualReturn<0?' The pair lost money over this period.':''}`}>
       <div className="chart val-history"><ResponsiveContainer width="100%" height="100%"><LineChart data={history} margin={{left:-14}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="month" {...axis} minTickGap={40}/><YAxis {...axis}/><Tooltip contentStyle={tooltipStyle} formatter={v=>Number(v).toFixed(2)}/><Legend wrapperStyle={{fontSize:11}}/>
         {names.map((n,i)=><Line key={n} dataKey={n} name={n==='market'?'STOXX Europe 600':n.split('/').map(id=>BREWER_NAMES[id]).join(' / ')} stroke={colours[i%4]} dot={false} strokeWidth={1.6} isAnimationActive={false}/>)}</LineChart></ResponsiveContainer></div></Card>
     <Card title="Risk plan"><Table wrap head={['Risk','Warning sign','Response']} rows={c.risks.map(r=>[r.risk,r.warning,r.response])}/></Card>

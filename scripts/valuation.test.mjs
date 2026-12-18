@@ -34,8 +34,8 @@ test('pair formulas reproduce the 50/50 figures',()=>{
 })
 
 test('funnel and company identifiers',()=>{
-  assert.deepEqual(data.longShort.funnel.map(f=>f.pairs),[36,18,17,6,6,5])
-  assert.equal(data.longShort.pairs.filter(p=>p.eligible).length,5)
+  assert.deepEqual(data.longShort.funnel.map(f=>f.pairs),[36,20,18,2,2,2])
+  assert.equal(data.longShort.pairs.filter(p=>p.eligible).length,2)
   for(const id of Object.keys(data.companies))assert.ok(companies.entities[id],id)
 })
 
@@ -60,4 +60,38 @@ test('headline reading finds the right brewers and stays silent otherwise',async
   assert.deepEqual(ids('Sapporo Most Improved While Constellation Turns Red'),['constellation'])
   assert.ok(analyse('Beer Kicks Off December in the Green, per Circana Weekly Scans').exposed.every(e=>!e.direct))
   assert.deepEqual(ids('Oat dairy overcapacity triggers write-down at Raisio'),[])
+})
+
+const { study, retainedValue, scenarioPnl, outlook }=await import('../src/investMath.ts')
+const rule=id=>data.assumptions.find(a=>a.id===id).value
+const rates={cash:rule('cashRate'),borrowFee:rule('borrowFee'),financingSpread:rule('financingSpread')}
+const rules={...rates,upsideCap:rule('upsideCap'),years:rule('convergenceYears'),minCorrelation:rule('minCorrelation'),minVariants:rule('minVariants')}
+const run=(weighting,scenario)=>{
+  const list=Object.values(data.companies).map(c=>({id:c.id,price:c.valuation.price,costOfEquity:c.valuation.costOfEquity,volatility:c.valuation.volatility,comparable:c.valuation.final.comparable,
+    values:c.valuation.final.scenarioValues[scenario],variantUpsides:c.valuation.final.variantUpsides[scenario]}))
+  const {ids,matrix}=data.statistics.correlation
+  return study(list,(a,b)=>matrix[ids.indexOf(a)][ids.indexOf(b)],weighting,rules)
+}
+
+test('retained values come from the four families',()=>{
+  for(const [id,c] of Object.entries(data.companies))near(retainedValue(c.valuation.final.scenarioValues.moderate,'families')/c.valuation.final.value,1,1e-5,id)
+})
+
+test('the choice test reproduces the workbook robustness table',()=>{
+  const cases=[['families','moderate'],['equal','moderate'],['analysts50','moderate'],['analystsOnly','moderate'],null,['families','none'],['families','severe']]
+  cases.forEach((setting,i)=>{
+    if(!setting)return
+    const stored=data.longShort.robustness[i], s=run(...setting), top=s.admissible[0]
+    assert.equal(`${data.companies[top.long].name} / ${data.companies[top.short].name}`,stored.pair,stored.case)
+    near(top.sharpe,stored.sharpe,2e-3,stored.case); assert.equal(s.strictRule,stored.strict,stored.case)
+  })
+})
+
+test('simulator agrees with the stored pair',()=>{
+  const {long,short}=data.longShort.chosen
+  const pair=data.longShort.pairs.find(p=>p.long===long&&p.short===short)
+  const position={capital:100000,longShare:.5,size:1,months:12}
+  near(outlook(pair,position,rates).gain,100000*pair.return5050,10,'gain')
+  near(scenarioPnl(position,0,0,rates).total,100000*(rates.cash-rates.borrowFee*.5),.01,'flat market')
+  near(scenarioPnl(position,.1,-.1,rates).total-scenarioPnl(position,0,0,rates).total,10000,.01,'spread')
 })
