@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T18:53:46.826085+00:00",
+ "updated": "2026-12-18T18:56:48.743188+00:00",
  "sources": [
   {
    "source": "Brewbound",
@@ -13,16 +13,65 @@
   },
   {
    "source": "Brewers Association",
-   "ok": true,
-   "count": 5
+   "ok": false,
+   "error": "mismatched tag: line 93, column 2"
   },
   {
    "source": "CraftBeer.com",
-   "ok": true,
-   "count": 30
+   "ok": false,
+   "error": "mismatched tag: line 93, column 2"
   }
  ],
  "items": [
+  {
+   "title": "Tilray to Acquire Carlsberg’s Canadian Beer Biz for $69M",
+   "url": "https://www.brewbound.com/news/tilray-to-acquire-carlsbergs-canadian-beer-biz-for-69m",
+   "published": "2026-12-18T17:10:08+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "On-Premise Expected to End Buzzy 2026 on a High, But Consumers’ Wallets Feel the Squeeze",
+   "url": "https://www.brewbound.com/news/on-premise-expected-to-end-buzzy-2026-on-a-high-but-consumers-wallets-feel-the-squeeze",
+   "published": "2026-12-18T16:47:57+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Harpoon’s Low Key Lets the Light In as Mid-Strength Beer Competition Heats Up",
+   "url": "https://www.brewbound.com/news/harpoons-low-key-lets-the-light-in-as-mid-strength-beer-competition-heats-up",
+   "published": "2026-12-18T15:13:47+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Tilray to buy Carlsberg’s business in Canada",
+   "url": "https://www.just-drinks.com/news/tilray-to-buy-carlsbergs-business-in-canada/",
+   "published": "2026-12-18T14:04:06+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
+  {
+   "title": "Kanematsu, International Beverage expand bulk Scotch tie-up",
+   "url": "https://www.just-drinks.com/news/kanematsu-international-beverage-expand-bulk-scotch-tie-up/",
+   "published": "2026-12-18T13:57:41+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
+  {
+   "title": "Cobblestone to launch Indian single malt brand Akasha",
+   "url": "https://www.just-drinks.com/news/cobblestone-to-launch-indian-single-malt-brand-akasha/",
+   "published": "2026-12-18T13:40:03+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
+  {
+   "title": "Dutch sugar tax overhaul targets food and drinks",
+   "url": "https://www.just-drinks.com/news/dutch-sugar-tax-overhaul-targets-food-and-drinks/",
+   "published": "2026-12-18T13:08:13+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
   {
    "title": "Why Egan’s Irish Whiskey Is Betting Big on Hard Iced Tea",
    "url": "https://www.brewbound.com/news/why-egans-irish-whiskey-is-betting-big-on-hard-iced-tea",
