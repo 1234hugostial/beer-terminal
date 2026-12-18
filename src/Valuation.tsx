@@ -9,7 +9,7 @@ const sorted=(data:Valuation)=>Object.values(data.companies).sort((a,b)=>b.valua
 
 export default function ValuationPage({company,onOpen}:{company:string|null; onOpen:(id:string|null)=>void}) {
   const {data,failed}=useValuation()
-  const [tab,setTab]=useState<'Overview'|'Our DCF'|'Market assumptions'|'Method & sources'>('Overview')
+  const [tab,setTab]=useState<'Overview'|'Market assumptions'|'Method & sources'>('Overview')
   if(!data)return <main className="report"><p>{failed?'The valuation data could not load.':'Loading valuation…'}</p></main>
   const selected=company?data.companies[company]:undefined
   if(selected)return <CompanySheet key={selected.id} data={data} company={selected} onBack={()=>onOpen(null)}/>
@@ -17,9 +17,8 @@ export default function ValuationPage({company,onOpen}:{company:string|null; onO
     <Header data={data} eyebrow="Nine brewers · fourteen methods" title="Valuation"><div className="val-downloads">
       <a href={`${BASE}downloads/BeerTerminal_Valuation_Report.pdf`} download>Earlier report, v13 (PDF)</a>
       <a href={`${BASE}downloads/BeerTerminal_Valuation_Data.xlsx`} download>Earlier data, v13 (Excel)</a></div></Header>
-    <Tabs value={tab} items={['Overview','Our DCF','Market assumptions','Method & sources'] as const} onChange={setTab}/>
+    <Tabs value={tab} items={['Overview','Market assumptions','Method & sources'] as const} onChange={setTab}/>
     {tab==='Overview'&&<Overview data={data} onOpen={onOpen}/>}
-    {tab==='Our DCF'&&<OurDcf data={data} onOpen={onOpen}/>}
     {tab==='Market assumptions'&&<Market data={data}/>}
     {tab==='Method & sources'&&<Method data={data}/>}
   </main>
@@ -272,7 +271,7 @@ export function ValuationCard({id,onOpen}:{id:string; onOpen:(id:string)=>void})
 }
 
 // One page on the retained value: how it is built, company by company, the twelve variants, the market's view and the sensitivities.
-function OurDcf({data,onOpen}:{data:Valuation; onOpen:(id:string)=>void}) {
+export function OurDcf({data,onOpen}:{data:Valuation; onOpen:(id:string)=>void}) {
   const list=sorted(data), td=data.teamDcf
   const m=(_c:Company,v:number)=>num(v,2)
   const steps:[string,string][]=[

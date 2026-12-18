@@ -105,3 +105,6 @@ nav{display:flex;align-self:stretch;gap:28px}nav button{border:0;background:none
 .val-hint{display:block;color:var(--muted);font-size:11px;margin-top:6px}
 @media(max-width:700px){.val-inputs{grid-template-columns:1fr}}
 .val-metrics+.chart{margin-top:18px}.val-picker+.val-result{margin-top:16px}.val-inputs~.val-result{margin-bottom:10px}
+
+.dcf-formula{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;line-height:1.5;color:var(--text);background:rgba(255,255,255,.04);padding:.35rem .5rem;border-radius:4px;overflow-wrap:anywhere}
+.dcf-text .lib-scroll{max-height:none}.dcf-text .val-wrap td.num{font-family:inherit}.dcf-text .val-wrap td .dcf-formula{min-width:220px}

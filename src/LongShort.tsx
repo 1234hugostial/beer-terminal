@@ -6,7 +6,6 @@ import { cointegration, correlation, growth, index, ratioZ, rollingCorrelation, 
 import { pairStats, versusMarket, type Rates } from './valuationMath'
 import { ChoiceTest, Simulator } from './Invest'
 import { Candidates, Depth } from './Depth'
-import { CONTINENTS } from './revenueZones'
 
 const TABS=['Pair','Timing signals','Candidates','Invest','Test the choice','All 36 pairs','Risk','How it works'] as const
 
@@ -34,7 +33,6 @@ export default function LongShortPage() {
     <Tabs value={tab} items={TABS} onChange={setTab}/>
     {tab==='Pair'&&<>
       <Picker data={data} long={long} short={short} onChange={setSelection}/>
-      <MarketSensitivity data={data} long={long} short={short}/>
       {current===main?<Chosen data={data} pair={main} rates={rates} market={market}/>:<Other data={data} pair={current} reversed={!stored} rates={rates} market={market}/>}
     </>}
     {tab==='Candidates'&&<>
@@ -224,30 +222,3 @@ function Signals({data,long,short}:{data:Valuation; long:string; short:string}) 
   </>
 }
 
-// Market sensitivities of the pair: four market scenarios (full weight) and a shock to the beer market of one continent.
-function MarketSensitivity({data,long,short}:{data:Valuation; long:string; short:string}) {
-  const [zone,setZone]=useState<string>('Asia')
-  const [shock,setShock]=useState(-0.1)
-  const zs=data.zoneShares, td=data.teamDcf.companies
-  const L=BREWER_NAMES[long], S=BREWER_NAMES[short]
-  const up=(id:string)=>data.companies[id].valuation.final.upside
-  // First-order effect of a permanent change of the beer market of a continent on the equity value:
-  // revenue share in the zone x change x (enterprise value / equity value). Margins and debt stay as they are.
-  const hit=(id:string,z:string,x:number)=>(zs[id]?.shares[z]??0)*x*td[id].evOverEquity
-  const zones=CONTINENTS.filter(c=>c!=='Antarctica'&&((zs[long]?.shares[c]??0)>0.02||(zs[short]?.shares[c]??0)>0.02))
-  const pairEffect=(z:string,x:number)=>0.5*hit(long,z,x)-0.5*hit(short,z,x)
-  const dl=hit(long,zone,shock), ds=hit(short,zone,shock)
-  const exposed=zones.map(c=>({c,gap:(zs[long]?.shares[c]??0)-(zs[short]?.shares[c]??0)}))
-  const worst=[...zones].sort((a,b)=>pairEffect(a,-0.1)-pairEffect(b,-0.1))[0]
-  return <Card title="Market sensitivities · how the pair behaves" note="Scenarios come from the market model (all weight on one scenario, team DCF re-run). Zone shocks are a first-order estimate: revenue share in the zone × change in that beer market × enterprise value / equity value, 50/50 weights, margins and debt unchanged.">
-    <Table head={['Market scenario',`${L} (long) upside`,`${S} (short) upside`,'Spread (long − short)','Pair still works?']} rows={data.marketSensitivity.scenarios.map(sc=>{const a=sc.upside[long],b=sc.upside[short];return [sc.name,<span className={tone(a)}>{signed(a)}</span>,<span className={tone(b)}>{signed(b)}</span>,signed(a-b),a>b&&b<0?'yes':a>b?'spread holds, short no longer overvalued':'no']})}/>
-    <h3 className="lib-sub">Where each leg earns its revenue (share by continent)</h3>
-    <Table head={['Continent',`${L} (long)`,`${S} (short)`,'Net exposure of the pair','50/50 pair effect of −10% in this beer market','…and of +10%']} rows={exposed.map(({c,gap})=>[c,pct(zs[long]?.shares[c]??0,0),pct(zs[short]?.shares[c]??0,0),<span className={gap>0?'val-pos':gap<0?'val-neg':''}>{gap>0?'net long':gap<0?'net short':'neutral'} ({signed(gap,0)})</span>,<span className={tone(pairEffect(c,-0.1))}>{signed(pairEffect(c,-0.1),1)}</span>,<span className={tone(pairEffect(c,0.1))}>{signed(pairEffect(c,0.1),1)}</span>])}/>
-    <p className="lib-note">{worst?`The zone where a fall hurts the pair most is ${worst}: −10% in its beer market moves the pair by ${signed(pairEffect(worst,-0.1))} of capital. `:''}Where the long earns more than the short, the pair is long that zone; where the short earns more, a fall there helps the pair.</p>
-    <div className="val-controls" style={{display:'flex',gap:'1rem',flexWrap:'wrap',alignItems:'center',margin:'0.75rem 0'}}>
-      <label>Zone <select value={zone} onChange={e=>setZone(e.target.value)}>{zones.map(c=><option key={c} value={c}>{c}</option>)}</select></label>
-      <label>Change of the beer market in this zone <input type="range" min={-0.3} max={0.3} step={0.05} value={shock} onChange={e=>setShock(Number(e.target.value))}/> <strong>{signed(shock,0)}</strong></label>
-    </div>
-    <Table head={['','Revenue in the zone','Effect on value','Upside before','Upside after']} rows={[[`${L} (long)`,pct(zs[long]?.shares[zone]??0,0),<span className={tone(dl)}>{signed(dl)}</span>,signed(up(long)),signed((1+up(long))*(1+dl)-1)],[`${S} (short)`,pct(zs[short]?.shares[zone]??0,0),<span className={tone(ds)}>{signed(ds)}</span>,signed(up(short)),signed((1+up(short))*(1+ds)-1)],['Pair, 50/50 on capital','','',signed(0.5*up(long)-0.5*up(short)),<strong className={tone(pairEffect(zone,shock))}>{signed(0.5*up(long)-0.5*up(short)+pairEffect(zone,shock))}</strong>]]}/>
-  </Card>
-}

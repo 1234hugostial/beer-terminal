@@ -7,7 +7,7 @@ export type Unit = {
 export type HeadOffice = { fcff:number[]; wacc:number[]; discountFactor:number[]; pv:number[]; terminalWacc:number; terminalValue:number; pvTerminal:number }
 export type Dcf = {
   unit:string; balanceSheetDate:string; valuationDate:string; timeStepYears:number[]; cashFlowWeight:number[]; terminalGrowth:number; terminalValueShare:number
-  units:Unit[]; headOffice:HeadOffice; bridge:{label:string; value:number}[]; rollForwardFactor:number; sharesMillion:number; fxPerValueUnit:number
+  units:Unit[]; headOffice:HeadOffice; bridge:{label:string; value:number}[]; rollForwardFactor:number; dividendsSinceBalanceDate:number; sharesMillion:number; fxPerValueUnit:number
   enterpriseValueModel:number; sensitivity:{waccShift:number[]; terminalGrowth:number[]; valuePerShare:number[][]}
   inputs:{label:string; status:string|null; value:number|string|null; note:string|null}[]
 }

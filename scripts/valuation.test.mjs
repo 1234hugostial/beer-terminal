@@ -98,3 +98,13 @@ test('simulator agrees with the stored pair',()=>{
   near(scenarioPnl(position,0,0,rates).total,100000*(rates.cash-rates.borrowFee*.5),.01,'flat market')
   near(scenarioPnl(position,.1,-.1,rates).total-scenarioPnl(position,0,0,rates).total,10000,.01,'spread')
 })
+
+test('DCF page identities: roll-forward, per share and EV',()=>{
+  for(const [id,c] of Object.entries(data.companies)){
+    const d=c.dcf, b=d.bridge, eq=b.find(x=>x.label.startsWith('Equity value at')).value, last=b[b.length-1].value
+    near(eq*d.rollForwardFactor-d.dividendsSinceBalanceDate,last,Math.abs(last)*1e-4,id+' roll-forward')
+    near(last/d.sharesMillion/d.fxPerValueUnit,c.valuation.value,0.01,id+' per share')
+    const lines=b.slice(0,b.findIndex(x=>x.label.startsWith('Enterprise value'))).reduce((s,x)=>s+x.value,0)
+    near(lines,d.enterpriseValueModel,Math.abs(lines)*1e-3,id+' EV lines')
+  }
+})

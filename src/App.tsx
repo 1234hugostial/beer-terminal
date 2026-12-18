@@ -9,6 +9,7 @@ import { IndicatorInsights, PresenceInsights, TrendInsights, ZoneInsights } from
 import continents from './continents.json'
 import { SECTOR, revenueZones } from './revenueZones'
 import LongShortPage from './LongShort'
+import DcfPage from './DcfPage'
 import ValuationPage, { ValuationCard } from './Valuation'
 import { CompanyEvolution, CountryLayers, TRENDS, brandLayer, brandNames, companyLayer, revenueLayer, trendLayer, type LayerMode, type MapLayer } from './Layers'
 import { BREWER_NAMES, BrewerData, CompareTable, CountryData, NewsPage, RANGE_LABELS, formatPoint, latest, libraryIndicators, type Companies, type Library } from './Library'
@@ -297,7 +298,7 @@ function App() {
   const [countryRecords,setCountryRecords]=useState<CountryRecord[]>([])
   const [indicatorDefinitions,setIndicatorDefinitions]=useState<IndicatorDefinition[]>([])
   const [globalIndicatorDataset,setGlobalIndicatorDataset]=useState<GlobalIndicatorDataset|null>(null)
-  const [view,setView]=useState<'world'|'countries'|'country'|'company'|'trend'|'compare'|'news'|'valuation'|'longshort'|'analysis'>('world')
+  const [view,setView]=useState<'world'|'countries'|'country'|'company'|'trend'|'compare'|'news'|'valuation'|'dcf'|'longshort'|'analysis'>('world')
   const [newsItem,setNewsItem]=useState<NewsItem|null>(null)
   const [valuationId,setValuationId]=useState<string|null>(null)
   const [mapMode,setMapMode]=useState<LayerMode|'indicator'>('trend')
@@ -360,6 +361,7 @@ function App() {
       {label:'Trends',detail:'Alcohol-free, production, consumption',action:()=>setView('trend')},
       {label:'Compare countries',detail:'Country comparison',action:()=>setView('compare')},
       {label:'Valuation',detail:'DCF of nine brewers',action:()=>{setValuationId(null);setView('valuation')}},
+      {label:'DCF',detail:'Formulas, assumptions, worked example',action:()=>setView('dcf')},
       {label:'Long/Short',detail:'Pair trade',action:()=>setView('longshort')},
       ...['abi','heineken','carlsberg','asahi','kirin','constellation','molson_coors','royal_unibrew','cr_beer'].map(id=>({label:`Valuation · ${BREWER_NAMES[id]}`,detail:'DCF sheet',action:()=>{setValuationId(id);setView('valuation')}}))
     ]
@@ -431,6 +433,7 @@ function App() {
           <button className={view==='compare'?'active':''} onClick={()=>setView('compare')}>Compare</button>
           <button className={view==='news'||view==='analysis'?'active':''} onClick={()=>setView('news')}>News</button>
           <button className={view==='valuation'?'active':''} onClick={()=>openValuation(null)}>Valuation</button>
+          <button className={view==='dcf'?'active':''} onClick={()=>setView('dcf')}>DCF</button>
           <button className={view==='longshort'?'active':''} onClick={()=>setView('longshort')}>Long/Short</button>
         </nav>
         <div className="top-actions"><button className="command-button" onClick={()=>setCommandOpen(true)}><Search size={14}/> Search <kbd>Ctrl K</kbd></button><button className="icon-button" aria-label="Toggle theme" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?<Sun size={17}/>:<Moon size={17}/>}</button></div>
@@ -536,6 +539,7 @@ function App() {
       {view==='news'&&<NewsPage library={library} onAnalyse={item=>{setNewsItem(item);setView('analysis')}}/>}
       {view==='analysis'&&newsItem&&<NewsAnalysisPage key={newsItem.url} item={newsItem} onBack={()=>setView('news')} onValuation={openValuation}/>}
       {view==='valuation'&&<ValuationPage company={valuationId} onOpen={openValuation}/>}
+      {view==='dcf'&&<DcfPage onOpen={openValuation}/>}
       {view==='longshort'&&<LongShortPage/>}
       {commandOpen&&<div className="command-overlay" role="dialog" aria-modal="true" aria-label="Command palette" onMouseDown={event=>event.target===event.currentTarget&&setCommandOpen(false)}><div className="command-dialog"><div className="command-input"><Command size={17}/><input autoFocus value={command} onChange={event=>setCommand(event.target.value)} placeholder="Try Belgium, ABI or T02"/><button onClick={()=>setCommandOpen(false)}>Esc</button></div><div className="command-results">{searchResults.map(item=><button key={item.label} onClick={()=>{item.action();setCommandOpen(false);setCommand('')}}><div><strong>{item.label}</strong><small>{item.detail}</small></div><ChevronRight size={15}/></button>)}</div></div></div>}
     </div>
