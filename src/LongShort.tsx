@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { Area, AreaChart, CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { BREWER_NAMES } from './Library'
 import { Card, DASH, Header, Table, Tabs, axis, num, pct, signed, tone, tooltipStyle, useValuation, type Pair, type Valuation } from './valuationData'
+import { cointegration, correlation, growth, index, ratioZ, rollingCorrelation, rsi, sma } from './signals'
 import { pairStats, versusMarket, type Rates } from './valuationMath'
 import { ChoiceTest, Simulator } from './Invest'
 import { Candidates, Depth } from './Depth'
 
-const TABS=['Pair','Candidates','Invest','Test the choice','All 36 pairs','Risk','How it works'] as const
+const TABS=['Pair','Timing signals','Candidates','Invest','Test the choice','All 36 pairs','Risk','How it works'] as const
 
 export default function LongShortPage() {
   const {data,failed}=useValuation()
@@ -47,6 +48,9 @@ export default function LongShortPage() {
     {tab==='All 36 pairs'&&<>
       {detail&&<PairDetail key={detail.label} pair={detail} rates={rates} market={market} onClose={()=>setPicked(null)}/>}
       <AllPairs pairs={pairs} funnel={data.longShort.funnel} picked={picked} onPick={label=>{setPicked(label);window.scrollTo({top:0,behavior:'smooth'})}}/></>}
+    {tab==='Timing signals'&&<>
+      <Picker data={data} long={long} short={short} onChange={setSelection}/>
+      <Signals data={data} long={long} short={short}/></>}
     {tab==='Risk'&&<Risk data={data}/>}
     {tab==='How it works'&&<><Card title="The basics"><dl className="lib-dl">{data.longShort.theory.map(t=><div key={t.title}><dt>{t.title}</dt><dd>{t.text}</dd></div>)}</dl></Card><Funnel funnel={data.longShort.funnel}/></>}
   </main>
@@ -177,5 +181,44 @@ function Risk({data}:{data:Valuation}) {
       <tbody>{ids.map((id,r)=><tr key={id}><td>{name(id)}</td>{matrix[r].map((v,k)=><td key={k} className="num" style={{background:`color-mix(in srgb, ${v>=0?'var(--amber)':'var(--negative)'} ${Math.abs(v)*65}%, transparent)`}}>{v.toFixed(2)}</td>)}</tr>)}</tbody></table></div></Card>
     <Card title="Return against the worst drawdown · ten years, in EUR"><Table head={['Name','Mean return','Compound return','Volatility','Max drawdown','Return / drawdown','Return / volatility','Beta']}
       rows={ranking.map(s=>[s.name,<span className={tone(s.meanAnnualReturn)}>{pct(s.meanAnnualReturn)}</span>,pct(s.compoundAnnualReturn),pct(s.volatility),pct(s.maxDrawdown,0),num(s.returnOverDrawdown,2),num(s.returnOverVolatility,2),num(s.betaVsMarket,2)])}/></Card>
+  </>
+}
+
+const flag=(ok:boolean|null,yes:string,no:string)=>ok===null?'–':<span className={ok?'val-pos':'val-neg'}>{ok?yes:no}</span>
+
+// Timing and trend indicators for the chosen long and short stocks, from monthly data only.
+function Signals({data,long,short}:{data:Valuation; long:string; short:string}) {
+  // Keep only months where the long, the short and the market all have a return (some series have gaps).
+  const raw=data.statistics.returns
+  const keep=data.statistics.months.map((_,k)=>[long,short,'market'].every(id=>typeof raw[id]?.[k]==='number'))
+  const months=data.statistics.months.filter((_,k)=>keep[k])
+  const R:Record<string,number[]>={}
+  for(const id of [long,short,'market']) R[id]=(raw[id]||[]).filter((_,k)=>keep[k]) as number[]
+  const iL=index(R[long]), iS=index(R[short]), iM=index(R.market)
+  const z=ratioZ(iL,iS), co=cointegration(iL,iS), corr=correlation(R[long],R[short])
+  const roll=rollingCorrelation(R[long],R[short]).map((v,i)=>({month:months[i],corr:v}))
+  const ratioSeries=z.ratio.map((v,i)=>({month:months[i],ratio:v}))
+  const leg=(id:string,i:number[],isLong:boolean)=>{
+    const rs=growth(i,12)-growth(iM,12), fast=sma(i,3), slow=sma(i,10), r=rsi(R[id]), last=i[i.length-1]
+    return [BREWER_NAMES[id]+(isLong?' (long)':' (short)'),signed(growth(i,12)),<span className={tone(rs)}>{signed(rs)}</span>,
+      flag(isLong?rs>0:rs<0,'In favour','Against'),signed(last/slow-1),
+      flag(isLong?last>slow:last<slow,'In favour','Against'),flag(isLong?fast>slow:fast<slow,'In favour','Against'),num(r,0),
+      flag(isLong?r<70:r>30,'Room to move','Stretched')]
+  }
+  return <>
+    <Card title="Price ratio and its z-score" note="The ratio is long divided by short, built from the total-return index. A z-score above +2 or below −2 is often read as an entry point for a return to normal. It only helps if the pair really is stable (see below).">
+      <div className="metrics-grid val-metrics">{[['Z-score, ten years',num(z.full,2)],['Z-score, last 36 months',num(z.recent,2)],['Reading',Math.abs(z.recent)>2?(z.recent>0?'Long is stretched against short':'Short is stretched against long'):'Inside ±2: no signal']].map(([k,v])=><div className="metric" key={k}><div className="metric-label">{k}</div><div className="metric-value">{v}</div></div>)}</div>
+      <div className="chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={ratioSeries} margin={{left:-14}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="month" {...axis} minTickGap={50}/><YAxis {...axis} domain={['auto','auto']}/><Tooltip contentStyle={tooltipStyle} formatter={v=>Number(v).toFixed(2)}/>
+        <ReferenceLine y={z.ratio.reduce((a,b)=>a+b,0)/z.ratio.length} stroke="var(--muted)" strokeDasharray="4 4"/><Line dataKey="ratio" name="Long / short" stroke="#dfa654" dot={false} strokeWidth={2} isAnimationActive={false}/></LineChart></ResponsiveContainer></div></Card>
+    <Card title="Do the two stocks move together?" note="Cointegration is a rough Engle-Granger test on ten years of monthly points. With so few points it can miss a real link, so treat it as an indication.">
+      <Table wrap head={['Test','Result','Reading']} rows={[['Correlation of monthly returns',num(corr,2),flag(corr>=data.assumptions.find(a=>a.id==='minCorrelation')!.value,'Above the 0.45 threshold','Below the 0.45 threshold')],
+        ['Cointegration (test statistic, 5% limit about −3.4)',num(co.t,2),flag(co.cointegrated,'Spread tends to come back','No stable spread shown')],['Hedge ratio (log long on log short)',num(co.beta,2),'Size of the short leg that best offsets the long']]}/>
+      <div className="chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={roll} margin={{left:-14}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="month" {...axis} minTickGap={50}/><YAxis {...axis} domain={[-0.2,1]}/><Tooltip contentStyle={tooltipStyle} formatter={v=>Number(v).toFixed(2)}/><Line dataKey="corr" name="36-month correlation" stroke="#73a88b" dot={false} strokeWidth={2} connectNulls={false} isAnimationActive={false}/></LineChart></ResponsiveContainer></div></Card>
+    <Card title="Relative strength, trend and momentum" note="Relative strength: 12-month return minus the market's. Trend: the index against its 10-month average (about the usual 200-day line) and the 3-month average against the 10-month one (a monthly stand-in for the 50/200-day cross). RSI is on 14 months, not 14 days.">
+      <Table wrap head={['Stock','12-month return','Relative strength','','Vs 10-month average','Trend','3 vs 10-month cross','RSI (14 months)','RSI reading']} rows={[leg(long,iL,true),leg(short,iS,false)]}/></Card>
+    <Card title="Not available in this file">
+      <ul className="lib-list"><li><strong>Piotroski F-Score and Altman Z-Score</strong>: they need full income statements and balance sheets (working capital, retained earnings, total assets, liabilities). The file has revenue, EBITDA, free cash flow and net debt only, so I did not compute them rather than guess.</li>
+        <li><strong>Volume and OBV</strong>: no trading volumes are stored.</li>
+        <li><strong>Daily moving averages</strong>: only monthly returns are stored, so the 50 and 200-day lines are approximated above.</li></ul></Card>
   </>
 }
