@@ -34,8 +34,8 @@ test('pair formulas reproduce the 50/50 figures',()=>{
 })
 
 test('funnel and company identifiers',()=>{
-  assert.deepEqual(data.longShort.funnel.map(f=>f.pairs),[36,18,17,14,7,7])
-  assert.equal(data.longShort.pairs.filter(p=>p.eligible).length,7)
+  assert.deepEqual(data.longShort.funnel.map(f=>f.pairs),[36,20,15,10,4,4])
+  assert.equal(data.longShort.pairs.filter(p=>p.eligible).length,4)
   for(const id of Object.keys(data.companies))assert.ok(companies.entities[id],id)
 })
 
@@ -73,8 +73,13 @@ const run=(weighting,scenario)=>{
   return study(list,(a,b)=>matrix[ids.indexOf(a)][ids.indexOf(b)],weighting,rules)
 }
 
-test('retained values are the average of the market and historical DCF',()=>{
+test('retained values come from the market DCF alone',()=>{
   for(const [id,c] of Object.entries(data.companies))near(retainedValue(c.valuation.final.scenarioValues.moderate,'dcf')/c.valuation.final.value,1,1e-5,id)
+})
+
+test('sensitivity base case equals the retained upsides',()=>{
+  for(const [id,c] of Object.entries(data.companies))near(data.sensitivity.base.up[id],c.valuation.final.upside,2e-3,id)
+  assert.ok(data.sensitivity.tornado.length>=10)
 })
 
 test('the choice test returns the stored recommended pair and respects the size rule',()=>{

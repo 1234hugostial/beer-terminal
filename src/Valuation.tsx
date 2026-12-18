@@ -28,13 +28,14 @@ function Overview({data,onOpen}:{data:Valuation; onOpen:(id:string)=>void}) {
   const list=sorted(data)
   return <>
     <Card title="Retained value per share · sorted by upside" note={data.valueRule}>
-      <Table head={['Company','Price','Retained value (average of 2 DCFs)','Upside','Market DCF vs price','Historical DCF vs price',...data.families.map(f=>f.label),'Verdict']} rows={list.map(c=>{const v=c.valuation, f=v.final;return [
+      <Table head={['Company','Price','Retained value (market DCF)','Upside','Market DCF vs price','Historical DCF vs price',...data.families.map(f=>f.label),'Verdict']} rows={list.map(c=>{const v=c.valuation, f=v.final;return [
         <button className="val-link" onClick={()=>onOpen(c.id)}>{c.name}</button>, money(c,v.price), money(c,f.value), <span className={tone(f.upside)}>{signed(f.upside)}</span>,
         <span className={tone(f.dcfCompare.upsideMarket)}>{signed(f.dcfCompare.upsideMarket)}</span>, <span className={tone(f.dcfCompare.upsideHistorical)}>{signed(f.dcfCompare.upsideHistorical)}</span>,
         ...data.families.map(x=>num(f.families[x.id as keyof typeof f.families],2)), f.verdict]})}/>
       <p className="lib-note">No DCF: {data.withoutDcf.map(id=>BREWER_NAMES[id]).join(', ')}. No estimate is shown for them.</p>
     </Card>
     <Football companies={list} onOpen={onOpen}/>
+    <SensitivityCards data={data} list={list}/>
   </>
 }
 
@@ -72,8 +73,27 @@ function Market({data}:{data:Valuation}) {
   </>
 }
 
+function SensitivityCards({data,list}:{data:Valuation; list:Company[]}) {
+  const S=data.sensitivity, ids=list.map(c=>c.id)
+  const pairName=(p:[string,string,number][])=>p.length?`${BREWER_NAMES[p[0][0]]} / ${BREWER_NAMES[p[0][1]]} (${p[0][2].toFixed(2)})`:'none'
+  const pc=(x:number)=><span className={tone(x)}>{signed(x)}</span>
+  const rows=[['Retained case',...ids.map(i=>pc(S.base.up[i])),pairName(S.base.pair)],...S.tornado.map(t=>[t.label,...ids.map(i=>pc(t.up[i])),pairName(t.pair)])]
+  const range=list.map(c=>{const u=S.unfavorable.up[c.id], f=S.favorable.up[c.id], lo=Math.min(u,f), hi=Math.max(u,f)
+    return [BREWER_NAMES[c.id],pc(S.base.up[c.id]),pc(u),pc(f),lo<=0&&hi>=0?'yes':hi<0?'no: price too high':'no: price too low']})
+  const rev=list.map(c=>{const r=S.reverse[c.id], f=(x:number|null,d:number)=>x===null?'out of range':(x*d>0?'+':'')+(x*d).toFixed(1)
+    return [BREWER_NAMES[c.id],pc(r.base),f(r.dm,100),f(r.dp,100),r.bu===null?'out of range':r.bu.toFixed(2)]})
+  return <>
+    <Card title="Sensitivity · upside of the market DCF when one assumption changes" note="One change at a time, pairs rebuilt with the same rules. Computed with the project model, not live in the browser.">
+      <Table head={['Assumption',...ids.map(i=>BREWER_NAMES[i]),'Best pair (Sharpe 50/50)']} rows={rows}/></Card>
+    <Card title="Is the share price inside our range?" note="All favourable = unlevered beta -0.1, EBITDA margin +1 point, price/mix +0.5 point a year. All unfavourable = the opposite. Outside the range, these assumptions alone do not explain the gap with the market.">
+      <Table head={['Company','Retained case','All unfavourable','All favourable','Price inside the range?']} rows={range}/></Card>
+    <Card title="Reverse DCF · what would make our DCF equal the share price" note={`One assumption at a time. Today's unlevered beta is ${S.bu0.toFixed(2)}. Perpetual-growth variants only.`}>
+      <Table head={['Company','Upside today','EBITDA margin to add (points)','Price/mix to add (points a year)','Unlevered beta that matches']} rows={rev}/></Card>
+  </>
+}
+
 const METHOD:[string,string][]=[
-  ['Retained value','The average of two DCFs, both with perpetual growth. Market DCF (median of six variants): market volume by country, brand shares, price and mix, margins, investment and WACC by country, built for the nine brewers with the same rules and without using the share prices. Historical DCF: the trend of the last five years. The other 12 methods are references. The steps below describe the earlier DCF shown in the detail tabs.'],
+  ['Retained value','Our market DCF, perpetual growth, median of six variants: market volume by country, brand shares, price and mix, margins, investment and WACC by country, built for the nine brewers with the same rules and without using the share prices. The historical DCF (trend of the last five years) and the other 12 methods are references. The steps below describe the earlier DCF shown in the detail tabs.'],
   ['Market','Volume = population × per-capita consumption by region, with a yearly moderation drift and an alcohol-free segment. Four scenarios change the drift.'],
   ['Company','Revenue = volume × market share × price/mix. EBITDA = revenue × margin. AB InBev and Heineken are built region by region, the others segment by segment, plus head office.'],
   ['Free cash flow','EBITDA − tax on EBIT − capex − new leases − working capital and other cash items.'],
@@ -119,11 +139,11 @@ function CompanySheet({data,company:c,onBack}:{data:Valuation; company:Company; 
 function Methods({data,c}:{data:Valuation; c:Company}) {
   const v=c.valuation, f=v.final
   const rows=f.methods.map((m,i)=>[m.label,data.families.find(x=>x.id===m.family)!.label,num(m.value,2),<span className={tone(m.value/v.price-1)}>{signed(m.value/v.price-1)}</span>,
-    num(f.scenarioValues.none[i],2),num(f.scenarioValues.severe[i],2),i===2||i===4?'retained (averaged)':'reference'])
+    num(f.scenarioValues.none[i],2),num(f.scenarioValues.severe[i],2),i===2?'retained':'reference'])
   const d=f.dcfCompare, line=(label:string,val:number,up:number)=>[label,num(val,2),<span className={tone(up)}>{signed(up)}</span>]
   return <>
-    <Card title={`Our two DCFs against the share price · ${v.valuationCurrency}`} note="Retained value = average of the two DCFs, after the moderate scenario. A positive upside means undervalued, a negative one overvalued. When the two DCFs disagree, the average hides it.">
-      <Table head={['','Value per share','Against the price']} rows={[['Share price (16 Dec 2026)',num(d.price,2),'–'],line('Market DCF (bottom-up)',d.market,d.upsideMarket),line('Historical DCF (last five years)',d.historical,d.upsideHistorical),line('Retained value (average)',d.average,d.upsideAverage)]}/></Card>
+    <Card title={`Our two DCFs against the share price · ${v.valuationCurrency}`} note="Retained value = market DCF, after the moderate scenario. A positive upside means undervalued, a negative one overvalued. The historical DCF is a reference: when it disagrees with the market DCF, the retained value rests on our market projections alone.">
+      <Table head={['','Value per share','Against the price']} rows={[['Share price (16 Dec 2026)',num(d.price,2),'–'],line('Market DCF (bottom-up) · retained',d.market,d.upsideMarket),line('Historical DCF (last five years) · reference',d.historical,d.upsideHistorical),line('Average of the two · reference',d.average,d.upsideAverage)]}/></Card>
   <Card title={`Fourteen methods · value per share (${v.valuationCurrency})`} note={data.valueRule}>
     <Table head={['Method','Family','Value (retained scenario)','Upside','Without scenario','Severe scenario','Role']} rows={rows}/></Card>
   </>
