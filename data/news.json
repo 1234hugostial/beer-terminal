@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T06:57:09.960255+00:00",
+ "updated": "2026-12-19T18:48:48.128324+00:00",
  "sources": [
   {
    "source": "Brewbound",
@@ -13,16 +13,23 @@
   },
   {
    "source": "Brewers Association",
-   "ok": true,
-   "count": 5
+   "ok": false,
+   "error": "mismatched tag: line 93, column 2"
   },
   {
    "source": "CraftBeer.com",
-   "ok": true,
-   "count": 30
+   "ok": false,
+   "error": "mismatched tag: line 93, column 2"
   }
  ],
  "items": [
+  {
+   "title": "Insider’s Week in Beer: 🎄 All I Want For Christmas is Beer in Bottles",
+   "url": "https://newsletter.bevnet.com/subscriber/99974ddbba5c49bbbcfb19bea30a1b01",
+   "published": "2026-12-19T17:05:03+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
   {
    "title": "Press Clips: Pacifico Cracks the Top 10, Bell’s Adds NA & RTDs & 2 Breweries Announce Closures",
    "url": "https://www.brewbound.com/news/press-clips-pacifico-cracks-the-top-10-bells-adds-na-rtds-2-breweries-announce-closures",
