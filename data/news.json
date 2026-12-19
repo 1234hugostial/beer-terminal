@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T18:56:48.743188+00:00",
+ "updated": "2026-12-19T01:05:16.888039+00:00",
  "sources": [
   {
    "source": "Brewbound",
@@ -13,16 +13,23 @@
   },
   {
    "source": "Brewers Association",
-   "ok": false,
-   "error": "mismatched tag: line 93, column 2"
+   "ok": true,
+   "count": 5
   },
   {
    "source": "CraftBeer.com",
-   "ok": false,
-   "error": "mismatched tag: line 93, column 2"
+   "ok": true,
+   "count": 30
   }
  ],
  "items": [
+  {
+   "title": "Press Clips: Pacifico Cracks the Top 10, Bell’s Adds NA & RTDs & 2 Breweries Announce Closures",
+   "url": "https://www.brewbound.com/news/press-clips-pacifico-cracks-the-top-10-bells-adds-na-rtds-2-breweries-announce-closures",
+   "published": "2026-12-18T19:00:34+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
   {
    "title": "Tilray to Acquire Carlsberg’s Canadian Beer Biz for $69M",
    "url": "https://www.brewbound.com/news/tilray-to-acquire-carlsbergs-canadian-beer-biz-for-69m",
