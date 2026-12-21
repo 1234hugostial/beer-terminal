@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T13:10:49.925055+00:00",
+ "updated": "2026-12-21T18:57:09.267976+00:00",
  "sources": [
   {
    "source": "Brewbound",
@@ -24,9 +24,23 @@
  ],
  "items": [
   {
+   "title": "Craft Breweries Feel the Hangover From Hemp Prohibition",
+   "url": "https://www.brewbound.com/news/craft-breweries-feel-the-hangover-from-hemp-prohibition",
+   "published": "2026-12-21T15:10:25+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
    "title": "Brewbound Live 2026 Recap: What’s Next for Hemp Beverages?",
    "url": "https://www.brewbound.com/news/brewbound-live-2026-recap-whats-next-for-hemp-beverages",
    "published": "2026-12-21T13:00:58+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "2026 Spirits Awards Announced",
+   "url": "https://www.bevnet.com/spirits/awards/2026",
+   "published": "2026-12-21T12:59:57+00:00",
    "source": "Brewbound",
    "lang": "en"
   },
