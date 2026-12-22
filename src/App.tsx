@@ -360,10 +360,10 @@ function App() {
       {label:'AB InBev',detail:'EBR: ABI',action:()=>setView('company')},
       {label:'Trends',detail:'Alcohol-free, production, consumption',action:()=>setView('trend')},
       {label:'Compare countries',detail:'Country comparison',action:()=>setView('compare')},
-      {label:'Valuation',detail:'DCF of nine brewers',action:()=>{setValuationId(null);setView('valuation')}},
-      {label:'DCF',detail:'Formulas, assumptions, worked example',action:()=>setView('dcf')},
+      {label:'Valuation',detail:'Our DCF of eight brewers',action:()=>{setValuationId(null);setView('valuation')}},
+      {label:'DCF',detail:'Steps, WACC and g, worked example',action:()=>setView('dcf')},
       {label:'Long/Short',detail:'Pair trade',action:()=>setView('longshort')},
-      ...['abi','heineken','carlsberg','asahi','kirin','constellation','molson_coors','royal_unibrew','cr_beer'].map(id=>({label:`Valuation · ${BREWER_NAMES[id]}`,detail:'DCF sheet',action:()=>{setValuationId(id);setView('valuation')}}))
+      ...['abi','heineken','carlsberg','asahi','constellation','molson_coors','royal_unibrew','cr_beer'].map(id=>({label:`Valuation · ${BREWER_NAMES[id]}`,detail:'DCF sheet',action:()=>{setValuationId(id);setView('valuation')}}))
     ]
     const countries=countryRecords.map(country=>({label:country.name,detail:`Country · ${country.priority}`,action:()=>{setSelectedCountry(country.name);setView('country')}}))
     const items=[...destinations,...countries]

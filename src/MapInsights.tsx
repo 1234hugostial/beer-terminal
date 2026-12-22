@@ -55,7 +55,7 @@ const BRAND_VOLUME:Record<string,{regions:[string,number,number][]; source:strin
     source:'HEINEKEN N.V. full year 2025 results',url:'https://www.theheinekencompany.com/sites/heineken-corp/files/2026-02/heineken-nv-2025-full-year-results.pdf'}
 }
 const PARENT:Record<string,string>={ambev:'abi',bud_apac:'abi'}
-const WITH_DCF=['abi','heineken','carlsberg','asahi','kirin','constellation','molson_coors','royal_unibrew','cr_beer']
+const WITH_DCF=['abi','heineken','carlsberg','asahi','constellation','molson_coors','royal_unibrew','cr_beer']
 // Segments that repeat another segment, or are reported in another currency, are left out.
 const OVERLAP=['ambev:brazil_beer','ambev:brazil_nab','asahi:oceania','kirin:kirin_brewery','kirin:lion','kirin:new_belgium_us_craft']
 const REGION_NAMES:Record<string,string>={africa_middle_east:'Africa & Middle East',asia_pacific:'Asia Pacific',north_america:'North America',middle_americas:'Middle Americas',south_america:'South America',wine_spirits:'Wine & spirits',japan_east_asia:'Japan & East Asia',emea:'EMEA',cac:'Central America & Caribbean',las:'Latin America South',ceei:'Central & Eastern Europe, India',emea_apac:'EMEA & APAC',hk_macau_overseas:'Hong Kong, Macau, overseas'}

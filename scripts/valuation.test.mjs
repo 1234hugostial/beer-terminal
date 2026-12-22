@@ -1,42 +1,74 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { enterpriseValue, pairStats, whatIfValue } from '../src/valuationMath.ts'
+import { legReturn, newsValue, pairStats, readGrid } from '../src/valuationMath.ts'
+import { outlook, scenarioPnl } from '../src/investMath.ts'
 
 const read=name=>JSON.parse(readFileSync(new URL(`../public/data/${name}`,import.meta.url),'utf8'))
-const data=read('valuation.json'), companies=read('companies.json')
+const data=read('model.json'), whatIf=read('whatif.json'), companies=read('companies.json')
 const near=(a,b,tolerance,message)=>assert.ok(Math.abs(a-b)<=tolerance,`${message}: ${a} vs ${b}`)
+const list=Object.values(data.companies), {long,short}=data.chosen
+const pair=data.pairs.find(p=>p.long===long&&p.short===short)
 
-test('recalculated enterprise value is within 0.01% of the model',()=>{
-  for(const [id,c] of Object.entries(data.companies)){
-    near(enterpriseValue(c.dcf)/c.dcf.enterpriseValueModel,1,1e-4,id)
-    assert.equal(whatIfValue(c.dcf,c.valuation.value,0,c.dcf.terminalGrowth),c.valuation.value)
-  }
-})
-
-test('control values of the nine DCFs',()=>{
-  const expected={abi:[70.76,0.2,3.7],heineken:[75.06,-11.2,-2.6],carlsberg:[1341.89,30.5,17.9],asahi:[2709.89,51.0,20.6],kirin:[1708.42,-43.6,-23.8],constellation:[114.28,-17.1,-7.4],molson_coors:[76.72,110.0,84.0],royal_unibrew:[966.53,94.7,60.6],cr_beer:[73.34,266.2,135.0]}
+test('control values of the eight DCFs (workbook v8)',()=>{
+  const expected={abi:[70.16,59.85],heineken:[81.82,75.29],carlsberg:[1013,1008.74],asahi:[1778.5,1901.24],constellation:[132.95,162.64],molson_coors:[36.48,47.12],royal_unibrew:[479.4,639.6],cr_beer:[22.96,32.65]}
   assert.deepEqual(Object.keys(data.companies).sort(),Object.keys(expected).sort())
-  for(const [id,[value,base,median]] of Object.entries(expected)){
-    const v=data.companies[id].valuation
-    near(v.value,value,0.005,id); near(v.upsideBase*100,base,0.051,id); near(v.upsideMedian*100,median,0.051,id)
+  for(const [id,[price,value]] of Object.entries(expected)){near(data.companies[id].price,price,.005,id);near(data.companies[id].value,value,.006,id)}
+})
+
+test('the DCF alone gives the value',()=>{
+  for(const c of list){
+    near(c.value/c.price-1,c.upside.dcf,2e-6,c.id)
+    near(c.scenarios[0],c.upside.dcf,2e-6,c.id+' base scenario')
+    near(c.steps.reduce((a,b)=>a+b,0),c.upside.dcf,1e-5,c.id+' steps')
+    near(c.waccGrid[2][2],c.upside.dcf,2e-5,c.id+' centre of the WACC grid')
+    near(c.bridge.slice(0,-1).reduce((a,b)=>a+b.perShare,0),c.value,c.value*1e-4,c.id+' bridge')
   }
 })
 
-test('pair formulas reproduce the 50/50 figures',()=>{
-  const get=id=>data.assumptions.find(a=>a.id===id).value
-  const rates={cash:get('cashRate'),borrowFee:get('borrowFee'),financingSpread:get('financingSpread')}
-  assert.equal(data.longShort.pairs.length,36)
-  for(const p of data.longShort.pairs){
-    const s=pairStats(p,0.5,1,rates)
+test('pair formulas reproduce the 22 pairs of the workbook',()=>{
+  assert.equal(data.pairs.length,22)
+  assert.ok(data.pairs.every(p=>!p.label.includes('AB InBev')||p.label.includes('Heineken')))
+  for(const p of data.pairs){
+    const s=pairStats(p,.5,data.rates), a=data.companies[p.long], b=data.companies[p.short]
     near(s.expectedReturn,p.return5050,5e-5,p.label); near(s.volatility,p.vol5050,5e-5,p.label); near(s.sharpe,p.sharpe5050,5e-4,p.label)
+    near(pairStats(p,p.bestShort,data.rates).sharpe,p.bestSharpe,5e-4,p.label+' best split')
+    near(legReturn(a.scenarioMean,a.dividendYield),p.returnLong,2e-5,p.label+' long'); near(legReturn(b.scenarioMean,b.dividendYield),p.returnShort,2e-5,p.label+' short')
+    near(100*(p.upsideLong-p.upsideShort),p.gap,2e-3,p.label+' gap')
   }
 })
 
-test('funnel and company identifiers',()=>{
-  assert.deepEqual(data.longShort.funnel.map(f=>f.pairs),[36,18,15,12,3,3])
-  assert.equal(data.longShort.pairs.filter(p=>p.eligible).length,3)
+test('the chosen pair and its tests are consistent',()=>{
+  assert.ok(pair)
+  assert.ok(pair.rules)
+  near(data.chosen.scenarios.reduce((a,s)=>a+s.weight*s.ret,0),pair.return5050,2e-5,'weighted scenarios')
+  near(data.chosen.scenarios[0].gap,pair.gap,2e-3,'base gap')
   for(const id of Object.keys(data.companies))assert.ok(companies.entities[id],id)
+})
+
+test('what-if grids start from the DCF and move the right way',()=>{
+  for(const id of [long,short]){
+    const g=whatIf[id], at=s=>readGrid(g,s), base=at({})
+    assert.equal(g.grid.length,g.axes.reduce((n,a)=>n*a[1].length,1))
+    near(base,100*data.companies[id].upside.dcf,.06,id)
+    assert.ok(at({wacc:1})<base&&at({g:1})>base&&at({price:-1})<base&&at({margin:1})>base,id)
+    near(at({price:.25}),(at({price:0})+at({price:.5}))/2,1e-6,id+' between two points')
+  }
+})
+
+test('effect of news on a DCF',()=>{
+  for(const c of list){
+    const input={price:c.price,value:c.value,enterprisePerShare:c.bridge[0].perShare,minorityPerShare:c.bridge.find(b=>b.label==='Minority interests').perShare,shifts:data.gridShifts,upsideByWacc:c.waccGrid.map(r=>r[2])}
+    near(newsValue(input,0,0),c.value,c.value*2e-5,c.id)
+    assert.ok(newsValue(input,.05,0)>c.value&&newsValue(input,0,.005)<c.value)
+  }
+})
+
+test('simulator agrees with the stored pair',()=>{
+  const position={capital:100000,longShare:.5,months:12}
+  near(outlook(pair,position,data.rates).gain,100000*pair.return5050,10,'gain')
+  near(scenarioPnl(position,0,0,data.rates).total,100000*(data.rates.cash-data.rates.borrowFee*.5),.01,'flat market')
+  near(scenarioPnl(position,.1,-.1,data.rates).total-scenarioPnl(position,0,0,data.rates).total,10000,.01,'gap')
 })
 
 test('revenue by continent adds up to 100% for every group and for the sector',async()=>{
@@ -60,51 +92,4 @@ test('headline reading finds the right brewers and stays silent otherwise',async
   assert.deepEqual(ids('Sapporo Most Improved While Constellation Turns Red'),['constellation'])
   assert.ok(analyse('Beer Kicks Off December in the Green, per Circana Weekly Scans').exposed.every(e=>!e.direct))
   assert.deepEqual(ids('Oat dairy overcapacity triggers write-down at Raisio'),[])
-})
-
-const { study, retainedValue, scenarioPnl, outlook }=await import('../src/investMath.ts')
-const rule=id=>data.assumptions.find(a=>a.id===id).value
-const rates={cash:rule('cashRate'),borrowFee:rule('borrowFee'),financingSpread:rule('financingSpread')}
-const rules={...rates,upsideCap:rule('upsideCap'),years:rule('convergenceYears'),minVariants:rule('minVariants'),maxRevenueRatio:3}
-const run=(weighting,scenario)=>{
-  const list=Object.values(data.companies).map(c=>({id:c.id,price:c.valuation.price,costOfEquity:c.valuation.costOfEquity,volatility:c.valuation.volatility,comparable:c.valuation.final.comparable,revenueEur:c.valuation.final.revenueEur,
-    values:c.valuation.final.scenarioValues[scenario],variantUpsides:c.valuation.final.variantUpsides[scenario]}))
-  const {ids,matrix}=data.statistics.correlation
-  return study(list,(a,b)=>matrix[ids.indexOf(a)][ids.indexOf(b)],weighting,rules)
-}
-
-test('retained values come from the team DCF alone',()=>{
-  for(const [id,c] of Object.entries(data.companies))near(retainedValue(c.valuation.final.scenarioValues.moderate,'dcf')/c.valuation.final.value,1,1e-5,id)
-})
-
-test('sensitivity base case equals the retained upsides',()=>{
-  for(const [id,c] of Object.entries(data.companies))near(data.sensitivity.base.up[id],c.valuation.final.upside,2e-3,id)
-  assert.ok(data.sensitivity.tornado.length>=10)
-})
-
-test('the choice test returns the stored recommended pair and respects the size rule',()=>{
-  const s=run('dcf','moderate'), top=s.admissible[0], {long,short}=data.longShort.chosen
-  assert.equal(`${top.long}/${top.short}`,`${long}/${short}`); assert.equal(s.strictRule,true)
-  assert.ok(top.revenueRatio<=3)
-  assert.ok(s.pairs.filter(p=>p.revenueRatio>3).every(p=>!p.strict))
-  for(const p of data.longShort.pairs)near(s.pairs.find(q=>(q.long===p.long&&q.short===p.short))?.revenueRatio??p.revenueRatio,p.revenueRatio,p.revenueRatio*1e-3,p.label)
-})
-
-test('simulator agrees with the stored pair',()=>{
-  const {long,short}=data.longShort.chosen
-  const pair=data.longShort.pairs.find(p=>p.long===long&&p.short===short)
-  const position={capital:100000,longShare:.5,size:1,months:12}
-  near(outlook(pair,position,rates).gain,100000*pair.return5050,10,'gain')
-  near(scenarioPnl(position,0,0,rates).total,100000*(rates.cash-rates.borrowFee*.5),.01,'flat market')
-  near(scenarioPnl(position,.1,-.1,rates).total-scenarioPnl(position,0,0,rates).total,10000,.01,'spread')
-})
-
-test('DCF page identities: roll-forward, per share and EV',()=>{
-  for(const [id,c] of Object.entries(data.companies)){
-    const d=c.dcf, b=d.bridge, eq=b.find(x=>x.label.startsWith('Equity value at')).value, last=b[b.length-1].value
-    near(eq*d.rollForwardFactor-d.dividendsSinceBalanceDate,last,Math.abs(last)*1e-4,id+' roll-forward')
-    near(last/d.sharesMillion/d.fxPerValueUnit,c.valuation.value,0.01,id+' per share')
-    const lines=b.slice(0,b.findIndex(x=>x.label.startsWith('Enterprise value'))).reduce((s,x)=>s+x.value,0)
-    near(lines,d.enterpriseValueModel,Math.abs(lines)*1e-3,id+' EV lines')
-  }
 })
