@@ -13,6 +13,9 @@ export function pairStats(p:PairInput,shortShare:number,r:Rates) {
 // Expected return of one share over 12 months: part of the gap to the value closes, plus the dividend.
 export const legReturn=(upside:number,dividendYield:number,closed=.5)=>closed*upside+dividendYield
 
+// Value we keep against the price: half our DCF, a quarter for each multiple. The multiples do not move with our assumptions.
+export const keptUpside=(dcf:number,evEbitda:number,pe:number)=>dcf/2+(evEbitda+pe)/4
+
 // Grids calculated by the valuation model: value against the price (%) for every combination of the axes, last axis first to move.
 export type Grid = { axes:[string,number[]][]; grid:number[] }
 

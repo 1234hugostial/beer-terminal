@@ -68,7 +68,7 @@ nav{display:flex;align-self:stretch;gap:28px}nav button{border:0;background:none
 .val-link{border:0;background:none;color:var(--amber);padding:0;font:inherit;cursor:pointer;text-align:left}
 .val-downloads{display:flex;gap:8px;flex-wrap:wrap}.val-downloads a{border:1px solid var(--border);background:var(--panel);color:var(--amber);border-radius:7px;padding:10px 14px;font-size:12px;text-decoration:none}
 .val-badge{display:inline-block;width:18px;text-align:center;border-radius:4px;border:1px solid var(--border);font-size:10px;font-weight:700}.val-badge-F{color:var(--positive)}.val-badge-E{color:var(--amber)}.val-badge-O{color:var(--negative)}
-.val-metrics{margin-top:14px;border-top:1px solid var(--border)}.val-metrics .metric{min-height:86px}.val-metrics .metric-value{font-size:20px}
+.val-metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px;border-top:1px solid var(--border)}.val-metrics .metric{min-height:86px}.val-metrics .metric-value{font-size:20px}
 .val-field-row{display:grid;grid-template-columns:170px minmax(0,1fr) 110px;align-items:center;gap:10px;font-size:12px}.val-field-row small{color:var(--muted);font-size:10px}
 .val-track{position:relative;height:28px}.val-track>*{position:absolute}.val-grid,.val-zero{top:0;bottom:0;width:1px;background:var(--line)}.val-zero{background:var(--text)}
 .val-range{top:10px;height:8px;opacity:.45}.val-range.pos{background:var(--positive)}.val-range.neg{background:var(--negative)}

@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Bridge, Flows, Gap, Steps, WaccGrid, byUpside, money } from './Valuation'
+import { Bridge, Flows, Gap, Steps, WaccGrid, money } from './Valuation'
 import { Card, Header, Table, Tabs, num, pct, signed, useModel, type Company, type Model } from './valuationData'
 
-const TABS=['Summary','From today to our value','WACC and g','Worked example','How it works'] as const
+const TABS=['Summary','From today to our DCF','WACC and g','Worked example','How it works'] as const
 
 export default function DcfPage({onOpen}:{onOpen:(id:string|null)=>void}) {
   const {data,failed}=useModel()
@@ -16,30 +16,32 @@ export default function DcfPage({onOpen}:{onOpen:(id:string|null)=>void}) {
     <Header data={data} eyebrow="Discounted cash flow · eight brewers" title="Our DCF"/>
     <Tabs value={tab} items={TABS} onChange={setTab}/>
     {tab==='Summary'&&<Summary data={data} onOpen={onOpen}/>}
-    {tab==='From today to our value'&&<>{picker}<Steps data={data} c={c}/><AllSteps data={data}/></>}
+    {tab==='From today to our DCF'&&<>{picker}<Steps data={data} c={c}/><AllSteps data={data}/></>}
     {tab==='WACC and g'&&<>{picker}<WaccGrid data={data} c={c}/><Rates data={data}/></>}
     {tab==='Worked example'&&<>{picker}<Example c={c}/><Flows c={c}/><Bridge c={c}/></>}
     {tab==='How it works'&&<div className="dcf-text"><Formulas/></div>}
   </main>
 }
 
+const byDcf=(data:Model)=>Object.values(data.companies).sort((a,b)=>b.upside.dcf-a.upside.dcf)
+
 function Summary({data,onOpen}:{data:Model; onOpen:(id:string)=>void}) {
-  const list=byUpside(data)
+  const list=byDcf(data)
   return <>
-    <Card title="Value per share" note="Same method for the eight companies. The value is the present value of the cash flows we project, less the debt.">
-      <Table head={['Company','Price','Our DCF','Against the price','Verdict','EV/EBITDA 2026 at our value','EV/EBITDA 2026 in the market']} rows={list.map(c=>[<button className="val-link" onClick={()=>onOpen(c.id)}>{c.name}</button>,money(c,c.price),<strong>{money(c,c.value)}</strong>,<Gap v={c.upside.dcf}/>,c.verdict,`${num(c.evEbitdaOurs,1)}x`,`${num(c.evEbitda,1)}x`])}/></Card>
+    <Card title="DCF value per share" note="The DCF is half of the value we keep. Same method for the eight companies. The value is the present value of the cash flows we project, less the debt.">
+      <Table head={['Company','Price','Our DCF','Against the price','Value we keep, against the price','EV/EBITDA 2026 at our DCF','EV/EBITDA 2026 in the market']} rows={list.map(c=>[<button className="val-link" onClick={()=>onOpen(c.id)}>{c.name}</button>,money(c,c.price),<strong>{money(c,c.dcfValue)}</strong>,<Gap v={c.upside.dcf}/>,<Gap v={c.upside.kept}/>,`${num(c.evEbitdaOurs,1)}x`,`${num(c.evEbitda,1)}x`])}/></Card>
     <Card title="Growth is not value" note="A company that grows fast can be too expensive, and one that does not grow can be too cheap. What counts is the growth that the price already expects.">
-      <Table head={['Company','Sales growth we expect','Sales growth in the price','Difference (points a year)','Value against price']} rows={list.map(c=>[c.name,signed(c.growth),signed(c.growthInPrice),<Gap v={c.growth-c.growthInPrice} digits={1}/>,<Gap v={c.upside.dcf}/>])}/></Card>
+      <Table head={['Company','Sales growth we expect','Sales growth in the price','Difference (points a year)','Our DCF against price']} rows={list.map(c=>[c.name,signed(c.growth),signed(c.growthInPrice),<Gap v={c.growth-c.growthInPrice} digits={1}/>,<Gap v={c.upside.dcf}/>])}/></Card>
   </>
 }
 
 function AllSteps({data}:{data:Model}) {
   return <Card title="The same steps for the eight companies (% of the share price)">
-    <Table head={['Company','Our DCF',...data.stepLabels]} rows={byUpside(data).map(c=>[c.name,<strong><Gap v={c.upside.dcf}/></strong>,...c.steps.map(v=><Gap v={v}/>)])}/></Card>
+    <Table head={['Company','Our DCF',...data.stepLabels]} rows={byDcf(data).map(c=>[c.name,<strong><Gap v={c.upside.dcf}/></strong>,...c.steps.map(v=><Gap v={v}/>)])}/></Card>
 }
 
 function Rates({data}:{data:Model}) {
-  const list=byUpside(data)
+  const list=byDcf(data)
   return <>
     <Card title="How we get each WACC" note="The asset beta is the same for all, because they do the same business. The debt, the tax and the countries make the difference. The WACC is an average over the regions of the company.">
       <Table head={['Company','Asset beta','Debt / value','Equity beta','Tax','Net debt / EBITDA','Credit spread','WACC 2027','WACC 2035','WACC 2050']} rows={list.map(c=>{const w=c.waccParts;return [c.name,num(w.assetBeta,3),pct(w.debtWeight,0),num(w.equityBeta,2),pct(w.tax,0),`${num(w.leverage,1)}x`,pct(w.creditSpread),pct(c.wacc),pct(w.later[1]),pct(w.later[2])]})}/></Card>
@@ -59,8 +61,8 @@ function Example({c}:{c:Company}) {
       ['Free cash flow 2027',<F>EBITDA − tax − investment − leases − working capital</F>,num(d.fcff[0])],
       ['Value today of 2027',<F>FCFF / (1 + WACC) ^ 0.5, region by region</F>,`${num(d.fcff[0])} at a WACC of ${pct(d.wacc[0])} = ${num(d.pv[0])}`],
       ['Enterprise value',<F>sum of all years to 2100, and a small part after</F>,num(ev.value)],
-      ['Value per share',<F>(enterprise value − debt and other claims) / shares</F>,money(c,c.value)],
-      ['Against the price',<F>value / price − 1</F>,`${num(c.value,2)} / ${num(c.price,2)} − 1 = ${signed(c.upside.dcf)}`]]}/></Card>
+      ['Value per share',<F>(enterprise value − debt and other claims) / shares</F>,money(c,c.dcfValue)],
+      ['Against the price',<F>value / price − 1</F>,`${num(c.dcfValue,2)} / ${num(c.price,2)} − 1 = ${signed(c.upside.dcf)}`]]}/></Card>
 }
 
 const FORMULAS:[string,string,string][]=[

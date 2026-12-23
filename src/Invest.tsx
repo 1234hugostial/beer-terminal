@@ -19,7 +19,7 @@ export function Simulator({data,pair}:{data:Model; pair:Pair}) {
   const presets:[string,number][]=[['50 / 50',.5],['Best Sharpe',1-pair.bestShort]]
   const long=data.companies[pair.long], short=data.companies[pair.short]
   const legs=[['Buy',pair.long,long,longAmount(position)],['Sell short',pair.short,short,shortAmount(position)]] as const
-  const moves:[string,number,number][]=[['Both reach our DCF',pair.upsideLong,pair.upsideShort],['Both go halfway',pair.upsideLong/2,pair.upsideShort/2],['Nothing moves',0,0],['Sector falls 20%',-.2,-.2],['Sector rises 20%',.2,.2],['The gap goes against you',-.15,.15]]
+  const moves:[string,number,number][]=[['Both reach our value',pair.upsideLong,pair.upsideShort],['Both go halfway',pair.upsideLong/2,pair.upsideShort/2],['Nothing moves',0,0],['Sector falls 20%',-.2,-.2],['Sector rises 20%',.2,.2],['The gap goes against you',-.15,.15]]
   const path=Array.from({length:13},(_,i)=>{const m=Math.round(months*i/12*10)/10, x=outlook(pair,{...position,months:m},rates);return {month:m,expected:Math.round(capital+x.gain),cash:Math.round(capital+x.cashGain),band:[Math.round(capital+x.gain-x.deviation),Math.round(capital+x.gain+x.deviation)]}})
   const slider=(label:string,shown:string,value:number,min:number,max:number,step:number,set:(v:number)=>void)=><label className="val-slider"><span>{label}: <strong>{shown}</strong></span><input type="range" aria-label={label} min={min} max={max} step={step} value={value} onChange={e=>set(Number(e.target.value))}/></label>
   return <>
@@ -33,7 +33,7 @@ export function Simulator({data,pair}:{data:Model; pair:Pair}) {
       </div>
       <Table head={['Order','Amount (EUR)','Price (EUR)','Whole shares']} rows={legs.map(([side,id,v,value])=>[`${side} ${BREWER_NAMES[id]}`,num(Math.round(value)),num(v.priceEur,2),num(Math.floor(value/v.priceEur))])}/>
     </Card>
-    <Card title="2. What to expect" note="Model outputs, not a promise. The expected return holds only if half of the gap to our DCF closes in 12 months. Longer periods use the same pace, which is optimistic. The band is one standard deviation each side: roughly one time in three the result falls outside it.">
+    <Card title="2. What to expect" note="Model outputs, not a promise. The expected return holds only if half of the gap to our value closes in 12 months. Longer periods use the same pace, which is optimistic. The band is one standard deviation each side: roughly one time in three the result falls outside it.">
       <div className="metrics-grid val-metrics">
         <Metric label="Expected gain" value={gainText(o.gain)} cls={tone(o.gain)} hint={`${pct(o.expectedReturn)} a year`}/>
         <Metric label="Likely range" value={`${gainText(o.gain-o.deviation)} to ${gainText(o.gain+o.deviation)}`} hint={`Volatility ${pct(o.volatility)} a year`}/>

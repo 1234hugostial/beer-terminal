@@ -33,7 +33,7 @@ export default function LongShortPage() {
 }
 
 function Picker({data,pair,main,onChange}:{data:Model; pair:Pair; main:Pair; onChange:(label:string|null)=>void}) {
-  return <Card title="Choose a pair (buy / sell)" note="The company with the higher DCF value against its price is always the one we buy.">
+  return <Card title="Choose a pair (buy / sell)" note="The company with the higher value against its price is always the one we buy.">
     <div className="val-picker"><label className="map-select-label">Pair<select aria-label="Pair" value={pair.label} onChange={e=>onChange(e.target.value)}>{data.pairs.map(p=><option key={p.label} value={p.label}>{p.label}{p===main?' (our pair)':''}</option>)}</select></label>
       {pair!==main&&<button className="val-link" onClick={()=>onChange(null)}>Back to our pair</button>}</div></Card>
 }
@@ -70,9 +70,9 @@ function Tests({data}:{data:Model}) {
       <div className="chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={bars} margin={{left:-14}}><CartesianGrid stroke="var(--line)" vertical={false}/><XAxis dataKey="name" {...axis} interval={0}/><YAxis {...axis}/><Tooltip contentStyle={tooltipStyle} formatter={v=>`${points(Number(v))} points`}/><ReferenceLine y={0} stroke="var(--text)"/><Bar dataKey="gap" name="Gap" isAnimationActive={false}>{bars.map(b=><Cell key={b.name} fill={b.gap<0?'#c77f72':'#73a88b'}/>)}</Bar></BarChart></ResponsiveContainer></div>
       <Table head={['Scenario','Weight',BREWER_NAMES[c.long],BREWER_NAMES[c.short],'Gap (points)','Return at 50 / 50']} rows={c.scenarios.map(s=>[s.name,pct(s.weight,0),signed(s.long,0),signed(s.short,0),<Points v={s.gap}/>,pct(s.ret)])}/></Card>
     <Card title="America and Europe: best and worst cases" note="Beer volumes 2 points a year faster or slower than our base scenario. Return at 50 / 50 if the case is true.">
-      <Table head={['Case','Gap (points)','Return']} rows={c.cases.map(s=>[s.name,<Points v={s.gap}/>,pct(s.ret)])}/></Card>
-    <Card title="What can prove us wrong" note={`Base gap: ${num(c.scenarios[0].gap)} points.`}>
-      <Table wrap head={['Test','Gap left','Why','What to watch']} rows={c.risks.map(r=>[r.test,<Points v={r.gap}/>,r.why,r.watch])}/></Card>
+      <Table head={['Case','Gap (points)','Our DCF alone','Return']} rows={c.cases.map(s=>[s.name,<Points v={s.gap}/>,<Points v={s.dcfGap}/>,pct(s.ret)])}/></Card>
+    <Card title="What can prove us wrong" note={`Base gap: ${num(c.scenarios[0].gap)} points. The multiples do not move with our assumptions, so the gap we keep moves half as much as the DCF gap.`}>
+      <Table wrap head={['Test','Gap left','Our DCF alone','Why','What to watch']} rows={c.risks.map(r=>[r.test,<Points v={r.gap}/>,<Points v={r.dcfGap}/>,r.why,r.watch])}/></Card>
     <Card title="How fast must the gap close?" note="Closing half of the gap in 12 months is our assumption, not a fact.">
       <Table head={['Part of the gap closed in 12 months',...c.speed.map(s=>pct(s.closed,0))]} rows={[['Return at 50 / 50',...c.speed.map(s=>pct(s.ret))]]}/></Card>
   </>
@@ -116,9 +116,9 @@ function Risk({data}:{data:Model}) {
 }
 
 const THEORY:[string,string][]=[
-  ['What we do','We buy a share that our DCF finds too cheap and sell, for the same amount, one that is too expensive or fairly priced. We earn the change in the gap between the two.'],
+  ['What we do','We buy a share that we find too cheap and sell, for the same amount, one that is too expensive or fairly priced. We earn the change in the gap between the two.'],
   ['Why two shares','If the whole beer market or the stock market falls, the loss on one side is partly covered by the other.'],
-  ['The gap','Value against price of the company we buy, minus the same figure for the company we sell, in points. Only our DCF counts.'],
+  ['The gap','Value against price of the company we buy, minus the same figure for the company we sell, in points. The value is half our DCF, a quarter EV/EBITDA and a quarter P/E.'],
   ['The return','Half of the gap closes in 12 months, plus dividends and cash interest, less the cost of borrowing the shares we sell. We take the weighted average of four market scenarios.'],
   ['The Sharpe ratio','(return − cash rate) / volatility: how much return each unit of risk gives.'],
   ['The main danger','A cheap share can stay cheap. And a share we sell can rise without limit.'],

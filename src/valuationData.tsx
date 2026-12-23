@@ -5,9 +5,9 @@ export type Year={year:number; type:'reported'|'projected'; revenue:number|null;
 export type Division={name:string; sales2026:number; share2025:number|null; share2030:number|null; share2035:number|null; market:number|null; shareGain:number|null; volumes:number|null; priceMix:number|null; sales:number|null}
 export type Company={
   id:string; code:string; name:string; currency:string; unit:string; price:number; priceEur:number; value:number; verdict:string
-  // Value against the price. Only the DCF gives the value; the other lines are checks.
-  upside:{dcf:number; evEbitda:number; pe:number; dividends:number; analysts:number}
-  scenarios:number[]; scenarioMean:number; evEbitda:number; pe:number; evEbitdaOurs:number; growth:number; growthInPrice:number; g:number; gInPrice:number; wacc:number; waccLong:number; valueSplit:number[]
+  // Value against the price. value and upside.kept: half our DCF, a quarter EV/EBITDA, a quarter P/E. dcfValue: our DCF alone.
+  dcfValue:number; upside:{kept:number; dcf:number; evEbitda:number; pe:number; dividends:number; analysts:number}
+  scenarios:number[]; dcfScenarios:number[]; scenarioMean:number; evEbitda:number; pe:number; evEbitdaOurs:number; growth:number; growthInPrice:number; g:number; gInPrice:number; wacc:number; waccLong:number; valueSplit:number[]
   waccParts:{assetBeta:number; debtWeight:number; equityBeta:number; tax:number; leverage:number; creditSpread:number; later:number[]}
   steps:number[]; waccGrid:number[][]; shares:number; bridge:{label:string; value:number; perShare:number}[]
   dcfYears:{years:number[]; fcff:number[]; wacc:number[]; pv:number[]; cumulative:number[]}
@@ -20,8 +20,8 @@ export type Model={
   meta:{version:string; priceDate:string; disclaimer:string}; rates:Rates
   stepLabels:string[]; scenarioNames:string[]; scenarioWeights:number[]; gridShifts:number[]; withoutDcf:string[]
   companies:Record<string,Company>; logicTests:string[]; pairs:Pair[]
-  chosen:{long:string; short:string; story:string[]; weaknesses:string[]; risks:{test:string; gap:number; why:string; watch:string}[]
-    scenarios:{name:string; weight:number; long:number; short:number; gap:number; ret:number}[]; cases:{name:string; gap:number; ret:number}[]; speed:{closed:number; ret:number}[]; breakEven:number}
+  chosen:{long:string; short:string; story:string[]; weaknesses:string[]; risks:{test:string; gap:number; dcfGap:number; why:string; watch:string}[]
+    scenarios:{name:string; weight:number; long:number; short:number; gap:number; ret:number}[]; cases:{name:string; gap:number; dcfGap:number; ret:number}[]; speed:{closed:number; ret:number}[]; breakEven:number}
   market:{years:number[]; zones:Zone[]}
   statistics:{months:string[]; returns:Record<string,number[]>; ids:string[]; correlation:number[][]
     risk:Record<string,{name:string; vol5:number; vol10:number; beta5:number; beta10:number; mean5:number; worstMonth5:number; maxDrawdown10:number}>}

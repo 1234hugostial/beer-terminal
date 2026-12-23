@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { legReturn, newsValue, pairStats, readGrid } from '../src/valuationMath.ts'
+import { keptUpside, legReturn, newsValue, pairStats, readGrid } from '../src/valuationMath.ts'
 import { outlook, scenarioPnl } from '../src/investMath.ts'
 
 const read=name=>JSON.parse(readFileSync(new URL(`../public/data/${name}`,import.meta.url),'utf8'))
@@ -10,19 +10,22 @@ const near=(a,b,tolerance,message)=>assert.ok(Math.abs(a-b)<=tolerance,`${messag
 const list=Object.values(data.companies), {long,short}=data.chosen
 const pair=data.pairs.find(p=>p.long===long&&p.short===short)
 
-test('control values of the eight DCFs (workbook v8)',()=>{
+test('control values of the eight DCFs (workbook v9)',()=>{
   const expected={abi:[70.16,59.85],heineken:[81.82,75.29],carlsberg:[1013,1008.74],asahi:[1778.5,1901.24],constellation:[132.95,162.64],molson_coors:[36.48,47.12],royal_unibrew:[479.4,639.6],cr_beer:[22.96,32.65]}
   assert.deepEqual(Object.keys(data.companies).sort(),Object.keys(expected).sort())
-  for(const [id,[price,value]] of Object.entries(expected)){near(data.companies[id].price,price,.005,id);near(data.companies[id].value,value,.006,id)}
+  for(const [id,[price,value]] of Object.entries(expected)){near(data.companies[id].price,price,.005,id);near(data.companies[id].dcfValue,value,.006,id)}
 })
 
-test('the DCF alone gives the value',()=>{
+test('the value is half DCF, half multiples',()=>{
   for(const c of list){
-    near(c.value/c.price-1,c.upside.dcf,2e-6,c.id)
-    near(c.scenarios[0],c.upside.dcf,2e-6,c.id+' base scenario')
+    near(c.dcfValue/c.price-1,c.upside.dcf,2e-5,c.id)
+    near(c.value/c.price-1,c.upside.kept,2e-6,c.id)
+    near(keptUpside(c.upside.dcf,c.upside.evEbitda,c.upside.pe),c.upside.kept,2e-6,c.id+' weights')
+    c.scenarios.forEach((u,i)=>near(keptUpside(c.dcfScenarios[i],c.upside.evEbitda,c.upside.pe),u,2e-4,c.id+' scenario '+i))
+    near(c.scenarios[0],c.upside.kept,2e-6,c.id+' base scenario')
     near(c.steps.reduce((a,b)=>a+b,0),c.upside.dcf,1e-5,c.id+' steps')
     near(c.waccGrid[2][2],c.upside.dcf,2e-5,c.id+' centre of the WACC grid')
-    near(c.bridge.slice(0,-1).reduce((a,b)=>a+b.perShare,0),c.value,c.value*1e-4,c.id+' bridge')
+    near(c.bridge.slice(0,-1).reduce((a,b)=>a+b.perShare,0),c.dcfValue,c.dcfValue*1e-4,c.id+' bridge')
   }
 })
 
@@ -43,6 +46,8 @@ test('the chosen pair and its tests are consistent',()=>{
   assert.ok(pair.rules)
   near(data.chosen.scenarios.reduce((a,s)=>a+s.weight*s.ret,0),pair.return5050,2e-5,'weighted scenarios')
   near(data.chosen.scenarios[0].gap,pair.gap,2e-3,'base gap')
+  assert.equal(long,'molson_coors'); assert.equal(short,'carlsberg')
+  near(pair.sharpe5050,1.05,.005,'Sharpe'); near(pair.return5050,.1804,.0005,'return')
   for(const id of Object.keys(data.companies))assert.ok(companies.entities[id],id)
 })
 
@@ -58,9 +63,9 @@ test('what-if grids start from the DCF and move the right way',()=>{
 
 test('effect of news on a DCF',()=>{
   for(const c of list){
-    const input={price:c.price,value:c.value,enterprisePerShare:c.bridge[0].perShare,minorityPerShare:c.bridge.find(b=>b.label==='Minority interests').perShare,shifts:data.gridShifts,upsideByWacc:c.waccGrid.map(r=>r[2])}
-    near(newsValue(input,0,0),c.value,c.value*2e-5,c.id)
-    assert.ok(newsValue(input,.05,0)>c.value&&newsValue(input,0,.005)<c.value)
+    const input={price:c.price,value:c.dcfValue,enterprisePerShare:c.bridge[0].perShare,minorityPerShare:c.bridge.find(b=>b.label==='Minority interests').perShare,shifts:data.gridShifts,upsideByWacc:c.waccGrid.map(r=>r[2])}
+    near(newsValue(input,0,0),c.dcfValue,c.dcfValue*2e-5,c.id)
+    assert.ok(newsValue(input,.05,0)> c.dcfValue&&newsValue(input,0,.005)<c.dcfValue)
   }
 })
 

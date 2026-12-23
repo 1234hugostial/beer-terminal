@@ -4,10 +4,11 @@ import { BREWER_NAMES } from './Library'
 import { Card, DASH, Header, Metrics, Table, Tabs, axis, longDate, num, pct, signed, tone, tooltipStyle, useModel, type Company, type Model, type Year } from './valuationData'
 
 export const money=(c:Company,v:number)=>`${num(v,v<1000?2:0)} ${c.currency}`
-export const byUpside=(data:Model)=>Object.values(data.companies).sort((a,b)=>b.upside.dcf-a.upside.dcf)
+export const byUpside=(data:Model)=>Object.values(data.companies).sort((a,b)=>b.upside.kept-a.upside.kept)
 export const Gap=({v,digits=0}:{v:number|null|undefined; digits?:number})=><span className={tone(v)}>{signed(v,digits)}</span>
 const compact=(v:number)=>Intl.NumberFormat('en',{notation:'compact'}).format(v)
-const CHECKS=[['evEbitda','EV/EBITDA'],['pe','P/E'],['dividends','Dividends and buybacks'],['analysts','Analyst target']] as const
+const PARTS=[['dcf','Our DCF (half)'],['evEbitda','EV/EBITDA (a quarter)'],['pe','P/E (a quarter)']] as const
+const CHECKS=[['dividends','Dividends and buybacks'],['analysts','Analyst target']] as const
 
 export default function ValuationPage({company,onOpen}:{company:string|null; onOpen:(id:string|null)=>void}) {
   const {data,failed}=useModel()
@@ -16,7 +17,7 @@ export default function ValuationPage({company,onOpen}:{company:string|null; onO
   const selected=company?data.companies[company]:undefined
   if(selected)return <CompanySheet key={selected.id} data={data} company={selected} onBack={()=>onOpen(null)}/>
   return <main className="report">
-    <Header data={data} eyebrow="Eight brewers · one DCF" title="Valuation"/>
+    <Header data={data} eyebrow="Eight brewers · three methods" title="Valuation"/>
     <Tabs value={tab} items={['Overview','Beer market','Market share','Method & sources'] as const} onChange={setTab}/>
     {tab==='Overview'&&<Overview data={data} onOpen={onOpen}/>}
     {tab==='Beer market'&&<Market data={data}/>}
@@ -28,30 +29,30 @@ export default function ValuationPage({company,onOpen}:{company:string|null; onO
 function Overview({data,onOpen}:{data:Model; onOpen:(id:string)=>void}) {
   const list=byUpside(data)
   return <>
-    <Card title="Value per share · our DCF alone" note="The DCF is the only value we use. Fair price means between −5% and +5% of the share price. Click a company to see its accounts and its DCF.">
-      <Table head={['Company','Share price','Our DCF','Value against price','Verdict','Sales growth we expect','Sales growth in the price','WACC']} rows={list.map(c=>[
-        <button className="val-link" onClick={()=>onOpen(c.id)}>{c.name}</button>,money(c,c.price),<strong>{money(c,c.value)}</strong>,<Gap v={c.upside.dcf}/>,c.verdict,signed(c.growth),signed(c.growthInPrice),pct(c.wacc)])}/>
+    <Card title="Value per share" note="Value = half our DCF, a quarter EV/EBITDA, a quarter P/E. Fair price means between −5% and +5% of the share price. Click a company to see its accounts and its DCF.">
+      <Table head={['Company','Share price','Value','Value against price','Our DCF alone','Verdict','Sales growth we expect','Sales growth in the price','WACC']} rows={list.map(c=>[
+        <button className="val-link" onClick={()=>onOpen(c.id)}>{c.name}</button>,money(c,c.price),<strong>{money(c,c.value)}</strong>,<Gap v={c.upside.kept}/>,<Gap v={c.upside.dcf}/>,c.verdict,signed(c.growth),signed(c.growthInPrice),pct(c.wacc)])}/>
       <p className="lib-note">No DCF: {data.withoutDcf.map(id=>BREWER_NAMES[id]).join(', ')}.</p>
     </Card>
     <Ranges data={data} list={list} onOpen={onOpen}/>
-    <Card title="Checks, not values" note="A multiple gives a company the price of the others, even when they grow faster. It cannot see our market forecast. So we only look at whether it agrees with the DCF. EV/EBITDA and P/E use the median of the other brewers.">
-      <Table head={['Company','Our DCF',...CHECKS.map(c=>c[1]),'EV/EBITDA today','P/E today']} rows={list.map(c=>[c.name,<strong><Gap v={c.upside.dcf}/></strong>,...CHECKS.map(([k])=><Gap v={c.upside[k]}/>),`${num(c.evEbitda,1)}x`,`${num(c.pe,1)}x`])}/></Card>
+    <Card title="The three methods and two checks" note="EV/EBITDA and P/E give a company the median multiple of the other brewers, even when they grow faster. They cannot see our market forecast, so our DCF counts for half. Dividends and analyst targets are only checks.">
+      <Table head={['Company',...PARTS.map(c=>c[1]),'Value we keep',...CHECKS.map(c=>c[1]),'EV/EBITDA today','P/E today']} rows={list.map(c=>[c.name,...PARTS.map(([k])=><Gap v={c.upside[k]}/>),<strong><Gap v={c.upside.kept}/></strong>,...CHECKS.map(([k])=><Gap v={c.upside[k]}/>),`${num(c.evEbitda,1)}x`,`${num(c.pe,1)}x`])}/></Card>
   </>
 }
 
-// Range of the DCF over the four market scenarios. Diamonds show the checks.
+// Range of the value over the four market scenarios. Diamonds show the three methods.
 function Ranges({data,list,onOpen}:{data:Model; list:Company[]; onOpen:(id:string)=>void}) {
   const low=-.4, high=1
   const at=(v:number)=>`${(Math.min(high,Math.max(low,v))-low)/(high-low)*100}%`
-  return <Card title="Our DCF in the four market scenarios, against the share price" note={`Bar: lowest to highest of the four scenarios (${data.scenarioNames.join(', ')}). Dot: base scenario. Diamonds: EV/EBITDA and P/E, for control only. Vertical line: the share price.`}>
+  return <Card title="Our value in the four market scenarios, against the share price" note={`Bar: lowest to highest of the four scenarios (${data.scenarioNames.join(', ')}). Dot: base scenario. Diamonds: our DCF, EV/EBITDA and P/E, each alone. Vertical line: the share price.`}>
     <div className="val-field">{list.map(c=>{const min=Math.min(...c.scenarios), max=Math.max(...c.scenarios);return <div className="val-field-row" key={c.id}>
       <button className="val-link" onClick={()=>onOpen(c.id)}>{c.name}</button>
       <div className="val-track">
         {[-.25,.25,.5,.75].map(t=><i key={t} className="val-grid" style={{left:at(t)}}/>)}<i className="val-zero" style={{left:at(0)}}/>
         {min<0&&<b className="val-range neg" style={{left:at(min),right:`calc(100% - ${at(Math.min(0,max))})`}}/>}
         {max>0&&<b className="val-range pos" style={{left:at(Math.max(0,min)),right:`calc(100% - ${at(max)})`}}/>}
-        {(['evEbitda','pe'] as const).map(k=><span key={k} className="val-diamond" style={{left:at(c.upside[k]),color:'var(--panel)'}} title={`${k==='pe'?'P/E':'EV/EBITDA'} ${signed(c.upside[k],0)}`}/>)}
-        <span className={`val-dot ${tone(c.upside.dcf)}`} style={{left:at(c.upside.dcf)}} title={`Our DCF ${signed(c.upside.dcf,0)}`}/>
+        {PARTS.map(([k,label])=><span key={k} className="val-diamond" style={{left:at(c.upside[k]),color:'var(--panel)'}} title={`${label} ${signed(c.upside[k],0)}`}/>)}
+        <span className={`val-dot ${tone(c.upside.kept)}`} style={{left:at(c.upside.kept)}} title={`Our value ${signed(c.upside.kept,0)}`}/>
       </div>
       <small>{signed(min,0)} to {signed(max,0)}</small>
     </div>})}
@@ -92,7 +93,7 @@ function Shares({data,onOpen}:{data:Model; onOpen:(id:string)=>void}) {
       <Table head={DIVISION_HEAD} rows={divisionRows({...c,divisions:shareOfSales(divisions)})}/>
       <button className="val-link" onClick={()=>onOpen(id)}>Open the sheet of {c.name} →</button></Card>
     <Card title="What market share does to the value of each company" note="In % of today's share price. A company can lose share and still be worth more than its price: our DCF already counts the loss.">
-      <Table head={['Company','Beer market','Market share','Prices and premium','Value against price']} rows={byUpside(data).map(x=>[x.name,<Gap v={x.steps[1]}/>,<Gap v={x.steps[2]}/>,<Gap v={x.steps[3]}/>,<Gap v={x.upside.dcf}/>])}/></Card>
+      <Table head={['Company','Beer market','Market share','Prices and premium','Our DCF against price']} rows={byUpside(data).map(x=>[x.name,<Gap v={x.steps[1]}/>,<Gap v={x.steps[2]}/>,<Gap v={x.steps[3]}/>,<Gap v={x.upside.dcf}/>])}/></Card>
   </>
 }
 const shareOfSales=(d:Company['divisions'])=>{const total=d.reduce((a,x)=>a+x.sales2026,0);return d.map(x=>({...x,sales2026:x.sales2026/total}))}
@@ -105,7 +106,8 @@ const METHOD:[string,string][]=[
   ['WACC','Same method for all: asset beta of 0.566, then the debt, the tax and the country risk of each company. One WACC per region.'],
   ['After 2035','No perpetual growth rate typed by hand. The cash flows continue to 2100 with our market forecast. We then calculate the g and the terminal value that give the same result.'],
   ['Value per share','Enterprise value − net debt − pensions − minorities + associates, divided by the number of shares.'],
-  ['Checks','EV/EBITDA, P/E, dividends and analyst targets are shown next to the DCF. They never change the value.'],
+  ['Value we keep','Half our DCF, a quarter EV/EBITDA, a quarter P/E. The multiples are the median of the other brewers today, so they do not move with our market scenarios.'],
+  ['Checks','Dividends and analyst targets are shown next to the value. They never change it.'],
 ]
 const SOURCES:[string,string,string][]=[
   ['Beer volumes and scenarios','IWSR data in Beer Terminal, IWSR first half of 2026','Regional averages; the path after 2030 is our estimate'],
@@ -130,14 +132,14 @@ function CompanySheet({data,company:c,onBack}:{data:Model; company:Company; onBa
   return <main className="report">
     <div className="breadcrumb"><button className="breadcrumb-link" onClick={onBack}>Valuation</button> / <strong>{c.name}</strong></div>
     <Header data={data} eyebrow={`${c.code} · ${c.verdict}`} title={c.name}/>
-    <Metrics items={[['Share price',money(c,c.price)],['Our DCF',money(c,c.value)],['Value against price',signed(c.upside.dcf,0),tone(c.upside.dcf)],['WACC',pct(c.wacc)]]}/>
+    <Metrics items={[['Share price',money(c,c.price)],['Our value',money(c,c.value)],['Value against price',signed(c.upside.kept,0),tone(c.upside.kept)],['Our DCF alone',money(c,c.dcfValue)],['WACC',pct(c.wacc)]]}/>
     <Tabs value={tab} items={SHEET} onChange={setTab}/>
-    {tab==='Value'&&<><Steps data={data} c={c}/><Expectations c={c}/><Card title="Checks" note="They do not change the value.">
-      <Table head={['Method','Against the price']} rows={[[<strong>Our DCF</strong>,<strong><Gap v={c.upside.dcf}/></strong>],...CHECKS.map(([k,label])=>[label,<Gap v={c.upside[k]}/>])]}/></Card></>}
+    {tab==='Value'&&<><Steps data={data} c={c}/><Expectations c={c}/><Card title="How we get the value" note="Dividends and analyst targets do not change the value.">
+      <Table head={['Method','Against the price']} rows={[...PARTS.map(([k,label])=>[label,<Gap v={c.upside[k]}/>]),[<strong>Value we keep</strong>,<strong><Gap v={c.upside.kept}/></strong>],...CHECKS.map(([k,label])=>[label,<Gap v={c.upside[k]}/>])]}/></Card></>}
     {tab==='Accounts'&&<Accounts c={c}/>}
     {tab==='DCF'&&<><Flows c={c}/><Bridge c={c}/></>}
     {tab==='WACC and g'&&<WaccGrid data={data} c={c}/>}
-    {tab==='Scenarios'&&<Card title="Our DCF in the four market scenarios"><Table head={['Scenario','Weight','Value per share','Against the price']} rows={[...c.scenarios.map((u,i)=>[data.scenarioNames[i],pct(data.scenarioWeights[i],0),money(c,c.price*(1+u)),<Gap v={u}/>]),['Weighted average','100%',money(c,c.price*(1+c.scenarioMean)),<Gap v={c.scenarioMean}/>]]}/></Card>}
+    {tab==='Scenarios'&&<Card title="Our value in the four market scenarios" note="Only the DCF moves with the market. The multiples stay at today's level."><Table head={['Scenario','Weight','Value per share','Against the price','Our DCF alone']} rows={[...c.scenarios.map((u,i)=>[data.scenarioNames[i],pct(data.scenarioWeights[i],0),money(c,c.price*(1+u)),<Gap v={u}/>,<Gap v={c.dcfScenarios[i]}/>]),['Weighted average','100%',money(c,c.price*(1+c.scenarioMean)),<Gap v={c.scenarioMean}/>,<Gap v={c.dcfScenarios.reduce((a,u,i)=>a+u*data.scenarioWeights[i],0)}/>]]}/></Card>}
     {tab==='Regions'&&<Card title="Sales by region or activity" note={DIVISION_NOTE}><Table head={DIVISION_HEAD} rows={divisionRows({...c,divisions:shareOfSales(c.divisions)})}/></Card>}
   </main>
 }
@@ -147,8 +149,8 @@ export function Steps({data,c}:{data:Model; c:Company}) {
   let running=0
   const bars=data.stepLabels.map((label,i)=>{const from=i?running:0; running+=c.steps[i]
     return {label,value:c.steps[i],range:[Math.min(from,running)*100,Math.max(from,running)*100],fill:i?(c.steps[i]<0?'#c77f72':'#73a88b'):'#8fa9c9'}})
-  bars.push({label:'Our value against the price',value:running,range:[Math.min(0,running)*100,Math.max(0,running)*100],fill:'#dfa654'})
-  return <Card title={`${c.name}: from today to our value (% of the share price)`} note="Each bar changes one group of assumptions, in this order. A different order would share the effects differently, but the last bar would not move.">
+  bars.push({label:'Our DCF against the price',value:running,range:[Math.min(0,running)*100,Math.max(0,running)*100],fill:'#dfa654'})
+  return <Card title={`${c.name}: from today to our DCF (% of the share price)`} note="Each bar changes one group of assumptions, in this order. A different order would share the effects differently, but the last bar would not move.">
     <div className="val-waterfall"><ResponsiveContainer width="100%" height="100%"><BarChart data={bars} layout="vertical" margin={{left:8,right:20}}><CartesianGrid stroke="var(--line)" horizontal={false}/><XAxis type="number" {...axis} tickFormatter={v=>`${v}%`}/><YAxis type="category" dataKey="label" {...axis} width={170} interval={0} tick={{fontSize:11,fill:'var(--muted)'}}/>
       <Tooltip contentStyle={tooltipStyle} formatter={(_x,_n,p)=>[signed(p.payload.value,1),'Effect']}/><ReferenceLine x={0} stroke="var(--text)"/><Bar dataKey="range" isAnimationActive={false}>{bars.map(b=><Cell key={b.label} fill={b.fill}/>)}</Bar></BarChart></ResponsiveContainer></div></Card>
 }
@@ -198,6 +200,6 @@ export function ValuationCard({id,onOpen}:{id:string; onOpen:(id:string)=>void})
   if(!data)return null
   const c=data.companies[id]
   return <Card title={`Valuation · ${BREWER_NAMES[id]}`} note={`Share price of ${longDate(data.meta.priceDate)}. ${data.meta.disclaimer} Model figures can differ from the library above because definitions differ.`}>
-    {c?<div className="val-result"><strong>{money(c,c.value)}</strong><span className={tone(c.upside.dcf)}>{signed(c.upside.dcf,0)} against the price · {c.verdict}</span><button className="val-link" onClick={()=>onOpen(id)}>Open valuation</button></div>:<p>No DCF.</p>}
+    {c?<div className="val-result"><strong>{money(c,c.value)}</strong><span className={tone(c.upside.kept)}>{signed(c.upside.kept,0)} against the price · {c.verdict}</span><button className="val-link" onClick={()=>onOpen(id)}>Open valuation</button></div>:<p>No DCF.</p>}
   </Card>
 }
