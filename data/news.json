@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T18:52:14.782821+00:00",
+ "updated": "2026-12-28T13:11:11.473281+00:00",
  "sources": [
   {
    "source": "Brewbound",
@@ -13,16 +13,23 @@
   },
   {
    "source": "Brewers Association",
-   "ok": true,
-   "count": 5
+   "ok": false,
+   "error": "mismatched tag: line 93, column 2"
   },
   {
    "source": "CraftBeer.com",
-   "ok": true,
-   "count": 30
+   "ok": false,
+   "error": "mismatched tag: line 93, column 2"
   }
  ],
  "items": [
+  {
+   "title": "Brewbound Live 2026 Recap: How Talea Runs 6 Profitable Taprooms Across NYC",
+   "url": "https://www.brewbound.com/news/brewbound-live-2026-recap-how-talea-runs-6-profitable-taprooms-across-nyc",
+   "published": "2026-12-28T13:00:46+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
   {
    "title": "Insider’s Week in Beer: 🫰 Water’s Free Ride In Beer Is Over",
    "url": "https://newsletter.bevnet.com/subscriber/369dee46f19846198b187c3980b07081",
