@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:58:53.104368+00:00",
+ "updated": "2026-12-29T19:00:25.913620+00:00",
  "sources": [
   {
    "source": "Brewbound",
@@ -13,16 +13,30 @@
   },
   {
    "source": "Brewers Association",
-   "ok": false,
-   "error": "mismatched tag: line 93, column 2"
+   "ok": true,
+   "count": 5
   },
   {
    "source": "CraftBeer.com",
-   "ok": false,
-   "error": "mismatched tag: line 93, column 2"
+   "ok": true,
+   "count": 30
   }
  ],
  "items": [
+  {
+   "title": "Brewbound’s Most Listened To Podcast Episodes of 2026",
+   "url": "https://www.brewbound.com/news/brewbounds-most-listened-to-podcast-episodes-of-2026",
+   "published": "2026-12-29T14:00:22+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "How Seth Green’s Hellbent Is Drawing From Hollywood’s Playbook",
+   "url": "https://www.brewbound.com/news/how-seth-greens-hellbent-is-drawing-from-hollywoods-playbook",
+   "published": "2026-12-29T13:15:32+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
   {
    "title": "Bev-Alc Dishes Out Coal Ahead of Christmas Week; Losses Accelerate Across Industry, per Circana Weekly Scans",
    "url": "https://www.brewbound.com/news/bev-alc-dishes-out-coal-ahead-of-christmas-week-losses-accelerate-across-industry-per-circana-weekly-scans",
