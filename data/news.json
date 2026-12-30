@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T19:00:25.913620+00:00",
+ "updated": "2026-12-30T01:09:36.485132+00:00",
  "sources": [
   {
    "source": "Brewbound",
@@ -13,16 +13,23 @@
   },
   {
    "source": "Brewers Association",
-   "ok": true,
-   "count": 5
+   "ok": false,
+   "error": "mismatched tag: line 93, column 2"
   },
   {
    "source": "CraftBeer.com",
-   "ok": true,
-   "count": 30
+   "ok": false,
+   "error": "mismatched tag: line 93, column 2"
   }
  ],
  "items": [
+  {
+   "title": "Taste Radio: Barry Knows Best: Hard Truths From 35 Years In CPG",
+   "url": "https://www.tasteradio.com/episodes/barry-knows-best-hard-truths-from-35-years-in-cpg",
+   "published": "2026-12-29T19:32:22+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
   {
    "title": "Brewbound’s Most Listened To Podcast Episodes of 2026",
    "url": "https://www.brewbound.com/news/brewbounds-most-listened-to-podcast-episodes-of-2026",
