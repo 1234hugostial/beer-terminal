@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T13:03:34.143364+00:00",
+ "updated": "2026-12-30T18:58:53.441472+00:00",
  "sources": [
   {
    "source": "Brewbound",
@@ -13,16 +13,30 @@
   },
   {
    "source": "Brewers Association",
-   "ok": true,
-   "count": 5
+   "ok": false,
+   "error": "mismatched tag: line 93, column 2"
   },
   {
    "source": "CraftBeer.com",
-   "ok": true,
-   "count": 30
+   "ok": false,
+   "error": "mismatched tag: line 93, column 2"
   }
  ],
  "items": [
+  {
+   "title": "Brewbound Live 2026 Recap: Standing Out in the Total Beverage Off-Premise Marketplace",
+   "url": "https://www.brewbound.com/news/brewbound-live-2026-recap-standing-out-in-the-total-beverage-off-premise-marketplace",
+   "published": "2026-12-30T15:00:20+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Brewbound Live 2026 Recap: How Beer Can Win Consumers’ Dollars and Attention",
+   "url": "https://www.brewbound.com/news/brewbound-live-2026-recap-how-beer-can-win-consumers-dollars-and-attention",
+   "published": "2026-12-30T14:00:46+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
   {
    "title": "The drinks industry stories that defined 2026",
    "url": "https://www.just-drinks.com/news/the-drinks-industry-stories-that-defined-2026/",
