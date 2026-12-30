@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:09:36.485132+00:00",
+ "updated": "2026-12-30T13:03:34.143364+00:00",
  "sources": [
   {
    "source": "Brewbound",
@@ -13,16 +13,23 @@
   },
   {
    "source": "Brewers Association",
-   "ok": false,
-   "error": "mismatched tag: line 93, column 2"
+   "ok": true,
+   "count": 5
   },
   {
    "source": "CraftBeer.com",
-   "ok": false,
-   "error": "mismatched tag: line 93, column 2"
+   "ok": true,
+   "count": 30
   }
  ],
  "items": [
+  {
+   "title": "The drinks industry stories that defined 2026",
+   "url": "https://www.just-drinks.com/news/the-drinks-industry-stories-that-defined-2026/",
+   "published": "2026-12-30T10:42:28+00:00",
+   "source": "Just Drinks",
+   "lang": "en"
+  },
   {
    "title": "Taste Radio: Barry Knows Best: Hard Truths From 35 Years In CPG",
    "url": "https://www.tasteradio.com/episodes/barry-knows-best-hard-truths-from-35-years-in-cpg",
