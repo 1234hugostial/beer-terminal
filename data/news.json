@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T01:06:04.906450+00:00",
+ "updated": "2026-12-31T18:54:50.615294+00:00",
  "sources": [
   {
    "source": "Brewbound",
@@ -13,16 +13,23 @@
   },
   {
    "source": "Brewers Association",
-   "ok": true,
-   "count": 5
+   "ok": false,
+   "error": "mismatched tag: line 93, column 2"
   },
   {
    "source": "CraftBeer.com",
-   "ok": true,
-   "count": 30
+   "ok": false,
+   "error": "mismatched tag: line 93, column 2"
   }
  ],
  "items": [
+  {
+   "title": "The Top 10 Spirits Stories of 2026",
+   "url": "https://www.brewbound.com/news/the-top-ten-spirits-stories-of-2026",
+   "published": "2026-12-31T14:00:53+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
   {
    "title": "Brewbound 2026 Rising Stars Tailgate Brewery and NOCA Beverages",
    "url": "https://www.brewbound.com/news/brewbound-2026-rising-stars-tailgate-brewery-and-noca-beverages",
