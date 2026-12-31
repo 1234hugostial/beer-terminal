@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T18:58:53.441472+00:00",
+ "updated": "2026-12-31T01:06:04.906450+00:00",
  "sources": [
   {
    "source": "Brewbound",
@@ -13,16 +13,37 @@
   },
   {
    "source": "Brewers Association",
-   "ok": false,
-   "error": "mismatched tag: line 93, column 2"
+   "ok": true,
+   "count": 5
   },
   {
    "source": "CraftBeer.com",
-   "ok": false,
-   "error": "mismatched tag: line 93, column 2"
+   "ok": true,
+   "count": 30
   }
  ],
  "items": [
+  {
+   "title": "Brewbound 2026 Rising Stars Tailgate Brewery and NOCA Beverages",
+   "url": "https://www.brewbound.com/news/brewbound-2026-rising-stars-tailgate-brewery-and-noca-beverages",
+   "published": "2026-12-30T21:01:36+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Brewbound Live Recap: How 2 Hard Sports Drink Brands are Attacking the Market",
+   "url": "https://www.brewbound.com/news/brewbound-live-recap-how-2-hard-sports-drink-brands-are-attacking-the-market",
+   "published": "2026-12-30T20:00:24+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
+  {
+   "title": "Brewbound Live 2026: JP Morgan’s Ryan Lake on Why RTD Buyers are ‘More Selective Than Ever’",
+   "url": "https://www.brewbound.com/news/brewbound-live-2026-jp-morgans-ryan-lake-on-why-rtd-buyers-are-more-selective-than-ever",
+   "published": "2026-12-30T19:10:08+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
   {
    "title": "Brewbound Live 2026 Recap: Standing Out in the Total Beverage Off-Premise Marketplace",
    "url": "https://www.brewbound.com/news/brewbound-live-2026-recap-standing-out-in-the-total-beverage-off-premise-marketplace",
