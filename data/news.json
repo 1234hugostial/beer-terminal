@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:54:50.615294+00:00",
+ "updated": "2027-01-01T01:15:55.622851+00:00",
  "sources": [
   {
    "source": "Brewbound",
@@ -13,16 +13,23 @@
   },
   {
    "source": "Brewers Association",
-   "ok": false,
-   "error": "mismatched tag: line 93, column 2"
+   "ok": true,
+   "count": 5
   },
   {
    "source": "CraftBeer.com",
-   "ok": false,
-   "error": "mismatched tag: line 93, column 2"
+   "ok": true,
+   "count": 30
   }
  ],
  "items": [
+  {
+   "title": "Press Clips: Lost Coast Brewery’s IP and Recipes Find New Home; Knee Deep Brewing Files for Chapter 11 Bankruptcy",
+   "url": "https://www.brewbound.com/news/press-clips-lost-coast-brewerys-ip-and-recipes-find-new-home-knee-deep-brewing-files-for-chapter-11-bankruptcy",
+   "published": "2026-12-31T19:00:50+00:00",
+   "source": "Brewbound",
+   "lang": "en"
+  },
   {
    "title": "The Top 10 Spirits Stories of 2026",
    "url": "https://www.brewbound.com/news/the-top-ten-spirits-stories-of-2026",
